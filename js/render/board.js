@@ -64,7 +64,7 @@ function tileHTML(t,i){
   const sub=t.p?sh(t.p):t.t==='tax'?'bayar '+sh(t.v):t.x||'';
   const art=`<span class="art"><svg viewBox="0 0 40 30">${ART[t.a]||''}</svg></span>`;
   const body=corner?`${art}<span class="cn">${t.n}</span>${sub?`<small>${sub}</small>`:''}`:
-    `${t.t==='p'?`<span class="band" style="background:${G[t.g].c}"></span>`:''}${art}<span class="lbl"><b>${t.s||t.n}</b>${sub?`<small>${sub}</small>`:''}</span>`;
+    `${t.t==='p'?`<span class="band" style="background:${G[t.g].c}"></span>`:''}${art}<span class="lbl${(t.s||t.n).split(' ').some(w=>w.length>8)?' long':''}"><b>${t.s||t.n}</b>${sub?`<small>${sub}</small>`:''}</span>`;
   const bg=oc&&!o.m?`;background:color-mix(in srgb,${oc} 22%,#fffaf0)`:'';
   return `<div class="${cls.join(' ')}" data-i="${i}" style="left:${L.x}%;top:${L.y}%;width:${L.w}%;height:${L.h}%;--ta:${L.r}deg${bg}" role="button" tabindex="0" aria-label="${t.n}">${body}`+
     (o?`<i class="own" style="background:${oc}"></i>`:'')+`<div class="toks">${bld}${toks}</div></div>`;
