@@ -31,7 +31,7 @@ async function doRoll(pw){
       S.doubles=(S.doubles||0)+1;
       if(S.doubles>=3){log(`Dobel 3 kali, kebut-kebutan! ${p.name} kena razia.`);toJail(p);S.phase='act';return}
       S.again=true;
-      if(p.job==='staff'){p.money+=20;fx(pi,'happy','Lembur +'+sh(20),1);log(`${p.name} dapat uang lembur ${fmt(20)}.`)}
+      if(p.job==='staff'){p.money+=2500;fx(pi,'happy','Lembur +'+sh(2500),1);log(`${p.name} dapat uang lembur ${fmt(2500)}.`)}
     }else S.again=false;
     steps=tot;FXD=animDur(pw,tot);
     walkSync(p,tot);

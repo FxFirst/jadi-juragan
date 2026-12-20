@@ -9,10 +9,10 @@ function lap(p){
   let amt=0;
   if(p.job){
     amt=JOBS[p.job].g[(p.lvl||1)-1];
-    if(p.job==='dagang')amt=Math.round(amt*(.5+Math.random())/10)*10;
+    if(p.job==='dagang')amt=Math.round(amt*(.3+1.4*Math.random())/10)*10;
     p.jl=(p.jl||0)+1;
   }
-  if(p.job==='usaha'&&Math.random()<.2){pay(p,null,100);log(`${p.name} lewat GAJIAN, tapi bisnisnya lagi rugi. Bayar ${fmt(100)}.`);fx(pi,'sad','Rugi!',0)}
+  if(p.job==='usaha'&&Math.random()<.2){pay(p,null,12500);log(`${p.name} lewat GAJIAN, tapi bisnisnya lagi rugi. Bayar ${fmt(12500)}.`);fx(pi,'sad','Rugi!',0)}
   else if(amt>0){p.money+=amt;log(`${p.name} gajian sebagai ${jtitle(p)}: ${fmt(amt)}.`);fx(pi,'happy','+'+sh(amt),1)}
   else{log(`${p.name} lewat GAJIAN. Masih pengangguran, gajinya Rp 0.`);fx(pi,'sad','Gaji 0',0)}
   if(p.quiz)return;
@@ -32,7 +32,7 @@ function resolveQuiz(pi,choice){
 }
 function failQuiz(pi,msg){
   log(msg);fx(pi,'sad','Gagal tes',0);
-  S.players.forEach((g,gi)=>{if(gi!==pi&&!g.out&&g.job==='guru'){g.money+=30;fx(gi,'happy','Uang les +'+sh(30),1);log(`${g.name} dapat uang les ${fmt(30)}.`)}});
+  S.players.forEach((g,gi)=>{if(gi!==pi&&!g.out&&g.job==='guru'){g.money+=2500;fx(gi,'happy','Uang les +'+sh(2500),1);log(`${g.name} dapat uang les ${fmt(2500)}.`)}});
 }
 function quizDeadline(pi){
   const p=S.players[pi],q=p&&p.quiz;if(!q)return;

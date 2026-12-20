@@ -9,8 +9,8 @@ function full(g,pi){return T.every((x,j)=>x.t!=='p'||x.g!==g||(S.own[j]&&S.own[j
 function rent(i){
   const t=T[i],o=S.own[i];
   if(t.t==='p'){const b=base(t);return o.h?b*MULT[o.h]:b*(full(t.g,o.o)?2:1)}
-  if(t.t==='tr'){const n=T.reduce((s,x,j)=>s+(x.t==='tr'&&S.own[j]&&S.own[j].o===o.o?1:0),0);return 100*2**(n-1)}
-  return (S.rolled||7)*20;
+  if(t.t==='tr'){const n=T.reduce((s,x,j)=>s+(x.t==='tr'&&S.own[j]&&S.own[j].o===o.o?1:0),0);return RENT_TR*2**(n-1)}
+  return (S.rolled||7)*RENT_UT;
 }
 function worth(i){
   return S.players[i].money+invWorth(S.players[i])+Object.entries(S.own).reduce((s,[j,o])=>{
