@@ -1,0 +1,16 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Satu dokumen per room: berisi status permainan.
+    match /rooms/{code} {
+      allow read, create, update: if request.auth != null;
+      allow delete: if false;
+
+      // players, answers, cpns, votes: tiap pemain hanya boleh menulis dokumennya sendiri.
+      match /{sub}/{uid} {
+        allow read: if request.auth != null;
+        allow write: if request.auth != null && request.auth.uid == uid;
+      }
+    }
+  }
+}

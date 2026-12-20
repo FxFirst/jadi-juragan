@@ -1,0 +1,45 @@
+// Karier: tes kerja, gaji lewat GAJIAN, kuis.
+const jtitle=p=>p.job?JOBS[p.job].t[(p.lvl||1)-1]:'Pengangguran';
+const poolOf=q=>Q[q.kind==='cpns'||q.job==='pns'?'cpns':q.job];
+const rid=()=>Math.random().toString(36).slice(2,9);
+const mkAsk=(kind,job)=>{const pool=Q[kind==='cpns'||job==='pns'?'cpns':job];return{id:rid(),type:'ask',kind,job,qi:Math.floor(Math.random()*pool.length)}};
+function lap(p){
+  const pi=S.players.indexOf(p);
+  p.laps=(p.laps||0)+1;
+  let amt=0;
+  if(p.job){
+    amt=JOBS[p.job].g[(p.lvl||1)-1];
+    if(p.job==='dagang')amt=Math.round(amt*(.5+Math.random())/10)*10;
+    p.jl=(p.jl||0)+1;
+  }
+  if(p.job==='usaha'&&Math.random()<.2){pay(p,null,100);log(`${p.name} lewat GAJIAN, tapi bisnisnya lagi rugi. Bayar ${fmt(100)}.`);fx(pi,'sad','Rugi!',0)}
+  else if(amt>0){p.money+=amt;log(`${p.name} gajian sebagai ${jtitle(p)}: ${fmt(amt)}.`);fx(pi,'happy','+'+sh(amt),1)}
+  else{log(`${p.name} lewat GAJIAN. Masih pengangguran, gajinya Rp 0.`);fx(pi,'sad','Gaji 0',0)}
+  if(p.quiz)return;
+  const cpns=false;
+  if(!p.job){p.quiz={id:rid(),type:'pick',cpns};log(`${p.name} boleh ikut tes kerja${cpns?' atau tes CPNS':''}.`)}
+  else if((p.jl||0)>=3&&p.lvl<3){p.quiz=mkAsk('promo',p.job);log(`${p.name} dapat jadwal tes kenaikan jabatan.`)}
+  else if(cpns){p.quiz={id:rid(),type:'pick',cpns:true,only:true};log(`Pendaftaran CPNS dibuka untuk ${p.name}.`)}
+}
+function resolveQuiz(pi,choice){
+  const p=S.players[pi],q=p&&p.quiz;if(!q||q.type!=='ask')return;
+  const it=poolOf(q)[q.qi],ok=choice===it.a;
+  p.quiz=null;
+  if(ok){
+    if(q.kind==='promo'){p.lvl=Math.min(3,(p.lvl||1)+1);p.jl=0;log(`${p.name} lulus tes dan naik jabatan jadi ${jtitle(p)}!`);fx(pi,'happy','Naik jabatan!',1)}
+    else{p.job=q.job;p.lvl=1;p.jl=0;log(`${p.name} diterima kerja sebagai ${jtitle(p)}!`);fx(pi,'happy','Diterima!',1)}
+  }else failQuiz(pi,`${p.name} gagal tes${q.kind==='promo'?' kenaikan jabatan':q.kind==='cpns'?' CPNS':' kerja'}. Jawaban benar: ${it.o[it.a]}.`);
+}
+function failQuiz(pi,msg){
+  log(msg);fx(pi,'sad','Gagal tes',0);
+  S.players.forEach((g,gi)=>{if(gi!==pi&&!g.out&&g.job==='guru'){g.money+=30;fx(gi,'happy','Uang les +'+sh(30),1);log(`${g.name} dapat uang les ${fmt(30)}.`)}});
+}
+function quizDeadline(pi){
+  const p=S.players[pi],q=p&&p.quiz;if(!q)return;
+  if(q.type==='pick'){p.quiz=null;log(`Tawaran untuk ${p.name} hangus karena tidak dipilih.`);return}
+  const a=S.mode==='online'&&ON.answers?ON.answers[p.uid]:null;
+  if(a&&a.qid===q.id)resolveQuiz(pi,a.choice|0);
+  else{p.quiz=null;failQuiz(pi,`Waktu habis! ${p.name} belum menjawab soal, dianggap gagal.`)}
+}
+const buyPrice=(p,t)=>p.job==='dagang'?Math.round(t.p*.9):t.p;
+const buildCost=(p,t)=>p.job==='usaha'?Math.round(hc(t)*.75):hc(t);

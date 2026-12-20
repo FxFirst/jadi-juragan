@@ -1,0 +1,79 @@
+// Alur giliran: lempar dadu, ganti giliran, bangkrut, mulai game.
+async function animRoll(r){
+  S.anim={pi:r.pi,pos:r.from};render();
+  await throwDice(r.d,r.p);
+  S.mover=r.pi;
+  for(let k=0;k<(r.steps||0);k++){S.anim.pos=(S.anim.pos+1)%NT;render();follow(S.anim.pos);await sleep(reduce?0:150)}
+  S.mover=null;S.anim=null;
+  if(S.card&&S.card.id&&S.card.id!==U.cardSeen){render();await showCard(S.card)}
+  [60,450,950,2400].forEach(t=>setTimeout(()=>{if(U.screen==='game'&&!S.busy)render()},t));
+}
+async function doRoll(pw){
+  const p=cur();
+  if(S.phase!=='roll'||S.busy||!canAct())return;
+  const pi=S.turn,from=p.pos;
+  const d1=wdie(pw),d2=wdie(pw),tot=d1+d2,dbl=d1===d2;let steps=0;
+  S.busy=true;S.card=null;
+  FXD=animDur(pw,0);
+  S.dice=[d1,d2];S.rolled=tot;S.turnAt=Date.now();
+  log(`${p.name} lempar ${pw==='kencang'?'kencang':'pelan'}: ${d1} + ${d2} = ${tot}${dbl?', dobel!':''}`);
+  (()=>{
+    if(p.inJail){
+      if(dbl){p.inJail=false;p.jail=0;log(`${p.name} bebas dari TILANG.`)}
+      else{
+        p.jail++;
+        if(p.jail<3){log(`Belum dobel, ${p.name} masih ditahan.`);S.again=false;S.phase='act';return}
+        pay(p,null,50);p.inJail=false;p.jail=0;
+        log(`Sudah 3 kali gagal, ${p.name} wajib bayar denda ${fmt(50)}.`);
+      }
+      S.again=false;
+    }else if(dbl){
+      S.doubles=(S.doubles||0)+1;
+      if(S.doubles>=3){log(`Dobel 3 kali, kebut-kebutan! ${p.name} kena razia.`);toJail(p);S.phase='act';return}
+      S.again=true;
+      if(p.job==='staff'){p.money+=20;fx(pi,'happy','Lembur +'+sh(20),1);log(`${p.name} dapat uang lembur ${fmt(20)}.`)}
+    }else S.again=false;
+    steps=tot;FXD=animDur(pw,tot);
+    walkSync(p,tot);
+    land(p);
+    S.phase='act';
+  })();
+  FXD=0;
+  S.roll={id:Math.random().toString(36).slice(2),pi,d:[d1,d2],p:pw,steps,from};
+  push();
+  try{await animRoll(S.roll)}finally{S.busy=false;render()}
+}
+function next(){
+  const pv=cur();if(pv&&pv.quiz&&pv.quiz.type==='pick'){pv.quiz=null;log(`${pv.name} melewatkan tawaran kerja.`)}
+  S.doubles=0;S.again=false;S.canBuy=false;S.bank=false;S.card=null;S.turnAt=Date.now();
+  const n=S.players.length,prev=S.turn;
+  do{S.turn=(S.turn+1)%n}while(S.players[S.turn].out);
+  S.tn=(S.tn||0)+1;
+  S.phase='roll';
+  log(`Giliran ${cur().name}.`);
+  const np=cur();np.tc=(np.tc||0)+1;
+  quizDeadline(S.turn);
+  resolveCpns(S.turn);
+  matureInv(S.turn);
+  if(S.turn<=prev){S.round=(S.round||1)+1;if(S.round%2===0&&!S.cpns)openCpns()}
+  checkVotes();
+}
+function bankrupt(pi=S.turn,why='bangkrut'){
+  const p=S.players[pi];
+  if(p.debtTo!=null&&!S.players[p.debtTo].out&&p.money<0)S.players[p.debtTo].money+=p.money;
+  for(const k of Object.keys(S.own))if(S.own[k].o===pi)delete S.own[k];
+  p.out=true;p.money=0;p.inJail=false;p.inv=[];
+  log(`${p.name} ${why}! Semua tanahnya kembali ke bank.`);
+  const alive=S.players.filter(q=>!q.out);
+  if(alive.length<=1){S.phase='over';log(`${alive[0].name} jadi Juragan Nusantara!`)}
+  else if(pi===S.turn)next();
+}
+const mkP=(name,i,char,uid)=>({name,color:COLORS[i],char,uid:uid||null,money:1500,pos:0,inJail:false,jail:0,free:0,out:false,debtTo:null,job:null,lvl:0,laps:0,jl:0,rec:false,quiz:null});
+function newState(players){return{phase:'roll',players,own:{},turn:0,dice:[3,4],doubles:0,again:false,canBuy:false,pot:0,log:[],card:null,ks:shuffle([...KS.keys()]),du:shuffle([...DU.keys()]),sel:null,rolled:7,turnAt:Date.now(),startAt:Date.now(),round:1,tn:0,v:0}}
+function startLocal(){
+  const n=+$('cnt').value,players=[];
+  for(let i=0;i<n;i++)players.push(mkP(($('n'+i).value.trim()||DEF[i]).slice(0,14),i,i));
+  S=newState(players);S.mode='local';
+  log(`Permainan dimulai! Giliran ${players[0].name}.`);
+  go('game');
+}
