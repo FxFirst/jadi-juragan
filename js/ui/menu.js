@@ -38,7 +38,7 @@ ${btn('start','Mulai main','gold big')}${back}</div>`;
 <li>Dadu dobel: lempar lagi. Dobel 3 kali berturut-turut: kena razia.</li>
 <li>Di TILANG: bayar denda Rp 500.000, pakai kartu Bebas Tilang, atau coba dobel (maks 3 kali).</li>
 <li>Saldo minus: gadai tanah atau jual rumah dulu. Kalau tetap tidak cukup, bangkrut.</li>
-<li><b>Semua mulai dengan saldo Rp 50.000.000 dan berstatus pengangguran</b> (gaji Rp 0). Di giliran pertama, dan tiap lewat GAJIAN selama masih menganggur, boleh pilih kerja: Staf Kantor, Guru, Pedagang, atau Pengusaha, lalu kerjakan soal tesnya.</li>
+<li><b>Semua mulai dengan warisan Rp 15.000.000 dan berstatus pengangguran</b> (gaji Rp 0). Di giliran pertama, dan tiap lewat GAJIAN selama masih menganggur, boleh pilih kerja: Staf Kantor, Guru, Pedagang, atau Pengusaha, lalu kerjakan soal tesnya.</li>
 <li>Soal tidak menghentikan permainan. Jawab kapan saja sebelum giliranmu berikutnya. Makin banyak pemain, makin lama waktunya. Belum dijawab saat giliranmu tiba = gagal.</li>
 <li>Lulus tes: baju dan pangkat berubah, gaji ikut naik. Tiap 3 kali lewat GAJIAN ada tes naik jabatan (maksimal 3 bintang). PNS naik pangkat lewat tes CPNS.</li>
 <li><b>Tes CPNS</b> dijadwalkan acak 3 sampai 6 putaran sekali. Hitung mundurnya tampil di ikon clipboard kanan atas. Begitu hitungan habis, tes dibuka untuk yang belum pernah ditahan di TILANG: calon PNS baru, atau PNS yang mau <b>naik pangkat</b>. Isinya 5 soal, lulus minimal 4 benar. Dijawab kapan saja tanpa memakan giliran. PNS gajinya kecil, tapi dapat tunjangan tiap melangkah. Makin jauh dari Jakarta makin besar, Raja Ampat paling besar.</li>

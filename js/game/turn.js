@@ -2,8 +2,10 @@
 async function animRoll(r){
   S.anim={pi:r.pi,pos:r.from};render();
   await throwDice(r.d,r.p);
+  await showRoll(r);
   if(r.steps)await walkAnim(r.pi,r.from,r.steps);
   S.mover=null;S.anim=null;
+  await hideToss();
   if(S.card&&S.card.id&&S.card.id!==U.cardSeen){render();await showCard(S.card)}
   [60,450,950,2400].forEach(t=>setTimeout(()=>{if(U.screen==='game'&&!S.busy)render()},t));
 }
@@ -66,12 +68,22 @@ function bankrupt(pi=S.turn,why='bangkrut'){
   for(const k of Object.keys(S.own))if(S.own[k].o===pi)delete S.own[k];
   p.out=true;p.money=0;p.inJail=false;p.inv=[];
   log(`${p.name} ${why}! Semua tanahnya kembali ke bank.`);
+  S.bk={id:rid(),n:p.name,t:why==='bangkrut'?'Semua tanahnya kembali ke bank.':`${why[0].toUpperCase()+why.slice(1)}. Semua tanahnya kembali ke bank.`};
   const alive=S.players.filter(q=>!q.out);
   if(alive.length<=1){S.phase='over';log(`${alive[0].name} jadi Juragan Nusantara!`)}
   else if(pi===S.turn)next();
 }
-// Saldo awal Rp 50.000.000. Cukup untuk 2-3 tanah murah, belum cukup untuk langsung ambil Jakarta.
-const START_MONEY=250000;
+// Aset yang masih bisa diuangkan: tanah yang belum digadai (bangunannya dijual dulu, lalu tanahnya digadai).
+const sellable=pi=>Object.values(S.own).some(o=>o.o===pi&&!o.m);
+// Saldo minus dan tidak ada lagi yang bisa dijual: langsung bangkrut. Hanya dijalankan oleh pemain yang sedang giliran.
+function autoBroke(){
+  const p=S.players[S.turn];
+  if(!p||p.out||S.busy||(S.phase!=='roll'&&S.phase!=='act')||!canAct())return false;
+  if(p.money>=0||sellable(S.turn))return false;
+  bankrupt(S.turn,'bangkrut karena saldonya minus dan tidak ada aset yang bisa dijual');
+  push();
+  return true;
+}
 const mkP=(name,i,char,uid)=>({name,color:COLORS[i],char,uid:uid||null,money:START_MONEY,pos:0,inJail:false,jail:0,free:0,out:false,debtTo:null,job:null,lvl:0,laps:0,jl:0,rec:false,quiz:null});
 function newState(players){
   // Giliran pertama: pemain pertama langsung ditawari memilih pekerjaan.
@@ -81,6 +93,6 @@ function startLocal(){
   const n=+$('cnt').value,players=[];
   for(let i=0;i<n;i++)players.push(mkP(($('n'+i).value.trim()||DEF[i]).slice(0,14),i,i));
   S=newState(players);S.mode='local';
-  log(`Permainan dimulai! Giliran ${players[0].name}.`);
+  log(`Permainan dimulai! Tiap pemain menerima warisan ${fmt(START_MONEY)}. Giliran ${players[0].name}.`);
   go('game');
 }

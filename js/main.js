@@ -4,6 +4,7 @@ function load(){try{const d=JSON.parse(localStorage.getItem('juragan-nusantara-v
 
 function render(){
   if(U.screen!=='game'||!S.players.length)return;
+  if(autoBroke()){render();return}
   if(!S.startAt)S.startAt=Date.now();
   setH($('board'),T.map(tileHTML).join('')+MID);
   setH($('hud'),hudHTML());
@@ -12,14 +13,15 @@ function render(){
   setH($('act'),actHTML());
   setH($('gbar'),gbarHTML());
   if(S.phase==='over'){if(!U.overSeen){U.overSeen=true;U.pop=0}}else U.overSeen=false;
-  {const qh=quizHTML(),cp=cur(),pq=cp&&cp.quiz&&cp.quiz.type==='pick'&&canAct()&&!S.busy&&(S.phase==='roll'||S.phase==='act')?cp.quiz.id:null;
-   if(pq&&U.quizOpened!==pq&&!U.info){U.quizOpened=pq;U.pop=3}
-   if(!qh&&U.pop===3)U.pop=null;$('quiz').hidden=!qh||U.pop!==3;setH($('quiz'),qh);
+  {const qa=quizAny(),qh=S.busy?'':qa,cp=cur(),pq=cp&&cp.quiz&&cp.quiz.type==='pick'&&canAct()&&!S.busy&&(S.phase==='roll'||S.phase==='act')?cp.quiz.id:null;
+   if(pq&&U.quizOpened!==pq&&!U.info&&!bkHTML()){U.quizOpened=pq;U.pop=3}
+   if(!qa&&U.pop===3)U.pop=null;$('quiz').hidden=!qh||U.pop!==3;setH($('quiz'),qh);
    $('act').hidden=U.pop!==0;$('pbox').hidden=U.pop!==1&&U.pop!==2;$('pop').hidden=U.pop==null;
-   $('ptitle').textContent=POPS[U.pop]?POPS[U.pop][2]:'';setH($('dock'),dockHTML(!!qh))}
+   $('ptitle').textContent=POPS[U.pop]?POPS[U.pop][2]:'';setH($('dock'),dockHTML(!!qa))}
   setH($('tabs'),TABS.map((n,i)=>`<button class="tab${i===(U.tab===1?1:0)?' on':''}" data-a="tab" data-i="${i}">${n}</button>`).join(''));
   setH($('pane'),paneHTML());
   {const ip=$('ipop');ip.hidden=!(U.info&&S.sel!=null);if(!ip.hidden)setH(ip,`<div class="icard" role="dialog" aria-label="Info petak"><button class="btn s ix" data-a="closeinfo" aria-label="Tutup">Tutup</button>${infoHTML()}</div>`)}
+  if(S.bk&&U.bkTimer!==S.bk.id){const id=S.bk.id;U.bkTimer=id;setTimeout(()=>{if(S.bk&&S.bk.id===id&&U.bkHide!==id){U.bkHide=id;render()}},5000)}
   save();
 }
 

@@ -41,7 +41,21 @@ async function throwDice(d,pw){
   });
   setTimeout(()=>em&&em.classList.remove('pour'),dur*.45);
   await Promise.all(jobs).catch(()=>{});
-  await sleep(TOSS_TAIL-250);
+}
+// Dadu dibiarkan diam di tengah layar bersama lencana hasil ("4 + 3 = 7") sampai bidak selesai jalan,
+// lalu lencana menghitung mundur sisa langkah supaya jalannya bidak terlihat tepat sama dengan dadu.
+async function showRoll(r){
+  const box=$('toss');
+  if(!box||reduce||!box.clientWidth||!box.animate)return;
+  const tot=r.d[0]+r.d[1];
+  box.insertAdjacentHTML('beforeend',`<div class="rsum" id="rsum"><span class="eq">${r.d[0]} + ${r.d[1]}${r.d[0]===r.d[1]?' · dobel':''}</span><b id="rleft">${r.steps?tot:'–'}</b></div>`);
+  await sleep(520);
+}
+function rollLeft(n){const e=$('rleft');if(!e)return;e.textContent=n>0?n:'✓';e.classList.remove('bump');void e.offsetWidth;e.classList.add('bump')}
+async function hideToss(){
+  const box=$('toss');
+  if(!box||!box.children.length){if(box)box.innerHTML='';return}
+  await sleep(reduce?0:350);
   await box.animate([{opacity:1},{opacity:0}],{duration:250,fill:'forwards'}).finished.catch(()=>{});
   box.innerHTML='';box.getAnimations().forEach(a=>a.cancel());
 }

@@ -12,10 +12,17 @@ function walkSync(p,n){
 const SHAKE=420,TOSS_TAIL=650,STEP=240;
 const animDur=(pw,n)=>reduce?0:SHAKE+(pw==='kencang'?1300:1050)+TOSS_TAIL+n*STEP+120;
 // Titik berdiri bidak di petak i, dalam persen papan (sama dengan posisi bidak tunggal di tileHTML).
-function spot(i){
-  const L=LAY[i],a=L.r*Math.PI/180,d=.32*L.h;
-  return [L.x-Math.sin(a)*d*HX.H/HX.W,L.y+Math.cos(a)*d];
+function spot(i,u){
+  u=u||[50,82];
+  const L=LAY[i],a=L.r*Math.PI/180,ox=(u[0]-50)/100*L.w*HX.W/100,oy=(u[1]-50)/100*L.h*HX.H/100;
+  return [L.x+(ox*Math.cos(a)-oy*Math.sin(a))/HX.W*100,L.y+(ox*Math.sin(a)+oy*Math.cos(a))/HX.H*100];
 }
+// Slot berdiri bidak pi di petak i, sama dengan yang dipakai tileHTML saat pion tidak sendirian.
+function slotAt(i,pi){
+  const here=S.players.map((p,k)=>k).filter(k=>!S.players[k].out&&(k===pi||posOf(k)===i));
+  return here.length<2?[50,82]:SL[here.indexOf(pi)%SL.length];
+}
+const last0=(k,n)=>k===n-1;
 // Bidak meluncur mulus dari petak ke petak dengan lompatan kecil, di lapisan terpisah (#wl)
 // supaya render ulang papan tidak memotong animasinya.
 async function walkAnim(pi,from,steps){
@@ -30,13 +37,13 @@ async function walkAnim(pi,from,steps){
   let pos=from;
   try{
     for(let k=0;k<steps;k++){
-      const nx=(pos+1)%NT,[x1,y1]=spot(nx),first=k===0,last=k===steps-1;
+      const nx=(pos+1)%NT,[x1,y1]=last0(k,steps)?spot(nx,slotAt(nx,pi)):spot(nx),first=k===0,last=k===steps-1;
       const dur=STEP+(first?50:0)+(last?70:0);
       await Promise.all([
         wk.animate([{left:x+'%',top:y+'%'},{left:x1+'%',top:y1+'%'}],{duration:dur,easing:'cubic-bezier(.4,0,.3,1)',fill:'forwards'}).finished,
         jump.animate([{transform:'translateZ(0)'},{transform:`translateZ(${tpx*(last?.5:.34)}px)`,offset:.45,easing:'ease-in'},{transform:'translateZ(0)'}],{duration:dur,easing:'ease-out'}).finished
       ]);
-      x=x1;y=y1;pos=nx;S.anim.pos=pos;follow(pos);
+      x=x1;y=y1;pos=nx;S.anim.pos=pos;rollLeft(steps-k-1);render();follow(pos);
       body&&body.animate([{transform:'scale(1,1)'},{transform:`scale(${last?1.18:1.08},${last?.8:.9})`},{transform:'scale(1,1)'}],{duration:last?260:150,easing:'ease-out'});
     }
     await sleep(200);
@@ -59,8 +66,8 @@ function barHTML(){
   const p=cur();if(!p)return '';
   if(S.busy)return '';
   if(!canAct())return `<span class="mbt">Menunggu ${esc(p.name)}...</span>`;
-  if(p.money<0)return btn('goaset','Saldo minus: atur aset','danger');
-  if(choiceHTML())return '';
+  if(p.money<0)return debtHTML()?'':btn('goaset','Saldo minus: atur aset','danger');
+  if(buyHTML())return '';
   let b='';
   if(S.phase==='roll'){b=btn('rollp','Pelan')+btn('rollk','Kencang!','gold');if(p.inJail&&p.free)b+=btn('usefree','Kartu bebas','s');else if(p.inJail&&p.money>=FINE)b+=btn('payjail','Bayar denda','s')}
   else{if(S.bank)b+=btn('gobank','Bank','gold');if(S.canBuy){const t=T[p.pos],bp=buyPrice(p,t);b+=btn('buy','Beli '+sh(bp),'gold',p.money<bp)}b+=btn('end',S.again&&!p.inJail?'Lempar lagi':(S.canBuy?'Lewati':'Selesai'),'pri')}

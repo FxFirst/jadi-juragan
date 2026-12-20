@@ -61,6 +61,7 @@ function act(a,i){
       log(`${S.players[i].name} ${S.votes[i]?'ingin menyudahi permainan':'batal menyudahi permainan'} (${voteCount()}/${voteNeed()}).`);
       checkVotes();render();return;
     }
+    case 'bkhide':U.bkHide=S.bk&&S.bk.id;render();return;
     case 'hidecard':U.cardHide=S.card&&S.card.id;render();return;
     case 'goquiz':U.pop=3;render();return;
     case 'gobank':U.pop=0;render();return;

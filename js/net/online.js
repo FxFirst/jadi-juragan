@@ -100,7 +100,7 @@ async function startOnline(){
   U.busy=true;
   const players=ON.lobby.slice(0,4).map((p,i)=>mkP(String(p.name||'Pemain').slice(0,14),i,(p.char|0)%4,p.uid));
   S=newState(players);S.mode='online';S.code=ON.code;
-  log(`Permainan online dimulai! Giliran ${players[0].name}.`);
+  log(`Permainan online dimulai! Tiap pemain menerima warisan ${fmt(START_MONEY)}. Giliran ${players[0].name}.`);
   S.v=1;
   const o={};for(const k in S)if(!LOCALK.includes(k))o[k]=S[k];
   try{await ON.db.doc('rooms/'+ON.code).update({status:'play',state:JSON.stringify(o),v:1});go('game')}

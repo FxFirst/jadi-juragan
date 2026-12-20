@@ -18,8 +18,18 @@ function hudHTML(){
   if(S.card&&!S.busy&&U.cardHide!==S.card.id)h+=`<div class="h-br" data-a="hidecard" role="button" tabindex="0" aria-label="Tutup kartu" title="Ketuk untuk menutup"><div class="cardx ${S.card.k}"><b>${S.card.k==='ks'?'Kesempatan':'Dana Umum'}</b>${esc(S.card.t)}</div></div>`;
   return h;
 }
-// Kartu keputusan beli di tengah layar.
-function choiceHTML(){
+// Kartu di tengah layar: pengumuman bangkrut, peringatan saldo minus, atau keputusan beli.
+function bkHTML(){
+  if(!S.bk||U.bkHide===S.bk.id)return '';
+  return `<div class="ccard bkc" role="alertdialog" aria-label="Bangkrut"><div class="cband" style="background:#d7263d">Bangkrut</div><div class="bkic">💸</div><h3>${esc(S.bk.n)} bangkrut!</h3><p class="cdesc">${esc(S.bk.t)}</p><div class="cbtn one">${btn('bkhide','Oke','gold')}</div></div>`;
+}
+function debtHTML(){
+  if(S.busy||!canAct()||(S.phase!=='roll'&&S.phase!=='act')||U.pop!=null||U.info)return '';
+  const p=cur();if(!p||p.out||p.money>=0)return '';
+  return `<div class="ccard bkc" role="alertdialog" aria-label="Saldo minus"><div class="cband" style="background:#d7263d">Saldo minus</div><div class="bkic">⚠️</div><h3>${fmt(p.money)}</h3><p class="cdesc">Jual bangunan atau gadai tanah sampai saldo tidak minus lagi. Kalau tidak sanggup, nyatakan bangkrut.</p><div class="cbtn">${btn('bankrupt','Bangkrut','danger')}${btn('goaset','Atur aset','gold')}</div></div>`;
+}
+function choiceHTML(){return bkHTML()||debtHTML()||buyHTML()}
+function buyHTML(){
   if(S.busy||!canAct()||S.phase!=='act'||!S.canBuy||U.pop!=null||U.info)return '';
   const p=cur();if(!p||p.money<0)return '';
   const t=T[p.pos],bp=buyPrice(p,t),col=t.t==='p'?G[t.g].c:'#5b6b7c';
@@ -41,7 +51,8 @@ function turnsLeft(pi){
   for(let k=0;k<N;k++){t=(t+1)%N;if(S.players[t].out)continue;n++;if(t===pi)return n}
   return n;
 }
-function quizHTML(){return S.busy?'':cpnsHTML()+jobQuizHTML()}
+const quizAny=()=>cpnsHTML()+jobQuizHTML();
+function quizHTML(){return S.busy?'':quizAny()}
 function jobQuizHTML(){
   if(S.phase!=='roll'&&S.phase!=='act')return '';
   const list=S.players.map((p,pi)=>({p,pi})).filter(x=>!x.p.out&&x.p.quiz&&(S.mode!=='online'||x.p.uid===ON.me));
@@ -206,7 +217,7 @@ function footHTML(){
 const TABS=['Pemain','Aset'];
 const POPS=[['act','🎲','Giliran'],['pl','👥','Pemain'],['as','🏠','Aset'],['quiz','📝','Soal tes']];
 function dockHTML(hasQ){
-  return POPS.map((p,i)=>i===3&&!hasQ?'':`<button class="dk${U.pop===i?' on':''}" data-a="pop" data-i="${i}" aria-label="${p[2]}" title="${p[2]}">${p[1]}${i===3?'<b class="bdg"></b>':''}</button>`).join('');
+  return POPS.map((p,i)=>i===3&&!hasQ?'':`<button class="dk${U.pop===i?' on':''}${i===3&&U.pop!==3?' alert':''}" data-a="pop" data-i="${i}" aria-label="${p[2]}" title="${p[2]}">${p[1]}${i===3?'<b class="bdg"></b>':''}</button>`).join('');
 }
 function paneHTML(){
   const t=U.tab===1?1:0;

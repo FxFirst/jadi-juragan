@@ -49,7 +49,9 @@ MID=`<div class="mid">${BASE}${ud(-2.6,1.45,-0.35,3.1,'ks','Kesempatan')}${ud(0.
 const SL=[[30,86],[70,86],[30,66],[70,66]];
 const posOf=k=>S.anim&&S.anim.pi===k?S.anim.pos:S.players[k].pos;
 // Ukuran huruf label menyesuaikan kata terpanjang, supaya tetap ada ruang kosong di kiri-kanan petak.
-const lblFs=n=>Math.min(.14,.82/Math.max(...n.split(' ').map(w=>w.length))).toFixed(3);
+const SHY={Palembang:'Palem\u00adbang',Kesempatan:'Kesem\u00adpatan',Surabaya:'Sura\u00adbaya',Pontianak:'Ponti\u00adanak',Makassar:'Makas\u00adsar'};
+const lblTxt=n=>n.split(' ').map(w=>SHY[w]||w).join(' ');
+const lblFs=n=>Math.min(.14,.82/Math.max(...lblTxt(n).split(/[ \u00ad]/).map(w=>w.length))).toFixed(3);
 function tileHTML(t,i){
   const L=LAY[i],o=S.own[i],corner=i%6===0,cls=['tile','t-'+t.t];
   if(corner)cls.push('corner');
@@ -66,7 +68,7 @@ function tileHTML(t,i){
   const sub=t.p?sh(t.p):t.t==='tax'?'bayar '+sh(t.v):t.x||'';
   const art=`<span class="art"><svg viewBox="0 0 40 30">${ART[t.a]||''}</svg></span>`;
   const body=corner?`${art}<span class="cn">${t.n}</span>${sub?`<small>${sub}</small>`:''}`:
-    `${t.t==='p'?`<span class="band" style="background:${G[t.g].c}"></span>`:''}${art}<span class="lbl" style="--fs:${lblFs(t.s||t.n)}"><b>${t.s||t.n}</b>${sub?`<small>${sub}</small>`:''}</span>`;
+    `${t.t==='p'?`<span class="band" style="background:${G[t.g].c}"></span>`:''}${art}<span class="lbl" style="--fs:${lblFs(t.s||t.n)}"><b>${lblTxt(t.s||t.n)}</b>${sub?`<small>${sub}</small>`:''}</span>`;
   const bg=oc&&!o.m?`;background:color-mix(in srgb,${oc} 22%,#fffaf0)`:'';
   return `<div class="${cls.join(' ')}" data-i="${i}" style="left:${L.x}%;top:${L.y}%;width:${L.w}%;height:${L.h}%;--ta:${L.r}deg${bg}" role="button" tabindex="0" aria-label="${t.n}">${body}`+
     (o?`<i class="own" style="background:${oc}"></i>`:'')+`<div class="toks">${bld}${toks}</div></div>`;
