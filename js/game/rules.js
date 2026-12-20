@@ -12,6 +12,8 @@ function rent(i){
   if(t.t==='tr'){const n=T.reduce((s,x,j)=>s+(x.t==='tr'&&S.own[j]&&S.own[j].o===o.o?1:0),0);return RENT_TR*2**(n-1)}
   return (S.rolled||7)*RENT_UT;
 }
+// Denda tilang: 10% dari tabungan pemain, dibulatkan ke Rp 2.000, minimal Rp 50.000 (atau semua saldo kalau kurang).
+const fineOf=p=>{const m=Math.max(0,p.money);return Math.min(m,Math.max(FINE_MIN,Math.floor(m*FINE_PCT/10)*10))};
 function worth(i){
   return S.players[i].money+invWorth(S.players[i])+Object.entries(S.own).reduce((s,[j,o])=>{
     if(o.o!==i)return s;const t=T[j];

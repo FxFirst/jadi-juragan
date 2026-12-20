@@ -144,7 +144,7 @@ function actHTML(){
     if(p.inJail){
       h+=`<p>${on?'Kamu':esc(p.name)} sedang ditahan di pos TILANG (percobaan ${p.jail}/3). Lempar dadu untuk coba dobel.</p>`;
       b+=btn('rollp','Lempar pelan','')+btn('rollk','Lempar kencang','gold');
-      b+=btn('payjail','Bayar denda '+fmt(FINE),'',p.money<FINE);
+      b+=btn('payjail','Bayar denda '+fmt(fineOf(p)),'',p.money<=0);
       if(p.free)b+=btn('usefree','Pakai Bebas Tilang','gold');
     }else{
       h+=`<p class="muted">Posisi: ${T[p.pos].n}.${S.again?' Dapat dobel, lempar lagi!':''} Lempar pelan cenderung angka kecil, kencang cenderung angka besar.</p>`;

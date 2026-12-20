@@ -9,7 +9,7 @@ const T=[
 {n:'Medan',t:'p',g:0,p:65000,a:3,d:'Horas! Istana Maimun megah, Bika Ambon paling enak justru dari sini, bukan dari Ambon.'},
 {n:'Pajak Gengsi',s:'Pajak',t:'tax',a:4,x:'',v:10000,d:'Beli kopi 60 ribu cuma buat story. Bayar Rp 2.000.000 ke Kas Pajak.'},
 {n:'Padang',t:'p',g:1,p:82500,a:5,d:'Jam Gadang dan rendang juara dunia. Rumah makannya ada di setiap kota se-Indonesia.'},
-{n:'TILANG',t:'jail',a:7,x:'cuma lewat',d:'Pos tilang. Kalau cuma lewat, aman. Kalau ditahan, bayar denda atau lempar dobel.'},
+{n:'TILANG',t:'jail',a:7,x:'cuma lewat',d:'Pos tilang. Kalau cuma lewat, aman. Kalau ditahan, bayar denda 10% dari tabungan atau lempar dobel.'},
 {n:'Palembang',t:'p',g:1,p:95000,a:6,d:'Pempek tanpa cuko itu hukumnya tidak sah. Jembatan Ampera jadi saksinya.'},
 {n:'Pelabuhan Merak',s:'Merak',t:'tr',p:100000,a:25,d:'Penyeberangan Jawa–Sumatera. Antrean kapal saat mudik bisa lebih lama dari perjalanannya.'},
 {n:'PIK',t:'p',g:9,p:400000,a:26,d:'Pantai Indah Kebanyakan. Kebanyakan konten dan kebanyakan antrean.'},

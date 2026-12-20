@@ -26,8 +26,8 @@ async function doRoll(pw){
       else{
         p.jail++;
         if(p.jail<3){log(`Belum dobel, ${p.name} masih ditahan.`);S.again=false;S.phase='act';return}
-        pay(p,null,FINE);p.inJail=false;p.jail=0;
-        log(`Sudah 3 kali gagal, ${p.name} wajib bayar denda ${fmt(FINE)}.`);
+        {const f=fineOf(p);pay(p,null,f);p.inJail=false;p.jail=0;
+        log(`Sudah 3 kali gagal, ${p.name} wajib bayar denda ${fmt(f)} (10% dari tabungan).`)}
       }
       S.again=false;
     }else if(dbl){

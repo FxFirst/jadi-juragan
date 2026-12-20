@@ -39,7 +39,7 @@ ${btn('start','Mulai main','gold big')}${back}</div>`;
 <li>Angka dadu = sisi yang menghadap ke ATAS. Ketuk ember di kiri bawah untuk ganti skin dadumu (10 pilihan). Tombol speaker di atas menyalakan/mematikan suara.</li>
 <li>Aset dibagi dua tab: Properti (tanah dan bangunan) dan Perbankan (investasi dan pinjaman). Saat saldo minus, investasi bisa dicairkan lebih awal seharga 90% modal supaya tidak bangkrut.</li>
 <li>Investasi atau cicilan yang jatuh tempo muncul sebagai kartu di tengah layar di awal gilirannya.</li>
-<li>Di TILANG: bayar denda Rp 500.000, pakai kartu Bebas Tilang, atau coba dobel (maks 3 kali).</li>
+<li>Di TILANG: bayar denda 10% dari tabunganmu (minimal Rp 50.000), pakai kartu Bebas Tilang, atau coba dobel (maks 3 kali).</li>
 <li>Saldo minus: gadai tanah atau jual rumah dulu. Kalau tetap tidak cukup, bangkrut.</li>
 <li><b>Semua mulai dengan warisan Rp 3.000.000 dan berstatus pengangguran</b> (gaji Rp 0). Putaran pertama semua pengangguran. Mulai giliran kedua, dan tiap lewat GAJIAN selama masih menganggur, boleh pilih kerja: Staf Kantor, Guru, Pedagang, atau Pengusaha, lalu kerjakan soal tesnya.</li>
 <li>Soal tidak menghentikan permainan. Jawab kapan saja sebelum giliranmu berikutnya. Makin banyak pemain, makin lama waktunya. Belum dijawab saat giliranmu tiba = gagal.</li>

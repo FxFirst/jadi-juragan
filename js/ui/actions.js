@@ -110,9 +110,9 @@ function act(a,i){
       if(S.mode==='online'&&!canAct()&&Date.now()-(S.turnAt||0)>60000&&(S.phase==='roll'||S.phase==='act')){log(`${p.name} tidak aktif, gilirannya dilewati.`);next();push()}
       break;
     case 'payjail':
-      if(!p.inJail||p.money<FINE)break;
-      pay(p,null,FINE);p.inJail=false;p.jail=0;
-      log(`${p.name} bayar denda tilang ${fmt(FINE)}. Silakan lempar dadu.`);break;
+      if(!p.inJail||p.money<=0)break;
+      {const f=fineOf(p);pay(p,null,f);p.inJail=false;p.jail=0;
+      log(`${p.name} bayar denda tilang ${fmt(f)} (10% dari tabungan). Silakan lempar dadu.`)}break;
     case 'usefree':
       if(!p.free)break;
       p.free--;p.inJail=false;p.jail=0;
