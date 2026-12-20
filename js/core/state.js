@@ -1,5 +1,5 @@
 // Status permainan (S), helper harga & log.
-const base=t=>Math.ceil(t.p*0.08);
+const base=t=>Math.ceil(t.p*0.05);
 const hc=t=>Math.round(t.p/20)*10;
 const PIPS={1:[5],2:[1,9],3:[1,5,9],4:[1,3,7,9],5:[1,3,5,7,9],6:[1,3,4,6,7,9]};
 const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};

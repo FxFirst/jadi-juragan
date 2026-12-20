@@ -3,8 +3,8 @@ const KS=[
 {t:'Video masak mi instanmu viral! Uang endorse masuk Rp 30.000.',a:150},
 {t:'Kena tilang ETLE karena lupa pakai helm. Bayar Rp 10.000.',a:-50},
 {t:'Mudik Lebaran! Maju ke GAJIAN.',go:0},
-{t:'Ketiduran di kereta. Maju ke Stasiun KRL.',go:29},
-{t:'Butuh healing. Maju ke Bali.',go:22},
+{t:'Ketiduran di kereta. Maju ke Stasiun KRL.',go:14},
+{t:'Butuh healing. Maju ke Bali.',go:25},
 {t:'Ikut aplikasi peta, malah masuk gang buntu. Mundur 3 langkah.',back:3},
 {t:'Surat-surat lengkap! Dapat kartu BEBAS TILANG, simpan untuk nanti.',free:1},
 {t:'Kena razia gabungan. Langsung ke TILANG.',jail:1},
@@ -13,7 +13,7 @@ const KS=[
 {t:'Jadi ketua panitia 17-an. Bayar Rp 10.000 ke tiap pemain.',each:-50},
 {t:'Khilaf checkout pas flash sale tanggal kembar. Bayar Rp 20.000.',a:-100},
 {t:'Titip modal ke teman yang katanya pasti cuan. Hilang Rp 30.000.',a:-150},
-{t:'Mau bikin konten di SCBD. Maju ke SCBD.',go:35},
+{t:'Mau bikin konten di SCBD. Maju ke SCBD.',go:11},
 {t:'Kantormu efisiensi besar-besaran. Kamu kena PHK! (PNS kebal)',phk:1},
 {t:'Video tutorial masakmu viral, kamu ditawari kerja! Langsung boleh ikut tes kerja.',offer:1}];
 const DU=[

@@ -18,10 +18,10 @@
 .tile:focus-visible{outline:3px solid #d7263d;outline-offset:-3px}
 .band{height:15%;flex:none;display:grid;place-items:center;color:#fff;font:400 max(6.5px,calc(var(--t,60px)*.155))/1 'Lilita One',sans-serif;border-bottom:1.5px solid #1b1b1b;text-shadow:-1px 0 #1b1b1b,1px 0 #1b1b1b,0 -1px #1b1b1b,0 1px #1b1b1b;padding:0 1px;overflow-wrap:anywhere}
 .band.plain{background:#fff;color:#1b1b1b;text-shadow:none}
-.art{flex:1;display:block;min-height:0;padding:6% 10% 34%}
-.lbl{position:absolute;left:50%;top:70%;width:max-content;transform:translate(-50%,-50%) translateZ(.8px) rotate(calc(-1*var(--ta))) scaleY(1.3);display:grid;justify-items:center;gap:1px;padding:2px 5px 3px;border-radius:6px;background:#fffffff0;border:1.5px solid #1b1b1b;white-space:nowrap;color:#1b1b1b;pointer-events:none}
-.lbl b{font:400 max(8px,calc(var(--t,60px)*.17))/1 'Lilita One',sans-serif}
-.lbl small{font:700 max(7px,calc(var(--t,60px)*.13))/1 Rubik,sans-serif;padding:0;margin:0;color:#5d4b4e}
+.art{flex:1;display:block;min-height:0;padding:2% 16% 46%}
+.lbl{position:absolute;left:50%;bottom:3%;width:max-content;transform-origin:50% 100%;transform:translate(-50%,0) translateZ(.8px) rotate(calc(-1*var(--ta))) scaleY(1.2);display:grid;justify-items:center;gap:1px;padding:2px 5px 3px;border-radius:6px;background:#fffffff0;border:1.5px solid #1b1b1b;white-space:nowrap;color:#1b1b1b;pointer-events:none}
+.lbl b{font:400 max(8px,calc(var(--t,60px)*.15))/1 'Lilita One',sans-serif}
+.lbl small{font:700 max(7px,calc(var(--t,60px)*.115))/1 Rubik,sans-serif;padding:0;margin:0;color:#5d4b4e}
 .mort .lbl b{text-decoration:line-through}
 .corner .cn,.corner small{transform:scaleY(1.2)}
 .art svg{display:block;width:100%;height:100%;overflow:visible}
@@ -122,3 +122,5 @@
 .pop .up{color:#139a4f}.pop .dn{color:#e0283c}
 @keyframes floatup{0%{transform:translateY(60%) scale(.6);opacity:0}15%{transform:none scale(1.15);opacity:1}30%{transform:scale(1)}80%{opacity:1}100%{transform:translateY(-160%);opacity:0}}
 @media(max-width:700px) and (orientation:portrait){.hud{position:relative;z-index:1;display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:0 12px 14px}.hud>*{position:static}.h-tl{display:none}.h-tr{display:flex;flex-wrap:wrap;order:2}.h-bl{order:1}.h-br{order:3;max-width:none;flex-basis:100%}}
+
+.isl{display:block;text-align:center;white-space:nowrap;font:400 calc(var(--t,60px)*.15)/1 'Lilita One',sans-serif;color:#1b1b1b;background:#fffffff0;border:1.5px solid #1b1b1b;border-radius:6px;padding:2px 6px;width:max-content;margin:0 auto;transform:translateX(-50%);position:relative;left:50%}

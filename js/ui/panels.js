@@ -136,7 +136,7 @@ function asHTML(){
   return ivh+(live?'':'<p class="muted" style="margin:0 0 8px;font-size:14px">Bangun, jual, dan gadai bisa dilakukan saat giliranmu.</p>')+mine.map(j=>{
     const t=T[j],o=S.own[j];
     let st=o.m?'Digadai':t.t==='p'?(o.h===4?'Ruko':o.h?o.h+' rumah':(full(t.g,pi)?'Satu wilayah, sewa dobel':'Tanah kosong')):(t.t==='tr'?'Transportasi':'Utilitas');
-    const sewa=o.m?'':' · sewa '+(t.t==='ut'?'5× dadu':sh(rent(j)));
+    const sewa=o.m?'':' · sewa '+(t.t==='ut'?'20× dadu':sh(rent(j)));
     let b='';
     if(live){
       if(t.t==='p'&&!o.m){
@@ -159,8 +159,8 @@ function infoHTML(){
     h+=`<table class="rt"><tr><td>Harga tanah</td><td>${fmt(t.p)}</td></tr><tr><td>Sewa tanah kosong</td><td>${fmt(b)}</td></tr><tr><td>Satu wilayah penuh</td><td>${fmt(b*2)}</td></tr>`+
       [1,2,3].map(k=>`<tr><td>Dengan ${k} rumah</td><td>${fmt(b*MULT[k])}</td></tr>`).join('')+
       `<tr><td>Dengan ruko</td><td>${fmt(b*MULT[4])}</td></tr><tr><td>Biaya bangun</td><td>${fmt(hc(t))} / unit</td></tr><tr><td>Nilai gadai</td><td>${fmt(Math.floor(t.p/2))}</td></tr></table>`;
-  }else if(t.t==='tr')h+=`<p>Harga ${fmt(t.p)}. Sewa ${fmt(25)}, naik jadi ${fmt(50)} kalau punya Stasiun KRL dan Pelabuhan Merak sekaligus.</p>`;
-  else if(t.t==='ut')h+=`<p>Harga ${fmt(t.p)}. Sewa = jumlah dadu × ${fmt(5)}.</p>`;
+  }else if(t.t==='tr')h+=`<p>Harga ${fmt(t.p)}. Sewa ${fmt(100)}, naik jadi ${fmt(200)} kalau punya Stasiun KRL dan Pelabuhan Merak sekaligus.</p>`;
+  else if(t.t==='ut')h+=`<p>Harga ${fmt(t.p)}. Sewa = jumlah dadu × ${fmt(20)}.</p>`;
   if(o)h+=`<p>Pemilik: <b>${esc(S.players[o.o].name)}</b>${o.m?' (sedang digadai)':''}${o.h?` · ${o.h===4?'ruko':o.h+' rumah'}`:''}</p>`;
   else if(t.p)h+='<p class="muted">Belum ada pemilik.</p>';
   return h;

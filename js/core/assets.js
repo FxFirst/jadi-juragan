@@ -16,6 +16,6 @@ async function loadAssets(){
     ...Object.entries(ASSET_DIR.landmarks).map(async([k,u])=>{LM[k]=(await fetchText(u)).trim()}),
     fetchText(ASSET_DIR.map).then(s=>{MAP=s.trim()})
   ]);
-  ({MONAS,PALM,GADANG,TONGKONAN,GUNUNGAN,ONDEL,STUPA}=LM);
+  ({MONAS,PALM,GADANG,TONGKONAN,GUNUNGAN,ONDEL,STUPA,PURA,BETANG,HONAI}=LM);
 }
 const ASSETS_READY=loadAssets();

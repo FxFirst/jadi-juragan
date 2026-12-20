@@ -8,7 +8,10 @@ const ASSET_DIR={
   TONGKONAN:'assets/svg/landmarks/tongkonan.svg',
   GUNUNGAN:'assets/svg/landmarks/gunungan.svg',
   ONDEL:'assets/svg/landmarks/ondel.svg',
-  STUPA:'assets/svg/landmarks/stupa.svg'
+  STUPA:'assets/svg/landmarks/stupa.svg',
+  PURA:'assets/svg/landmarks/pura.svg',
+  BETANG:'assets/svg/landmarks/betang.svg',
+  HONAI:'assets/svg/landmarks/honai.svg'
   },
   map:'assets/svg/map.svg'              // peta Nusantara di tengah papan
 };

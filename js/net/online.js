@@ -67,7 +67,13 @@ async function createRoom(){
   try{
     await ON.db.doc('rooms/'+code).set({host:ON.me,status:'lobby',v:0,at:Date.now()});
     await joinRoom(code);
-  }catch(e){U.err='Gagal membuat room. Cek koneksi internet dan aturan Firestore, lalu coba lagi.'}
+  }catch(e){
+    console.error('createRoom gagal:',e);
+    const c=(e&&e.code)||'';
+    U.err=c==='permission-denied'?'Ditolak server (permission-denied). Tempel isi firebase/firestore.rules ke Firebase → Firestore → Rules, lalu Publish.'
+      :c==='unavailable'||c==='failed-precondition'||c==='not-found'?'Database Firestore belum dibuat atau tidak terjangkau ('+c+'). Buat dulu di Firebase → Firestore Database → Create database.'
+      :'Gagal membuat room'+(c?' ('+c+')':'')+'. Cek koneksi internet dan aturan Firestore, lalu coba lagi.';
+  }
   U.busy=false;renderMenu();
 }
 async function joinRoom(code){
