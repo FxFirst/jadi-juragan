@@ -55,8 +55,8 @@ function next(){
   log(`Giliran ${cur().name}.`);
   const np=cur();np.tc=(np.tc||0)+1;
   quizDeadline(S.turn);
-  // Giliran pertama tiap pemain yang masih menganggur: tawarkan pilihan pekerjaan.
-  if(!np.job&&!np.quiz&&np.tc===1){np.quiz={id:rid(),type:'pick',cpns:false};log(`${np.name} boleh memilih pekerjaan.`)}
+  // Giliran kedua tiap pemain yang masih menganggur: tawarkan pilihan pekerjaan.
+  if(!np.job&&!np.quiz&&np.tc===JOB_FROM_TURN){np.quiz={id:rid(),type:'pick',cpns:false};log(`${np.name} boleh memilih pekerjaan.`)}
   resolveCpns(S.turn);
   matureInv(S.turn);
   if(S.turn<=prev){S.round=(S.round||1)+1;tickCpns()}
@@ -86,8 +86,8 @@ function autoBroke(){
 }
 const mkP=(name,i,char,uid)=>({name,color:COLORS[i],char,uid:uid||null,money:START_MONEY,pos:0,inJail:false,jail:0,free:0,out:false,debtTo:null,job:null,lvl:0,laps:0,jl:0,rec:false,quiz:null,ds:SKIN_START[i%4]});
 function newState(players){
-  // Giliran pertama: pemain pertama langsung ditawari memilih pekerjaan.
-  if(players[0]){players[0].tc=1;players[0].quiz={id:rid(),type:'pick',cpns:false}}
+  // Putaran pertama semua pengangguran. Pemain pertama sudah menjalani giliran ke-1 (tc=1).
+  if(players[0])players[0].tc=1;
   return{cpnsDue:1+cpnsGap(),phase:'roll',players,own:{},turn:0,dice:[3,4],doubles:0,again:false,canBuy:false,pot:0,log:[],card:null,ks:shuffle([...KS.keys()]),du:shuffle([...DU.keys()]),sel:null,rolled:7,turnAt:Date.now(),startAt:Date.now(),round:1,tn:0,v:0}}
 function startLocal(){
   const n=+$('cnt').value,players=[];

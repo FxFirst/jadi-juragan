@@ -20,7 +20,8 @@ function lap(p){
   else{log(`${p.name} lewat GAJIAN. Masih pengangguran, gajinya Rp 0.`);fx(pi,'sad','Gaji 0',0)}
   if(p.quiz)return;
   const cpns=false;
-  if(!p.job){p.quiz={id:rid(),type:'pick',cpns};log(`${p.name} boleh ikut tes kerja${cpns?' atau tes CPNS':''}.`)}
+  if(!p.job&&(p.tc||0)<JOB_FROM_TURN)log(`${p.name} lewat GAJIAN, tapi lowongan kerja baru dibuka di putaran kedua.`);
+  else if(!p.job){p.quiz={id:rid(),type:'pick',cpns};log(`${p.name} boleh ikut tes kerja${cpns?' atau tes CPNS':''}.`)}
   else if((p.jl||0)>=3&&p.lvl<3&&p.job!=='pns'){p.quiz=mkAsk('promo',p.job);log(`${p.name} dapat jadwal tes kenaikan jabatan.`)}
   else if(cpns){p.quiz={id:rid(),type:'pick',cpns:true,only:true};log(`Pendaftaran CPNS dibuka untuk ${p.name}.`)}
 }

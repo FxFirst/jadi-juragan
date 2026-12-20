@@ -48,6 +48,7 @@ function draw(p,kind){
   }
   else if(c.offer){
     if(p.cpnsOk){p.money+=OFFER_BONUS;fx(S.turn,'happy','+'+sh(OFFER_BONUS),1);log(`${p.name} sudah lulus CPNS dan tinggal menunggu pelantikan, tidak butuh tawaran kerja. Dapat bonus ${fmt(OFFER_BONUS)}.`)}
+    else if(!p.job&&!p.quiz&&(p.tc||0)<JOB_FROM_TURN){p.money+=OFFER_BONUS;fx(S.turn,'happy','+'+sh(OFFER_BONUS),1);log(`${p.name} dapat tawaran kerja, tapi lowongan baru dibuka di putaran kedua. Sebagai gantinya dapat bonus ${fmt(OFFER_BONUS)}.`)}
     else if(!p.job&&!p.quiz){p.quiz={id:rid(),type:'pick',cpns:false};log(`${p.name} dapat tawaran tes kerja!`)}
     else{p.money+=OFFER_BONUS;fx(S.turn,'happy','+'+sh(OFFER_BONUS),1);log(`${p.name} sudah kerja, dapat bonus ${fmt(OFFER_BONUS)}.`)}
   }
