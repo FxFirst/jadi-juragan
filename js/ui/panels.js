@@ -4,12 +4,14 @@
 const preRoll=()=>S.busy&&S.roll&&S.roll.pre?S.roll.pre:null;
 const dMoney=i=>{const r=preRoll();return r&&r.m[i]!=null?r.m[i]:S.players[i].money};
 const dPot=()=>{const r=preRoll();return r?r.pot:S.pot};
+const CPNSVG=`<svg viewBox="0 0 40 40" aria-hidden="true"><rect x="9" y="7" width="22" height="29" rx="3" fill="#fff" stroke="#1b1b1b" stroke-width="2.4"/><rect x="15" y="4" width="10" height="6" rx="2" fill="#d7263d" stroke="#1b1b1b" stroke-width="2"/><path d="M14 17h12M14 22h12M14 27h7" stroke="#1b1b1b" stroke-width="2.2" stroke-linecap="round"/><path d="M24 28l3 3 5-6" fill="none" stroke="#139a4f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 const POTSVG=`<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M9 15h22l-2 19q-9 4-18 0Z" fill="#ffe9a8" stroke="#1b1b1b" stroke-width="2.4" stroke-linejoin="round"/><rect x="7" y="10" width="26" height="6" rx="2" fill="#f5c518" stroke="#1b1b1b" stroke-width="2.4"/><rect x="16" y="11.6" width="8" height="2.6" rx="1.3" fill="#1b1b1b"/><circle cx="20" cy="25" r="5.4" fill="#f5c518" stroke="#1b1b1b" stroke-width="2"/><text x="20" y="27.4" font-size="6.4" font-weight="700" text-anchor="middle" fill="#1b1b1b" font-family="Rubik,sans-serif">Rp</text></svg>`;
 function hudHTML(){
   const p=S.players[S.turn],live=p&&(S.phase==='roll'||S.phase==='act');
   let h=`<div class="h-tl"><div class="hlogo">Juragan<br>Nusantara</div></div>`;
   const pot=dPot();
-  h+=`<div class="h-tr">${live?`<span class="chip">${dot(p)}Giliran ${esc(p.name)}</span>`:''}${S.players.length?`<button class="ico pot${U.potTip?' on':''}" data-a="pottip" aria-label="Kas Pajak ${fmt(pot)}" title="Kas Pajak">${POTSVG}<b>${sh(pot)}</b></button>`:''}${U.potTip&&S.players.length?`<div class="tip">Kas Pajak <b>${fmt(pot)}</b><small>Dari pajak, denda, dan tol. Dibagi rata ke semua pemain saat ada yang mendarat di BANSOS.</small></div>`:''}</div>`;
+  const left=cpnsLeft(),open=!!S.cpns;
+  h+=`<div class="h-tr">${live?`<span class="chip turn">${dot(p)}<span class="tn"><small>Giliran </small>${esc(p.name)}</span><span class="jt">${esc(jtitle(p))}</span></span>`:''}${S.players.length?`<div class="icos"><button class="ico cpn${open?' hot':''}${U.tip===1?' on':''}" data-a="tip" data-i="1" aria-label="${open?'Tes CPNS dibuka':'Tes CPNS '+left+' putaran lagi'}" title="Tes CPNS">${CPNSVG}<b>${open?'Buka!':left+' put.'}</b></button><button class="ico pot${U.tip===0?' on':''}" data-a="tip" data-i="0" aria-label="Kas Pajak ${fmt(pot)}" title="Kas Pajak">${POTSVG}<b>${sh(pot)}</b></button></div>`:''}${U.tip===0&&S.players.length?`<div class="tip">Kas Pajak <b>${fmt(pot)}</b><small>Dari pajak, denda, dan tol. Dibagi rata ke semua pemain saat ada yang mendarat di BANSOS.</small></div>`:''}${U.tip===1&&S.players.length?`<div class="tip">${open?'Tes CPNS sedang dibuka!':'Tes CPNS <b>'+left+' putaran lagi</b>'}<small>${open?'Calon PNS dan PNS yang mau naik pangkat bisa ikut. Buka ikon soal di kiri.':'Dibuka untuk calon PNS baru dan PNS yang mau naik pangkat. 5 soal, lulus minimal 4 benar.'}</small></div>`:''}</div>`;
   const rollable=live&&S.phase==='roll'&&!S.busy&&canAct();
   const pr=preRoll(),empty=S.busy&&S.anim&&S.anim.hide;
   h+=`<div class="h-bl${rollable?' ready':''}"><div class="ember${empty?' empty':''}" id="ember" title="Ember dadu">${emberSVG(pr&&pr.d||S.dice)}</div></div>`;
@@ -87,7 +89,7 @@ function cpnsHTML(){
     const p=S.players[pi],on=S.mode==='online',who=on?'kamu':esc(p.name),key=c.id+':'+pi,st=U.cj[key];
     if(st==='no')return '';
     const a=(on?U.cans[c.id]:c.ans[pi])||[];
-    if(!st&&!a.length)return `<div class="qz cp"><b class="qh">Event: Tes CPNS dibuka</b><p class="qt">Untuk ${who}. 5 soal, lulus minimal 4 benar. PNS gajinya kecil, tapi dapat tunjangan tiap melangkah (makin jauh dari Jakarta makin besar), bonus deposito, dan kebal PHK. Tidak memakan giliran.</p><div class="qo">${btnI('cpj',pi,'Ikut tes CPNS','gold')}${btnI('cpx',pi,'Tidak ikut')}</div></div>`;
+    if(!st&&!a.length)return `<div class="qz cp"><b class="qh">${p.job==='pns'?'Tes CPNS: kenaikan pangkat':'Tes CPNS dibuka'}</b><p class="qt">Untuk ${who}. 5 soal, lulus minimal 4 benar. ${p.job==='pns'?`Lulus: naik dari ${esc(jtitle(p))} ke ${esc(JOBS.pns.t[Math.min(2,p.lvl||1)])}. Gagal tidak menurunkan pangkat.`:'PNS gajinya kecil, tapi dapat tunjangan tiap melangkah (makin jauh dari Jakarta makin besar), bonus deposito, dan kebal PHK.'} Tidak memakan giliran.</p><div class="qo">${btnI('cpj',pi,p.job==='pns'?'Ikut tes naik pangkat':'Ikut tes CPNS','gold')}${btnI('cpx',pi,'Tidak ikut')}</div></div>`;
     const qs=cpnsQs(pi);
     if(a.length>=CPN.n){const ok=qs.filter((qi,k)=>a[k]===Q.cpns[qi].a).length;return `<div class="qz cp"><b class="qh">Tes CPNS selesai</b><p class="${ok>=CPN.pass?'ok':'warn'}">${ok}/5 benar. ${ok>=CPN.pass?'Kemungkinan lulus!':'Belum cukup untuk lulus.'} Hasil resmi diumumkan saat giliran ${who} tiba.</p></div>`}
     const it=Q.cpns[qs[a.length]];
@@ -96,8 +98,9 @@ function cpnsHTML(){
 }
 function gbarHTML(){
   const mi=myIdx(),me=S.players[mi>=0?mi:S.turn];
-  return `${btn('tomenu','← Menu','s')}<span class="gtitle">Juragan Nusantara</span>${S.mode==='online'?`<span class="chip k">Room ${esc(S.code||'')}</span>`:''}<span class="chip k" id="gtime">Main ${mmss(playMs())}</span>`+
-    (me?`<span class="chip wal">${dot(me)}${S.mode==='online'?'Dompetku':'Saldo '+esc(me.name)} <span class="${dMoney(S.players.indexOf(me))<0?'neg':''}">${fmt(dMoney(S.players.indexOf(me)))}</span></span>`:'');
+  const mv=me?dMoney(S.players.indexOf(me)):0;
+  return `<button class="btn s gm" data-a="tomenu" aria-label="Menu"><b>←</b><span>Menu</span></button><span class="gtitle">Juragan Nusantara</span>${S.mode==='online'?`<span class="chip k rm"><small>Room </small>${esc(S.code||'')}</span>`:''}<span class="chip k" id="gtime"><i>⏱</i><small>Main </small><span id="gtv">${mmss(playMs())}</span></span>`+
+    (me?`<span class="chip wal" title="${S.mode==='online'?'Dompetku':'Saldo '+esc(me.name)}: ${fmt(mv)}">${dot(me)}<span class="wl">${S.mode==='online'?'Dompetku':'Saldo '+esc(me.name)}</span><b class="wv ${mv<0?'neg':''}"><span class="full">${fmt(mv)}</span><span class="sho">${sh(mv)}</span></b></span>`:'');
 }
 function actHTML(){
   if(S.phase==='over'){

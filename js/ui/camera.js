@@ -50,7 +50,10 @@ function follow(i,inst){
   sc.scrollBy({left:(r.left+r.width/2)-(sr.left+sr.width/2),top:(r.top+r.height/2)-(sr.top+sr.height/2),behavior:reduce||inst?'auto':'smooth'});
 }
 const PORT=matchMedia('(max-width:700px) and (orientation:portrait)');
-const ZMAX=()=>PORT.matches?3:2.2;
+// HP landscape (layar pendek): papan terlalu kecil kalau muat seluruhnya, jadi mulai dengan zoom lebih besar.
+const LAND=matchMedia('(orientation:landscape) and (max-height:540px)');
+const defZoom=()=>PORT.matches?1.8:LAND.matches?1.7:1;
+const ZMAX=()=>PORT.matches||LAND.matches?3:2.2;
 function barHTML(){
   if(U.screen!=='game'||(S.phase!=='roll'&&S.phase!=='act'))return '';
   const p=cur();if(!p)return '';

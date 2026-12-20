@@ -1,12 +1,14 @@
 const ROTF={1:[0,0],2:[90,0],3:[0,-90],4:[0,90],5:[-90,0],6:[0,180]};
 const W8={pelan:[4,4,3,2,2,1],kencang:[1,2,2,3,4,4]};
-function wdie(pw){const w=W8[pw]||[1,1,1,1,1,1],t=w.reduce((a,b)=>a+b);let r=Math.random()*t;for(let i=0;i<6;i++){r-=w[i];if(r<0)return i+1}return 6}
+// Sumber acak SEMUA kocokan dadu. Ganti isi `rand` (harus mengembalikan angka 0 sampai <1) untuk memakai PRNG lain.
+let rand=Math.random;
+function wdie(pw){const w=W8[pw]||[1,1,1,1,1,1],t=w.reduce((a,b)=>a+b);let r=rand()*t;for(let i=0;i<6;i++){r-=w[i];if(r<0)return i+1}return 6}
 // Lempar 2 dadu. Bobot pelan/kencang menggeser jumlah angka, tapi peluang dobel tetap 1/6
 // (bobot saja membuat 5-5 dan 6-6 terlalu sering keluar saat lempar kencang).
 function roll2(pw){
   const w=W8[pw]||[1,1,1,1,1,1],t=w.reduce((a,b)=>a+b),pd=w.reduce((s,x)=>s+(x/t)**2,0);
   const d1=wdie(pw);let d2=wdie(pw);
-  if(d2===d1&&Math.random()>(1/6)/pd){do d2=wdie(pw);while(d2===d1)}
+  if(d2===d1&&rand()>(1/6)/pd){do d2=wdie(pw);while(d2===d1)}
   return [d1,d2];
 }
 async function throwDice(d,pw){

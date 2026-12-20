@@ -49,7 +49,7 @@ MID=`<div class="mid">${BASE}${ud(-2.6,1.45,-0.35,3.1,'ks','Kesempatan')}${ud(0.
 const SL=[[30,86],[70,86],[30,66],[70,66]];
 const posOf=k=>S.anim&&S.anim.pi===k?S.anim.pos:S.players[k].pos;
 // Ukuran huruf label menyesuaikan kata terpanjang, supaya tetap ada ruang kosong di kiri-kanan petak.
-const lblFs=n=>Math.min(.14,.9/Math.max(...n.split(' ').map(w=>w.length))).toFixed(3);
+const lblFs=n=>Math.min(.14,.82/Math.max(...n.split(' ').map(w=>w.length))).toFixed(3);
 function tileHTML(t,i){
   const L=LAY[i],o=S.own[i],corner=i%6===0,cls=['tile','t-'+t.t];
   if(corner)cls.push('corner');

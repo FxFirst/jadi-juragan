@@ -12,7 +12,9 @@ function render(){
   setH($('act'),actHTML());
   setH($('gbar'),gbarHTML());
   if(S.phase==='over'){if(!U.overSeen){U.overSeen=true;U.pop=0}}else U.overSeen=false;
-  {const qh=quizHTML();if(!qh&&U.pop===3)U.pop=null;$('quiz').hidden=!qh||U.pop!==3;setH($('quiz'),qh);
+  {const qh=quizHTML(),cp=cur(),pq=cp&&cp.quiz&&cp.quiz.type==='pick'&&canAct()&&!S.busy&&(S.phase==='roll'||S.phase==='act')?cp.quiz.id:null;
+   if(pq&&U.quizOpened!==pq&&!U.info){U.quizOpened=pq;U.pop=3}
+   if(!qh&&U.pop===3)U.pop=null;$('quiz').hidden=!qh||U.pop!==3;setH($('quiz'),qh);
    $('act').hidden=U.pop!==0;$('pbox').hidden=U.pop!==1&&U.pop!==2;$('pop').hidden=U.pop==null;
    $('ptitle').textContent=POPS[U.pop]?POPS[U.pop][2]:'';setH($('dock'),dockHTML(!!qh))}
   setH($('tabs'),TABS.map((n,i)=>`<button class="tab${i===(U.tab===1?1:0)?' on':''}" data-a="tab" data-i="${i}">${n}</button>`).join(''));
@@ -49,7 +51,7 @@ document.addEventListener('change',e=>{
 });
 setInterval(()=>{
   if(U.screen!=='game'||!S.players.length)return;
-  const g=$('gtime');if(g)g.textContent='Main '+mmss(playMs());
+  const g=$('gtv');if(g)g.textContent=mmss(playMs());
   const cv=canVote();if(cv!==U.cvShown&&!S.busy){U.cvShown=cv;render()}
 },1000);
 setInterval(()=>{if(U.screen==='game'&&S.mode==='online'&&!S.busy&&!canAct()){setH($('act'),actHTML());setH($('mbar'),barHTML())}},10000);
@@ -60,7 +62,7 @@ function boot(d){
   else{S=blank();go('menu')}
   if(PR.code)initOnline();
 }
-const bd=$('board'),ro=new ResizeObserver(()=>{const t=(bd.offsetWidth/HX.W)+'px';bd.style.setProperty('--t',t);$('wl').style.setProperty('--t',t)});ro.observe(bd);setZoom(PORT.matches?1.8:1);PORT.addEventListener?.('change',()=>setZoom(PORT.matches?1.8:1));
+const bd=$('board'),ro=new ResizeObserver(()=>{const t=(bd.offsetWidth/HX.W)+'px';bd.style.setProperty('--t',t);$('wl').style.setProperty('--t',t)});ro.observe(bd);setZoom(defZoom());[PORT,LAND].forEach(m=>m.addEventListener?.('change',()=>setZoom(defZoom())));
 const H=window.claude?.hot;
 H?.snapshot?.(()=>({S,U}));
 ASSETS_READY.then(()=>{buildBoard();H?.ready?H.ready(boot):boot(H?.data??{})}).catch(e=>{document.body.insertAdjacentHTML('afterbegin','<p style="padding:16px;font:600 16px sans-serif">Gagal memuat aset: '+esc(e.message)+'. Jalankan lewat server lokal (lihat README), jangan buka file langsung.</p>');console.error(e)});

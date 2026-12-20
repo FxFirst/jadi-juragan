@@ -53,9 +53,11 @@ function next(){
   log(`Giliran ${cur().name}.`);
   const np=cur();np.tc=(np.tc||0)+1;
   quizDeadline(S.turn);
+  // Giliran pertama tiap pemain yang masih menganggur: tawarkan pilihan pekerjaan.
+  if(!np.job&&!np.quiz&&np.tc===1){np.quiz={id:rid(),type:'pick',cpns:false};log(`${np.name} boleh memilih pekerjaan.`)}
   resolveCpns(S.turn);
   matureInv(S.turn);
-  if(S.turn<=prev){S.round=(S.round||1)+1;if(!S.cpns&&S.round-(S.cpnsAt||0)>=CPN.gap&&Math.random()<CPN.chance){S.cpnsAt=S.round;openCpns()}}
+  if(S.turn<=prev){S.round=(S.round||1)+1;tickCpns()}
   checkVotes();
 }
 function bankrupt(pi=S.turn,why='bangkrut'){
@@ -68,8 +70,13 @@ function bankrupt(pi=S.turn,why='bangkrut'){
   if(alive.length<=1){S.phase='over';log(`${alive[0].name} jadi Juragan Nusantara!`)}
   else if(pi===S.turn)next();
 }
-const mkP=(name,i,char,uid)=>({name,color:COLORS[i],char,uid:uid||null,money:1500,pos:0,inJail:false,jail:0,free:0,out:false,debtTo:null,job:null,lvl:0,laps:0,jl:0,rec:false,quiz:null});
-function newState(players){return{phase:'roll',players,own:{},turn:0,dice:[3,4],doubles:0,again:false,canBuy:false,pot:0,log:[],card:null,ks:shuffle([...KS.keys()]),du:shuffle([...DU.keys()]),sel:null,rolled:7,turnAt:Date.now(),startAt:Date.now(),round:1,tn:0,v:0}}
+// Saldo awal Rp 50.000.000. Cukup untuk 2-3 tanah murah, belum cukup untuk langsung ambil Jakarta.
+const START_MONEY=250000;
+const mkP=(name,i,char,uid)=>({name,color:COLORS[i],char,uid:uid||null,money:START_MONEY,pos:0,inJail:false,jail:0,free:0,out:false,debtTo:null,job:null,lvl:0,laps:0,jl:0,rec:false,quiz:null});
+function newState(players){
+  // Giliran pertama: pemain pertama langsung ditawari memilih pekerjaan.
+  if(players[0]){players[0].tc=1;players[0].quiz={id:rid(),type:'pick',cpns:false}}
+  return{cpnsDue:1+cpnsGap(),phase:'roll',players,own:{},turn:0,dice:[3,4],doubles:0,again:false,canBuy:false,pot:0,log:[],card:null,ks:shuffle([...KS.keys()]),du:shuffle([...DU.keys()]),sel:null,rolled:7,turnAt:Date.now(),startAt:Date.now(),round:1,tn:0,v:0}}
 function startLocal(){
   const n=+$('cnt').value,players=[];
   for(let i=0;i<n;i++)players.push(mkP(($('n'+i).value.trim()||DEF[i]).slice(0,14),i,i));

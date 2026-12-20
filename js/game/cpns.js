@@ -1,7 +1,17 @@
 // Event tes CPNS.
 /* ---------- Event tes CPNS ---------- */
-// Event datang acak: tiap awal putaran ada peluang `chance`, paling cepat `gap` putaran setelah event sebelumnya.
-const CPN={n:5,pass:4,chance:.3,gap:2};
+// Tes CPNS dijadwalkan acak 3-6 putaran lagi (hitung mundur tampil di HUD). Saat hitungan habis, tes dibuka
+// untuk calon PNS baru dan PNS yang mau naik pangkat. Setelah ditutup, dijadwalkan lagi.
+const CPN={n:5,pass:4,gapMin:3,gapMax:6};
+const cpnsGap=()=>CPN.gapMin+Math.floor(Math.random()*(CPN.gapMax-CPN.gapMin+1));
+const planCpns=()=>{S.cpnsDue=(S.round||1)+cpnsGap()};
+const cpnsLeft=()=>S.cpns?0:Math.max(0,(S.cpnsDue||0)-(S.round||1));
+function tickCpns(){
+  if(S.cpns)return;
+  if(S.cpnsDue==null)planCpns();
+  else if((S.round||1)>=S.cpnsDue)openCpns();
+}
+const cpnsPromo=p=>p.job==='pns';
 function seedPick(seed,n,k){
   let h=2166136261;for(const c of seed)h=Math.imul(h^c.charCodeAt(0),16777619)>>>0;
   const a=[...Array(n).keys()];
@@ -11,10 +21,10 @@ function seedPick(seed,n,k){
 const cpnsQs=pi=>seedPick(S.cpns.id+':'+pi,Q.cpns.length,CPN.n);
 const activeN=()=>S.players.filter(p=>!p.out).length;
 function openCpns(){
-  const elig=S.players.map((p,i)=>i).filter(i=>{const p=S.players[i];return !p.out&&!p.rec&&p.job!=='pns'});
-  if(!elig.length)return;
-  S.cpns={id:rid(),at:S.tn||0,elig,done:[],ans:{}};
-  log(`Event: pendaftaran CPNS dibuka untuk ${elig.map(i=>S.players[i].name).join(', ')}. 5 soal, lulus minimal 4 benar. Jawab sebelum giliranmu berikutnya.`);
+  const elig=S.players.map((p,i)=>i).filter(i=>{const p=S.players[i];return !p.out&&!p.rec&&(p.job!=='pns'||(p.lvl||1)<3)});
+  if(!elig.length){planCpns();return}
+  S.cpns={id:rid(),at:S.tn||0,elig,done:[],ans:{}};S.cpnsDue=null;
+  log(`Tes CPNS dibuka untuk ${elig.map(i=>S.players[i].name).join(', ')} (calon PNS atau naik pangkat). 5 soal, lulus minimal 4 benar. Jawab sebelum giliranmu berikutnya.`);
 }
 function cpnsAnswers(pi){
   const p=S.players[pi];
@@ -29,8 +39,11 @@ function resolveCpns(pi){
   if(a&&a.length){
     const ok=qs.filter((qi,k)=>a[k]===Q.cpns[qi].a).length;
     if(p.rec)log(`${p.name} gugur dari tes CPNS karena punya catatan TILANG.`);
-    else if(a.length>=CPN.n&&ok>=CPN.pass){p.job='pns';p.lvl=1;p.jl=0;p.quiz=null;log(`${p.name} lulus tes CPNS (${ok}/5 benar) dan resmi jadi ${jtitle(p)}!`);fx(pi,'happy','Lulus CPNS!',1)}
-    else failQuiz(pi,`${p.name} gagal tes CPNS (${ok}/5 benar${a.length<CPN.n?', belum selesai':''}).`);
+    else if(a.length>=CPN.n&&ok>=CPN.pass){
+      if(cpnsPromo(p)){p.lvl=Math.min(3,(p.lvl||1)+1);p.jl=0;log(`${p.name} lulus tes CPNS (${ok}/5 benar) dan naik pangkat jadi ${jtitle(p)}!`);fx(pi,'happy','Naik pangkat!',1)}
+      else{p.job='pns';p.lvl=1;p.jl=0;p.quiz=null;log(`${p.name} lulus tes CPNS (${ok}/5 benar) dan resmi jadi ${jtitle(p)}!`);fx(pi,'happy','Lulus CPNS!',1)}
+    }
+    else failQuiz(pi,`${p.name} gagal tes ${cpnsPromo(p)?'kenaikan pangkat PNS':'CPNS'} (${ok}/5 benar${a.length<CPN.n?', belum selesai':''}).`);
   }
-  if(c.elig.every(i=>c.done.includes(i)||S.players[i].out))S.cpns=null;
+  if(c.elig.every(i=>c.done.includes(i)||S.players[i].out)){S.cpns=null;planCpns()}
 }

@@ -18,7 +18,7 @@ function lap(p){
   if(p.quiz)return;
   const cpns=false;
   if(!p.job){p.quiz={id:rid(),type:'pick',cpns};log(`${p.name} boleh ikut tes kerja${cpns?' atau tes CPNS':''}.`)}
-  else if((p.jl||0)>=3&&p.lvl<3){p.quiz=mkAsk('promo',p.job);log(`${p.name} dapat jadwal tes kenaikan jabatan.`)}
+  else if((p.jl||0)>=3&&p.lvl<3&&p.job!=='pns'){p.quiz=mkAsk('promo',p.job);log(`${p.name} dapat jadwal tes kenaikan jabatan.`)}
   else if(cpns){p.quiz={id:rid(),type:'pick',cpns:true,only:true};log(`Pendaftaran CPNS dibuka untuk ${p.name}.`)}
 }
 function resolveQuiz(pi,choice){

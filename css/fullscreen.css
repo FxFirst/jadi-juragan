@@ -138,3 +138,63 @@ html,body{height:100%}
   .ico{width:42px;height:42px}.ico svg{width:30px;height:30px}
 }
 @media (prefers-reduced-motion:reduce){.ccard,.tip,.ember .edice{animation:none}.h-bl.ready .ember{animation:none}}
+
+/* ---------- Bar atas responsif, ikon hitung mundur CPNS, tipografi HUD ---------- */
+#game .gbar{align-items:center}
+#game .gm b{display:none;font-size:18px;line-height:1}
+#game .gbar #gtime i{display:none;font-style:normal}
+#game .wal{min-width:0}
+#game .wal .wv{font-weight:700}
+#game .wal .wv.neg{color:#d7263d}
+#game .wal .sho{display:none}
+.chip.turn{gap:6px}
+.chip.turn .jt{font-weight:600;font-size:.82em;color:#6e5b5e}
+.chip.turn .jt::before{content:'·';margin-right:6px}
+.chip small{font:inherit}
+.icos{display:flex;gap:12px;justify-content:flex-end}
+.ico.cpn.hot{background:#fff7d6;animation:pop 1s ease-in-out infinite}
+.ico.cpn.hot b{background:#d7263d}
+.dot{flex:none}
+
+/* Layar sedang: bar atas lebih ringkas */
+@media(max-width:760px){
+  #game .gtitle{display:none}
+  #game .wal .wl{display:none}
+  #game .gbar .chip{font-size:13px}
+  #game .chip.turn .jt{display:none}
+}
+/* Layar kecil: ikon saja, angka diringkas */
+@media(max-width:560px){
+  #game .gbar{gap:6px;padding:6px 8px}
+  #game .gm{width:40px;padding:0}
+  #game .gm span{display:none}
+  #game .gm b{display:inline}
+  #game .gbar #gtime i{display:inline;margin-right:2px}
+  #game .gbar #gtime small{display:none}
+  #game .gbar .rm small{display:none}
+  #game .wal .full{display:none}
+  #game .wal .sho{display:inline}
+  #game .wal .sho::before{content:'👛 '}
+  #game .chip.turn .tn small{display:none}
+  #game .chip{font-size:12.5px;padding-right:9px;gap:5px}
+  #game .chip.turn{padding-right:11px}
+  .tip{font-size:13px}
+}
+
+/* HP landscape: tombol aksi pindah ke kanan bawah supaya tidak menutupi baris bawah papan */
+@media(orientation:landscape) and (max-height:540px){
+  #game #mbar{left:auto;right:max(12px,env(safe-area-inset-right));bottom:10px;transform:none;flex-direction:column;align-items:stretch;max-width:none;gap:6px}
+  #game #mbar .btn{min-width:116px;min-height:38px;padding:0 12px;font-size:15px}
+  #game #mbar .mbt{padding:6px 12px;font-size:13px}
+  #game .zoom{top:46%}
+  .h-bl .ember{width:64px}
+  .icos{gap:10px}
+}
+
+/* Teks soal/tawaran di popup: ikut tema (terang/gelap). Kartu CPNS punya latar terang sendiri, jadi teksnya tetap gelap. */
+.qz .qh,.qz .qq{color:var(--ink)}
+.qz .qt{color:var(--mut)}
+.qz.cp,.qz.cp .qh,.qz.cp .qq{color:#1b1b1b}
+.qz.cp .qt{color:#5d4b4e}
+.qz .warn{color:#ff6b7d}
+.qz.cp .warn{color:#d7263d}
