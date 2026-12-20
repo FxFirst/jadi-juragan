@@ -48,7 +48,8 @@ async function throwDice(d,pw){
       {transform:`translate(${ex+bx}px,${ey-bh}px) scale(1)`,offset:.84},
       {transform:`translate(${ex+bx*1.5}px,${ey}px) scale(1)`}],{duration:dur,easing:'ease-out',fill:'forwards'}).finished);
     const s=k?3:1,[ax,ay]=ROTF[d[j]];
-    const end=`rotateX(${-24+360*s}deg) rotateY(${32+360*(s+1)}deg) rotateX(${ax}deg) rotateY(${ay}deg)`;
+    // Berhenti LURUS menghadap layar (tanpa kemiringan): hanya sisi hasil yang terlihat, jadi angkanya tidak ambigu.
+    const end=`rotateX(${360*s}deg) rotateY(${360*(s+1)}deg) rotateX(${ax}deg) rotateY(${ay}deg)`;
     jobs.push(w.firstChild.animate([{transform:'rotateX(0deg) rotateY(0deg) rotateX(0deg) rotateY(0deg)'},{transform:end,offset:.82},{transform:end}],{duration:dur,easing:'ease-out',fill:'forwards'}).finished);
   });
   setTimeout(()=>em&&em.classList.remove('pour'),dur*.45);
