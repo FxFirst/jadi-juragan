@@ -21,7 +21,7 @@ const T=[
 {n:'Bandung',t:'p',g:8,p:207500,a:15,d:'Gedung Sate dan kafe estetik. Macet tiap akhir pekan.'},
 {n:'BANK JURAGAN',s:'BANK',t:'bank',a:'bank',x:'investasi',d:'Mampir ke sini untuk investasi (deposito, reksa dana, saham, kripto) atau pinjam KUR. Hasil investasi cair otomatis setelah beberapa giliran.'},
 {n:'Yogyakarta',s:'Jogja',t:'p',g:7,p:197500,a:19,d:'Tugu Jogja dan angkringan. Setiap sudutnya katanya romantis.'},
-{n:'BANSOS',t:'park',a:'bansos',x:'bagi pajak',d:'Posko bantuan sosial. Siapa pun yang mendarat di sini membuka Kas Pajak, lalu isinya dibagi rata ke semua pemain.'},
+{n:'BANSOS',t:'park',a:'bansos',x:'ambil pajak',d:'Posko bantuan sosial. Pemain yang mendarat di sini mengambil seluruh Kas Pajak sendirian. Pemain lain tidak kebagian.'},
 {n:'Solo',t:'p',g:7,p:202500,a:'solo',d:'Kota keraton dengan rumah joglo. Serabi dan selat solo bikin kangen.'},
 {n:'Kesempatan',t:'ks',a:9,d:'Ambil kartu Kesempatan. Bisa viral, bisa juga kena tilang.'},
 {n:'Surabaya',t:'p',g:6,p:185000,a:20,d:'Kota Pahlawan, rumahnya Suro dan Boyo. Panasnya bikin semangat.'},

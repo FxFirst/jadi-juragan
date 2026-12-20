@@ -34,7 +34,7 @@ ${btn('start','Mulai main','gold big')}${back}</div>`;
 <li>Pilih lempar <b>Pelan</b> (cenderung angka kecil) atau <b>Kencang</b> (cenderung angka besar). Hasilnya tetap untung-untungan.</li>
 <li>Mendarat di tanah kosong boleh dibeli. Mendarat di tanah orang wajib bayar sewa.</li>
 <li>Kuasai satu wilayah (2 kota warna sama): sewa dobel dan boleh bangun sampai 3 rumah, lalu Ruko.</li>
-<li>Pajak, denda, tol, dan kartu yang menyuruh bayar masuk <b>Kas Pajak</b>. Siapa pun yang mendarat di <b>BANSOS</b> membuka kasnya, lalu isinya dibagi rata ke semua pemain.</li>
+<li>Pajak, denda, tol, dan kartu yang menyuruh bayar masuk <b>Kas Pajak</b>. Pemain yang mendarat di <b>BANSOS</b> mengambil seluruh isi kasnya sendirian, pemain lain tidak kebagian.</li>
 <li>Dadu dobel: lempar lagi. Dobel 3 kali berturut-turut: kena razia.</li>
 <li>Angka dadu = sisi yang menghadap ke ATAS. Ketuk ember di kiri bawah untuk ganti skin dadumu (10 pilihan). Tombol speaker di atas menyalakan/mematikan suara.</li>
 <li>Aset dibagi dua tab: Properti (tanah dan bangunan) dan Perbankan (investasi dan pinjaman). Saat saldo minus, investasi bisa dicairkan lebih awal seharga 90% modal supaya tidak bangkrut.</li>

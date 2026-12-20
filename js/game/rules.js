@@ -83,12 +83,11 @@ function land(p){
   else if(t.t==='bank'){S.bank=true;log(`${p.name} mampir ke BANK JURAGAN. Bisa investasi atau pinjam KUR.`)}
   else if(t.t==='leb'){const amt=p.job?JOBS[p.job].g[(p.lvl||1)-1]:ANGPAU;p.money+=amt;fx(S.turn,'happy','THR +'+sh(amt),1);log(`${p.name} libur Lebaran, dapat ${p.job?'THR':'angpau keluarga'} ${fmt(amt)}.`)}
   else if(t.t==='park'){
-    // Kas Pajak dibagi rata ke semua pemain yang masih main (sisa pembagian tetap di kas).
-    const alive=S.players.map((q,qi)=>qi).filter(qi=>!S.players[qi].out),share=Math.floor(S.pot/alive.length/10)*10;
-    if(share>0){
-      alive.forEach(qi=>{S.players[qi].money+=share;fx(qi,'happy','Bansos +'+sh(share),1)});
-      S.pot-=share*alive.length;
-      log(`${p.name} membuka BANSOS! Kas Pajak dibagi rata, tiap pemain dapat ${fmt(share)}.`);
+    // Kas Pajak diambil SEMUA oleh pemain yang mendarat di BANSOS (bukan dibagi ke semua pemain).
+    const take=S.pot;
+    if(take>0){
+      p.money+=take;S.pot=0;fx(S.players.indexOf(p),'happy','Bansos +'+sh(take),1);
+      log(`${p.name} mendarat di BANSOS dan mengambil seluruh Kas Pajak ${fmt(take)}!`);
     }
     else log(`${p.name} mampir ke posko BANSOS. Kas Pajak masih kosong.`);
   }
