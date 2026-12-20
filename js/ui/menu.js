@@ -29,7 +29,7 @@ ${DEF.map((d,i)=>`<label class="pn" data-k="${i}"${i>=2?' hidden':''} style="dis
 ${btn('start','Mulai main','gold big')}${back}</div>`;
   }
   if(U.screen==='rules'){
-    return `<div class="mcard"><h2>Cara main</h2><ul>
+    return `<div class="mcard"><h2>Cara main</h2><p class="mtag">Ketuk bagian yang ingin kamu baca. Di dalam game, tips juga muncul sendiri tepat saat dibutuhkan.</p><div class="hlist">${helpListHTML()}</div><details class="hfull"><summary>Aturan lengkap (untuk yang mau detail)</summary><ul>
 <li>Tiap pemain mulai dengan Rp 300.000.</li>
 <li>Pilih lempar <b>Pelan</b> (cenderung angka kecil) atau <b>Kencang</b> (cenderung angka besar). Hasilnya tetap untung-untungan.</li>
 <li>Mendarat di tanah kosong boleh dibeli. Mendarat di tanah orang wajib bayar sewa.</li>
@@ -51,7 +51,7 @@ ${btn('start','Mulai main','gold big')}${back}</div>`;
 <li><b>BANK JURAGAN</b>: mendarat di sini boleh investasi Deposito, Reksa Dana, Saham, atau Kripto (maks 3 aktif), atau pinjam KUR. Hasil cair otomatis setelah beberapa giliranmu, bisa untung bisa rugi.</li>
 <li><b>Sudahi permainan</b>: setelah 20 menit, tiap pemain bisa memilih sudahi. Kalau 3 dari 4 pemain setuju (2 pemain: keduanya), permainan selesai dan yang terkaya menang.</li>
 <li>Online: pemain yang diam lebih dari 1 menit bisa dilewati giliran oleh pemain lain.</li>
-</ul>${back}</div>`;
+</ul></details>${back}</div>`;
   }
   const loc=load(),hasLocal=loc&&(loc.phase==='roll'||loc.phase==='act');
   const code=ON.code||PR.code;

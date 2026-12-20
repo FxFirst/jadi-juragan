@@ -8,7 +8,7 @@ function go(scr){
   window.scrollTo(0,0);
 }
 
-function act(a,i){
+function act(a,i,t){
   if(a!=='endgame')S.confirmEnd=false;
   if(a!=='new')S.confirmNew=false;
   const GAME=['rollp','rollk','payjail','usefree','buy','end','bankrupt','build','sell','mort','unmort','inv','loan','sellinv'];
@@ -29,7 +29,13 @@ function act(a,i){
     case 'leave':leaveRoom();return;
     case 'ostart':startOnline();return;
     case 'start':startLocal();return;
-    case 'tomenu':U.info=false;U.pop=null;go('menu');return;
+    case 'help':helpOpen(t);return;
+    case 'closehelp':helpClose();return;
+    case 'gok':guideOk();return;
+    case 'gtoff':guideOff();helpRender();return;
+    case 'guideon':GST.off=false;gSave();helpRender();guideUpdate();flash('Panduan menyala lagi.');return;
+    case 'greset':guideReset();helpRender();guideUpdate();return;
+    case 'tomenu':U.info=false;U.pop=null;U.helpOpen=false;go('menu');return;
     case 'tab':U.tab=i;U.pop=i===0?1:2;render();return;
     case 'pop':U.pop=U.pop===i?null:i;if(i===1)U.tab=0;if(i===2&&U.tab!==2)U.tab=1;render();return;
     case 'closepop':U.pop=null;render();return;

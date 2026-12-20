@@ -25,7 +25,7 @@ function render(){
   setH($('tabs'),TABS.map((n,i)=>U.pop===2&&i>0?`<button class="tab${i===(U.tab|0)?' on':''}" data-a="tab" data-i="${i}">${n}</button>`:'').join(''));
   setH($('pane'),paneHTML());
   {const ip=$('ipop');ip.hidden=!(U.info&&S.sel!=null);if(!ip.hidden)setH(ip,`<div class="icard" role="dialog" aria-label="Info petak"><button class="btn s ix" data-a="closeinfo" aria-label="Tutup">Tutup</button>${infoHTML()}</div>`)}
-  spawnPops();watchSound();
+  spawnPops();watchSound();helpRender();guideUpdate();
   if(S.ires&&U.iresTimer!==S.ires.id){const id=S.ires.id;U.iresTimer=id;setTimeout(()=>{if(S.ires&&S.ires.id===id&&U.iresHide!==id){U.iresHide=id;render()}},6500)}
   if(S.bk&&U.bkTimer!==S.bk.id){const id=S.bk.id;U.bkTimer=id;setTimeout(()=>{if(S.bk&&S.bk.id===id&&U.bkHide!==id){U.bkHide=id;render()}},5000)}
   save();
@@ -33,10 +33,11 @@ function render(){
 
 document.addEventListener('click',e=>{
   const b=e.target.closest('[data-a]');
-  if(b){if(b.disabled)return;if(!/^(snd|rollp|rollk)$/.test(b.dataset.a))SFX.click();act(b.dataset.a,+b.dataset.i);return}
+  if(b){if(b.disabled)return;if(!/^(snd|rollp|rollk)$/.test(b.dataset.a))SFX.click();act(b.dataset.a,+b.dataset.i,b.dataset.t);return}
   const t=e.target.closest('.tile');
   if(t){S.sel=+t.dataset.i;U.info=true;render();return}
   if(e.target.id==='ipop'){U.info=false;render()}
+  else if(e.target.id==='help')helpClose();
   else if(e.target.id==='pop'){U.pop=null;render()}
 });
 document.addEventListener('keydown',e=>{
@@ -46,7 +47,8 @@ document.addEventListener('keydown',e=>{
     const n=document.querySelector(`.tile[data-i="${i}"]`);if(n)n.focus();
   }
   if(e.key==='Enter'&&e.target.id==='jcode')joinRoom(U.jcode);
-  if(e.key==='Escape'&&U.info){U.info=false;render()}
+  if(e.key==='Escape'&&U.helpOpen)helpClose();
+  else if(e.key==='Escape'&&U.info){U.info=false;render()}
   else if(e.key==='Escape'&&U.pop!=null){U.pop=null;render()}
   if((e.key==='Enter'||e.key===' ')&&e.target.closest&&e.target.closest('.h-br')){e.preventDefault();act('hidecard')}
 });

@@ -52,7 +52,7 @@ function buyHTML(){
   return `<div class="ccard" role="dialog" aria-label="Beli ${esc(t.n)}?">
 <div class="cband" style="background:${col}">${grp}</div>
 <div class="cart"><svg viewBox="0 0 40 30">${ART[t.a]||''}</svg></div>
-<h3>${t.n}</h3><p class="cdesc">${t.d}</p>
+<h3>${t.n}</h3>${(()=>{const h=cardHintHTML();return h||`<p class="cdesc">${t.d}</p>`})()}
 <div class="cstats"><div><small>Harga</small><b>${fmt(bp)}</b>${bp<t.p?'<em>harga nawar</em>':''}</div><div><small>Sewa</small><b>${sewa}</b></div></div>
 <p class="cmoney${short?' neg':''}">Saldo ${esc(p.name)}: ${fmt(p.money)}${short?' · belum cukup':''}</p>
 <div class="cbtn">${btn('end','Lewati','')}${btn('buy','Beli','gold',short)}</div></div>`;
@@ -250,7 +250,7 @@ function footHTML(){
 const TABS=['Pemain','Properti','Perbankan'];
 const POPS=[['act','🎲','Giliran'],['pl','👥','Pemain'],['as','🏠','Aset'],['quiz','📝','Soal tes']];
 function dockHTML(hasQ){
-  return POPS.map((p,i)=>i===3&&!hasQ?'':`<button class="dk${U.pop===i?' on':''}${i===3&&U.pop!==3?' alert':''}" data-a="pop" data-i="${i}" aria-label="${p[2]}" title="${p[2]}">${p[1]}${i===3?'<b class="bdg"></b>':''}</button>`).join('');
+  return POPS.map((p,i)=>i===3&&!hasQ?'':`<button class="dk${U.pop===i?' on':''}${i===3&&U.pop!==3?' alert':''}" data-a="pop" data-i="${i}" aria-label="${p[2]}" title="${p[2]}">${p[1]}${i===3?'<b class="bdg"></b>':''}</button>`).join('')+`<button class="dk help" data-a="help" aria-label="Bantuan" title="Bantuan">❓</button>`;
 }
 function paneHTML(){
   const t=U.tab|0;
