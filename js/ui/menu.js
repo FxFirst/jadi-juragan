@@ -36,7 +36,7 @@ ${btn('start','Mulai main','gold big')}${back}</div>`;
 <li>Kuasai satu wilayah (2 kota warna sama): sewa dobel dan boleh bangun sampai 3 rumah, lalu Ruko.</li>
 <li>Pajak, denda, dan kartu yang menyuruh bayar masuk Kas Warkop. Siapa mendarat di WARKOP ambil semuanya.</li>
 <li>Dadu dobel: lempar lagi. Dobel 3 kali berturut-turut: kena razia.</li>
-<li>Di TILANG: bayar denda Rp 10.000, pakai kartu Bebas Tilang, atau coba dobel (maks 3 kali).</li>
+<li>Di TILANG: bayar denda Rp 500.000, pakai kartu Bebas Tilang, atau coba dobel (maks 3 kali).</li>
 <li>Saldo minus: gadai tanah atau jual rumah dulu. Kalau tetap tidak cukup, bangkrut.</li>
 <li><b>Semua mulai sebagai pengangguran</b> dengan gaji Rp 0. Setelah lewat GAJIAN, boleh pilih kerja: Staf Kantor, Guru, Pedagang, atau Pengusaha, lalu kerjakan soal tesnya.</li>
 <li>Soal tidak menghentikan permainan. Jawab kapan saja sebelum giliranmu berikutnya. Makin banyak pemain, makin lama waktunya. Belum dijawab saat giliranmu tiba = gagal.</li>
@@ -44,7 +44,7 @@ ${btn('start','Mulai main','gold big')}${back}</div>`;
 <li><b>Event CPNS</b> dibuka tiap 2 putaran meja untuk semua yang belum pernah ditahan di TILANG. Isinya 5 soal, lulus minimal 4 benar. Dijawab kapan saja tanpa memakan giliran. PNS gajinya kecil, tapi dapat tunjangan tiap melangkah. Makin jauh dari Jakarta makin besar, Raja Ampat paling besar.</li>
 <li>Bonus tiap pekerjaan: Staf dapat uang lembur saat dobel. Guru dapat uang les tiap pemain lain gagal tes. Pedagang diskon 10% beli tanah, tapi gajinya naik-turun. Pengusaha bangun rumah 25% lebih murah, tapi kadang rugi. PNS kebal PHK.</li>
 <li>Pernah ditahan di TILANG = catatan buruk: tidak bisa ikut CPNS. PNS yang ditahan turun pangkat, atau diberhentikan kalau pangkatnya sudah paling rendah.</li>
-<li>Papan berbentuk segi enam dengan 36 petak. JALAN TOL: bayar Rp 4.000 lalu langsung meluncur ke WARKOP. LIBUR LEBARAN: dapat THR sebesar satu kali gaji, pengangguran dapat angpau Rp 6.000.</li>
+<li>Papan berbentuk segi enam dengan 36 petak. JALAN TOL: bayar Rp 250.000 lalu langsung meluncur ke WARKOP. LIBUR LEBARAN: dapat THR sebesar satu kali gaji, pengangguran dapat angpau Rp 1.000.000.</li>
 <li><b>BANK JURAGAN</b>: mendarat di sini boleh investasi Deposito, Reksa Dana, Saham, atau Kripto (maks 3 aktif), atau pinjam KUR. Hasil cair otomatis setelah beberapa giliranmu, bisa untung bisa rugi.</li>
 <li><b>Sudahi permainan</b>: setelah 20 menit, tiap pemain bisa memilih sudahi. Kalau 3 dari 4 pemain setuju (2 pemain: keduanya), permainan selesai dan yang terkaya menang.</li>
 <li>Online: pemain yang diam lebih dari 1 menit bisa dilewati giliran oleh pemain lain.</li>

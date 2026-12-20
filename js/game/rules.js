@@ -76,9 +76,9 @@ function land(p){
     else{const r=rent(i);pay(p,o.o,r);fx(o.o,'happy','+'+sh(r),1);fx(S.turn,'sad','-'+sh(r),0);log(`${p.name} bayar sewa ${fmt(r)} ke ${S.players[o.o].name} di ${t.n}.`)}
   }
   else if(t.t==='tax'){pay(p,null,t.v);fx(S.turn,'sad','-'+sh(t.v),0);log(`${p.name} kena Pajak Gengsi ${fmt(t.v)}. Masuk Kas Warkop.`)}
-  else if(t.t==='tol'){pay(p,null,20);log(`${p.name} masuk JALAN TOL, bayar ${fmt(20)} lalu melaju bebas hambatan ke WARKOP.`);p.pos=18;land(p)}
+  else if(t.t==='tol'){pay(p,null,TOL);log(`${p.name} masuk JALAN TOL, bayar ${fmt(TOL)} lalu melaju bebas hambatan ke WARKOP.`);p.pos=18;land(p)}
   else if(t.t==='bank'){S.bank=true;log(`${p.name} mampir ke BANK JURAGAN. Bisa investasi atau pinjam KUR.`)}
-  else if(t.t==='leb'){const amt=p.job?JOBS[p.job].g[(p.lvl||1)-1]:30;p.money+=amt;fx(S.turn,'happy','THR +'+sh(amt),1);log(`${p.name} libur Lebaran, dapat ${p.job?'THR':'angpau keluarga'} ${fmt(amt)}.`)}
+  else if(t.t==='leb'){const amt=p.job?JOBS[p.job].g[(p.lvl||1)-1]:ANGPAU;p.money+=amt;fx(S.turn,'happy','THR +'+sh(amt),1);log(`${p.name} libur Lebaran, dapat ${p.job?'THR':'angpau keluarga'} ${fmt(amt)}.`)}
   else if(t.t==='park'){
     if(S.pot>0){fx(S.turn,'happy','+'+sh(S.pot),1);p.money+=S.pot;log(`${p.name} ngopi di Warkop dan ambil kas ${fmt(S.pot)}!`);S.pot=0}
     else log(`${p.name} ngopi di Warkop. Kasnya kosong melompong.`);

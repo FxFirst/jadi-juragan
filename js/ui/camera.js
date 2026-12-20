@@ -25,7 +25,7 @@ function barHTML(){
   if(!canAct())return `<span class="mbt">Menunggu ${esc(p.name)}...</span>${q}`;
   if(p.money<0)return btn('goaset','Saldo minus: atur aset','danger')+q;
   let b='';
-  if(S.phase==='roll'){b=btn('rollp','Pelan')+btn('rollk','Kencang!','gold');if(p.inJail&&p.free)b+=btn('usefree','Kartu bebas','s');else if(p.inJail&&p.money>=50)b+=btn('payjail','Bayar denda','s')}
+  if(S.phase==='roll'){b=btn('rollp','Pelan')+btn('rollk','Kencang!','gold');if(p.inJail&&p.free)b+=btn('usefree','Kartu bebas','s');else if(p.inJail&&p.money>=FINE)b+=btn('payjail','Bayar denda','s')}
   else{if(S.bank)b+=btn('gobank','Bank','gold');if(S.canBuy){const t=T[p.pos],bp=buyPrice(p,t);b+=btn('buy','Beli '+sh(bp),'gold',p.money<bp)}b+=btn('end',S.again&&!p.inJail?'Lempar lagi':(S.canBuy?'Lewati':'Selesai'),'pri')}
   return b+q;
 }
