@@ -48,6 +48,8 @@ MID=`<div class="mid">${BASE}${ud(-2.6,1.45,-0.35,3.1,'ks','Kesempatan')}${ud(0.
 }
 const SL=[[30,86],[70,86],[30,66],[70,66]];
 const posOf=k=>S.anim&&S.anim.pi===k?S.anim.pos:S.players[k].pos;
+// Ukuran huruf label menyesuaikan kata terpanjang, supaya tetap ada ruang kosong di kiri-kanan petak.
+const lblFs=n=>Math.min(.14,.9/Math.max(...n.split(' ').map(w=>w.length))).toFixed(3);
 function tileHTML(t,i){
   const L=LAY[i],o=S.own[i],corner=i%6===0,cls=['tile','t-'+t.t];
   if(corner)cls.push('corner');
@@ -57,14 +59,14 @@ function tileHTML(t,i){
   const oc=o?S.players[o.o].color:null;
   let bld='';
   if(o&&o.h){if(o.h===4)bld=box(.29,.3,.42,1.15,oc,'tall');else for(let k=0;k<o.h;k++)bld+=box(.08+k*.3,.36,.24,.3,oc,'house')}
-  const here=S.players.map((p,k)=>({p,k})).filter(q=>!q.p.out&&posOf(q.k)===i);
+  const here=S.players.map((p,k)=>({p,k})).filter(q=>!q.p.out&&posOf(q.k)===i&&!(S.anim&&S.anim.hide&&S.anim.pi===q.k));
   const now=Date.now();
   const toks=here.map((q,n)=>{const [x,y]=here.length===1?[50,82]:SL[n],md=moodOf(q.k);return `<i class="shd" style="left:${x}%;top:${y}%"></i>${bb(x,y,.8,1.07,charSVG(q.p,q.k,md),'pawn m-'+md.m+(S.mover===q.k?' hop':''),'--dl:-'+md.dl+'ms')}`}).join('')+
     (S.pops||[]).filter(x=>x.i===i&&x.u>now&&(x.s||x.u-1700)<=now).map(x=>bb(50,75,1.8,1.55,`<span class="${x.g?'up':'dn'}">${esc(x.t)}</span>`,'pop','--dl:-'+(now-(x.s||x.u-1700))+'ms')).join('');
   const sub=t.p?sh(t.p):t.t==='tax'?'bayar '+sh(t.v):t.x||'';
   const art=`<span class="art"><svg viewBox="0 0 40 30">${ART[t.a]||''}</svg></span>`;
   const body=corner?`${art}<span class="cn">${t.n}</span>${sub?`<small>${sub}</small>`:''}`:
-    `${t.t==='p'?`<span class="band" style="background:${G[t.g].c}"></span>`:''}${art}<span class="lbl${(t.s||t.n).split(' ').some(w=>w.length>8)?' long':''}"><b>${t.s||t.n}</b>${sub?`<small>${sub}</small>`:''}</span>`;
+    `${t.t==='p'?`<span class="band" style="background:${G[t.g].c}"></span>`:''}${art}<span class="lbl" style="--fs:${lblFs(t.s||t.n)}"><b>${t.s||t.n}</b>${sub?`<small>${sub}</small>`:''}</span>`;
   const bg=oc&&!o.m?`;background:color-mix(in srgb,${oc} 22%,#fffaf0)`:'';
   return `<div class="${cls.join(' ')}" data-i="${i}" style="left:${L.x}%;top:${L.y}%;width:${L.w}%;height:${L.h}%;--ta:${L.r}deg${bg}" role="button" tabindex="0" aria-label="${t.n}">${body}`+
     (o?`<i class="own" style="background:${oc}"></i>`:'')+`<div class="toks">${bld}${toks}</div></div>`;

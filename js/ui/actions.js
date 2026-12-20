@@ -65,6 +65,7 @@ function act(a,i){
     case 'goquiz':U.pop=3;render();return;
     case 'gobank':U.pop=0;render();return;
     case 'goaset':U.tab=1;U.pop=2;render();return;
+    case 'pottip':U.potTip=!U.potTip;render();return;
     case 'zin':setZoom((U.zoom||1)+.4);return;
     case 'zout':setZoom((U.zoom||1)-.4);return;
     case 'pickjob':{

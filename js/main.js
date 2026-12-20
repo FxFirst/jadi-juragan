@@ -8,6 +8,7 @@ function render(){
   $('board').innerHTML=T.map(tileHTML).join('')+MID;
   $('hud').innerHTML=hudHTML();
   $('mbar').innerHTML=barHTML();
+  {const ch=choiceHTML(),ce=$('choice');ce.hidden=!ch;if(ce.innerHTML!==ch)ce.innerHTML=ch}
   $('act').innerHTML=actHTML();
   $('gbar').innerHTML=gbarHTML();
   if(S.phase==='over'){if(!U.overSeen){U.overSeen=true;U.pop=0}}else U.overSeen=false;
@@ -59,7 +60,7 @@ function boot(d){
   else{S=blank();go('menu')}
   if(PR.code)initOnline();
 }
-const bd=$('board'),ro=new ResizeObserver(()=>bd.style.setProperty('--t',(bd.offsetWidth/HX.W)+'px'));ro.observe(bd);setZoom(PORT.matches?1.8:1);PORT.addEventListener?.('change',()=>setZoom(PORT.matches?1.8:1));
+const bd=$('board'),ro=new ResizeObserver(()=>{const t=(bd.offsetWidth/HX.W)+'px';bd.style.setProperty('--t',t);$('wl').style.setProperty('--t',t)});ro.observe(bd);setZoom(PORT.matches?1.8:1);PORT.addEventListener?.('change',()=>setZoom(PORT.matches?1.8:1));
 const H=window.claude?.hot;
 H?.snapshot?.(()=>({S,U}));
 ASSETS_READY.then(()=>{buildBoard();H?.ready?H.ready(boot):boot(H?.data??{})}).catch(e=>{document.body.insertAdjacentHTML('afterbegin','<p style="padding:16px;font:600 16px sans-serif">Gagal memuat aset: '+esc(e.message)+'. Jalankan lewat server lokal (lihat README), jangan buka file langsung.</p>');console.error(e)});

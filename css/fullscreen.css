@@ -73,3 +73,68 @@ html,body{height:100%}
   #game .h-br{max-width:60%;bottom:70px}
   #game .h-bl{bottom:68px}
 }
+
+/* Zoom pindah ke tepi kanan tengah, tersusun vertikal dan lebih ramping */
+#game .zoom{right:max(10px,env(safe-area-inset-right));top:50%;bottom:auto;transform:translateY(-50%);grid-auto-flow:row;gap:6px}
+#game .zoom button{width:38px;height:38px;border-radius:10px;font-size:20px;box-shadow:2px 2px 0 #1b1b1b;transition:transform .12s,box-shadow .12s}
+#game .zoom button:active{transform:translate(2px,2px);box-shadow:0 0 0 #1b1b1b}
+
+/* Ember dadu (pengganti dadu di pojok kiri bawah) */
+.ember{width:clamp(70px,8.5vw,104px);aspect-ratio:1;transform-origin:50% 88%;filter:drop-shadow(0 0 0 transparent)}
+.ember svg{display:block;width:100%;height:100%;overflow:visible}
+.ember .edice{transition:opacity .2s,transform .25s;transform-origin:48px 34px}
+.ember.empty .edice{opacity:0;transform:translateY(8px) scale(.7)}
+.ember:not(.empty) .edice{animation:dicein .35s cubic-bezier(.3,1.6,.5,1)}
+.ember.pour{transform:rotate(22deg);transition:transform .18s ease-out}
+.h-bl.ready .ember{animation:float 1.3s ease-in-out infinite}
+@keyframes dicein{from{transform:translateY(10px) scale(.6);opacity:0}}
+
+/* Ikon Kas Pajak (pengganti chip panjang) */
+.ico{position:relative;width:48px;height:48px;padding:0;border-radius:14px;border:2.5px solid #1b1b1b;background:#fff;box-shadow:3px 3px 0 #1b1b1b;cursor:pointer;display:grid;place-items:center;transition:transform .12s,box-shadow .12s}
+.ico:active{transform:translate(2px,2px);box-shadow:1px 1px 0 #1b1b1b}
+.ico.on{background:#fff7d6}
+.ico svg{width:34px;height:34px;margin-top:-6px}
+.ico b{position:absolute;left:50%;bottom:-9px;transform:translateX(-50%);background:#1b1b1b;color:#fff;font:700 11px/1 Rubik,sans-serif;padding:3px 6px;border-radius:999px;white-space:nowrap}
+.tip{width:min(240px,60vw);background:#fff;color:#1b1b1b;border:2.5px solid #1b1b1b;border-radius:12px;box-shadow:3px 3px 0 #1b1b1b;padding:9px 11px;font-size:14px;margin-top:6px;animation:tipin .18s ease-out}
+.tip small{display:block;color:#5d4b4e;font-size:12px;line-height:1.35;margin-top:3px}
+@keyframes tipin{from{opacity:0;transform:translateY(-4px)}}
+
+/* Lapisan bidak berjalan: salinan transform papan, berisi bidak yang sedang melangkah */
+.wlayer{pointer-events:none;position:absolute!important}
+.walker{position:absolute;width:0;height:0;transform:translateZ(3px);transform-style:preserve-3d}
+.walker .shd{left:0;top:0}
+.wj{position:absolute;left:0;top:0;transform-style:preserve-3d}
+.walker .bb svg{transform-origin:50% 100%}
+
+/* Kartu keputusan beli di tengah layar */
+.choice{position:absolute;inset:0;z-index:7;display:grid;place-items:center;pointer-events:none;padding:12px}
+.choice[hidden]{display:none}
+.ccard{pointer-events:auto;width:min(300px,86vw);background:#fffaf0;color:#1b1b1b;border:3px solid #1b1b1b;border-radius:18px;box-shadow:6px 6px 0 #1b1b1b;overflow:hidden;text-align:center;animation:cardin .32s cubic-bezier(.2,1.4,.4,1)}
+.cband{font:400 15px/1 'Lilita One',sans-serif;color:#fff;padding:9px 10px;border-bottom:3px solid #1b1b1b;text-shadow:-1px 0 #1b1b1b,1px 0 #1b1b1b,0 -1px #1b1b1b,0 1px #1b1b1b,0 2px 0 #1b1b1b;letter-spacing:.3px}
+.cart{padding:12px 0 0;display:flex;justify-content:center}
+.ccard .cart svg{display:block;width:112px;height:84px;overflow:visible}
+.ccard h3{margin:6px 12px 2px;font:400 26px/1.05 'Lilita One',sans-serif}
+.cdesc{margin:0 16px 10px;font-size:13px;line-height:1.35;color:#5d4b4e}
+.cstats{display:grid;grid-template-columns:1fr 1fr;margin:0 12px;border:2px solid #1b1b1b;border-radius:12px;overflow:hidden;background:#fff}
+.cstats div{padding:7px 4px;display:grid;gap:2px}
+.cstats div+div{border-left:2px solid #1b1b1b}
+.cstats small{font-size:11px;font-weight:700;color:#8a7a7c;text-transform:uppercase;letter-spacing:.5px}
+.cstats b{font:400 17px/1.1 'Lilita One',sans-serif}
+.cstats em{font-size:11px;color:#139a4f;font-style:normal;font-weight:700}
+.cmoney{margin:8px 12px 0;font-size:13px;font-weight:600;color:#5d4b4e}
+.cmoney.neg{color:#d7263d}
+.cbtn{display:grid;grid-template-columns:1fr 1.4fr;gap:8px;padding:12px}
+.cbtn .btn{min-height:48px;border:2.5px solid #1b1b1b;box-shadow:3px 3px 0 #1b1b1b;font:400 19px/1 'Lilita One',sans-serif;transition:transform .12s,box-shadow .12s}
+.cbtn .btn:not(.gold){background:#fff;color:#1b1b1b}
+.cbtn .btn:active:not(:disabled){transform:translate(2px,2px);box-shadow:1px 1px 0 #1b1b1b}
+@keyframes cardin{from{opacity:0;transform:translateY(24px) scale(.85)}}
+
+/* Tombol bar bawah lebih halus saat ditekan */
+#game #mbar .btn{transition:transform .12s,box-shadow .12s}
+#game #mbar .btn:active:not(:disabled){transform:translate(2px,2px);box-shadow:1px 1px 0 #1b1b1b}
+
+@media(max-height:540px){
+  .ccard .cart svg{width:76px;height:56px}.cart{padding-top:6px}.cdesc{display:none}.ccard h3{font-size:21px}.cbtn .btn{min-height:42px}
+  .ico{width:42px;height:42px}.ico svg{width:30px;height:30px}
+}
+@media (prefers-reduced-motion:reduce){.ccard,.tip,.ember .edice{animation:none}.h-bl.ready .ember{animation:none}}

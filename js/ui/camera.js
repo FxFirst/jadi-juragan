@@ -8,7 +8,41 @@ function walkSync(p,n){
   }
   if(tj>0){p.money+=tj;log(`${p.name} dapat tunjangan daerah ${fmt(tj)}.`);fx(S.players.indexOf(p),'happy','Tunjangan +'+sh(tj),1)}
 }
-const animDur=(pw,n)=>reduce?0:(pw==='kencang'?1300:1050)+980+n*150;
+// Durasi animasi (ms): kocok ember + dadu terbang + jeda + langkah bidak. Dipakai untuk menunda efek "+Rp".
+const SHAKE=420,TOSS_TAIL=650,STEP=240;
+const animDur=(pw,n)=>reduce?0:SHAKE+(pw==='kencang'?1300:1050)+TOSS_TAIL+n*STEP+120;
+// Titik berdiri bidak di petak i, dalam persen papan (sama dengan posisi bidak tunggal di tileHTML).
+function spot(i){
+  const L=LAY[i],a=L.r*Math.PI/180,d=.32*L.h;
+  return [L.x-Math.sin(a)*d*HX.H/HX.W,L.y+Math.cos(a)*d];
+}
+// Bidak meluncur mulus dari petak ke petak dengan lompatan kecil, di lapisan terpisah (#wl)
+// supaya render ulang papan tidak memotong animasinya.
+async function walkAnim(pi,from,steps){
+  const p=S.players[pi],wl=$('wl');
+  S.mover=pi;S.anim.hide=true;render();
+  if(reduce||!wl||!wl.animate){S.anim.pos=(from+steps)%NT;return}
+  const wk=document.createElement('div');wk.className='walker';
+  wk.innerHTML=`<i class="shd"></i><div class="wj">${bb(0,0,.8,1.07,charSVG(p,pi,{m:'happy',dl:0}),'pawn')}</div>`;
+  let [x,y]=spot(from);wk.style.left=x+'%';wk.style.top=y+'%';
+  wl.appendChild(wk);
+  const tpx=wl.offsetWidth/HX.W,jump=wk.querySelector('.wj'),body=wk.querySelector('.bb svg');
+  let pos=from;
+  try{
+    for(let k=0;k<steps;k++){
+      const nx=(pos+1)%NT,[x1,y1]=spot(nx),first=k===0,last=k===steps-1;
+      const dur=STEP+(first?50:0)+(last?70:0);
+      await Promise.all([
+        wk.animate([{left:x+'%',top:y+'%'},{left:x1+'%',top:y1+'%'}],{duration:dur,easing:'cubic-bezier(.4,0,.3,1)',fill:'forwards'}).finished,
+        jump.animate([{transform:'translateZ(0)'},{transform:`translateZ(${tpx*(last?.5:.34)}px)`,offset:.45,easing:'ease-in'},{transform:'translateZ(0)'}],{duration:dur,easing:'ease-out'}).finished
+      ]);
+      x=x1;y=y1;pos=nx;S.anim.pos=pos;follow(pos);
+      body&&body.animate([{transform:'scale(1,1)'},{transform:`scale(${last?1.18:1.08},${last?.8:.9})`},{transform:'scale(1,1)'}],{duration:last?260:150,easing:'ease-out'});
+    }
+    await sleep(200);
+  }catch(e){}
+  wk.remove();
+}
 function follow(i,inst){
   const sc=$('scr');if(!sc||(sc.scrollWidth<=sc.clientWidth+4&&sc.scrollHeight<=sc.clientHeight+4))return;
   const el=document.querySelector(`.tile[data-i="${i}"]`);if(!el)return;
@@ -20,14 +54,14 @@ const ZMAX=()=>PORT.matches?3:2.2;
 function barHTML(){
   if(U.screen!=='game'||(S.phase!=='roll'&&S.phase!=='act'))return '';
   const p=cur();if(!p)return '';
-  const q=quizHTML()?btn('goquiz','Soal','s qb'):'';
-  if(S.busy)return '<span class="mbt">Dadu dilempar...</span>';
-  if(!canAct())return `<span class="mbt">Menunggu ${esc(p.name)}...</span>${q}`;
-  if(p.money<0)return btn('goaset','Saldo minus: atur aset','danger')+q;
+  if(S.busy)return '';
+  if(!canAct())return `<span class="mbt">Menunggu ${esc(p.name)}...</span>`;
+  if(p.money<0)return btn('goaset','Saldo minus: atur aset','danger');
+  if(choiceHTML())return '';
   let b='';
   if(S.phase==='roll'){b=btn('rollp','Pelan')+btn('rollk','Kencang!','gold');if(p.inJail&&p.free)b+=btn('usefree','Kartu bebas','s');else if(p.inJail&&p.money>=FINE)b+=btn('payjail','Bayar denda','s')}
   else{if(S.bank)b+=btn('gobank','Bank','gold');if(S.canBuy){const t=T[p.pos],bp=buyPrice(p,t);b+=btn('buy','Beli '+sh(bp),'gold',p.money<bp)}b+=btn('end',S.again&&!p.inJail?'Lempar lagi':(S.canBuy?'Lewati':'Selesai'),'pri')}
-  return b+q;
+  return b;
 }
 function setZoom(z){
   U.zoom=Math.max(1,Math.min(ZMAX(),Math.round(z*10)/10));

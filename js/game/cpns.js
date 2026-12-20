@@ -1,6 +1,7 @@
 // Event tes CPNS.
 /* ---------- Event tes CPNS ---------- */
-const CPN={n:5,pass:4};
+// Event datang acak: tiap awal putaran ada peluang `chance`, paling cepat `gap` putaran setelah event sebelumnya.
+const CPN={n:5,pass:4,chance:.3,gap:2};
 function seedPick(seed,n,k){
   let h=2166136261;for(const c of seed)h=Math.imul(h^c.charCodeAt(0),16777619)>>>0;
   const a=[...Array(n).keys()];

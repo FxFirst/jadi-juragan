@@ -2,8 +2,7 @@
 async function animRoll(r){
   S.anim={pi:r.pi,pos:r.from};render();
   await throwDice(r.d,r.p);
-  S.mover=r.pi;
-  for(let k=0;k<(r.steps||0);k++){S.anim.pos=(S.anim.pos+1)%NT;render();follow(S.anim.pos);await sleep(reduce?0:150)}
+  if(r.steps)await walkAnim(r.pi,r.from,r.steps);
   S.mover=null;S.anim=null;
   if(S.card&&S.card.id&&S.card.id!==U.cardSeen){render();await showCard(S.card)}
   [60,450,950,2400].forEach(t=>setTimeout(()=>{if(U.screen==='game'&&!S.busy)render()},t));
@@ -12,7 +11,8 @@ async function doRoll(pw){
   const p=cur();
   if(S.phase!=='roll'||S.busy||!canAct())return;
   const pi=S.turn,from=p.pos;
-  const d1=wdie(pw),d2=wdie(pw),tot=d1+d2,dbl=d1===d2;let steps=0;
+  const [d1,d2]=roll2(pw),tot=d1+d2,dbl=d1===d2;let steps=0;
+  const pre={m:S.players.map(q=>q.money),pot:S.pot,d:[...S.dice]};
   S.busy=true;S.card=null;
   FXD=animDur(pw,0);
   S.dice=[d1,d2];S.rolled=tot;S.turnAt=Date.now();
@@ -39,7 +39,7 @@ async function doRoll(pw){
     S.phase='act';
   })();
   FXD=0;
-  S.roll={id:Math.random().toString(36).slice(2),pi,d:[d1,d2],p:pw,steps,from};
+  S.roll={id:Math.random().toString(36).slice(2),pi,d:[d1,d2],p:pw,steps,from,pre};
   push();
   try{await animRoll(S.roll)}finally{S.busy=false;render()}
 }
@@ -55,7 +55,7 @@ function next(){
   quizDeadline(S.turn);
   resolveCpns(S.turn);
   matureInv(S.turn);
-  if(S.turn<=prev){S.round=(S.round||1)+1;if(S.round%2===0&&!S.cpns)openCpns()}
+  if(S.turn<=prev){S.round=(S.round||1)+1;if(!S.cpns&&S.round-(S.cpnsAt||0)>=CPN.gap&&Math.random()<CPN.chance){S.cpnsAt=S.round;openCpns()}}
   checkVotes();
 }
 function bankrupt(pi=S.turn,why='bangkrut'){

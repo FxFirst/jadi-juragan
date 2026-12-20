@@ -1,12 +1,36 @@
 // Render panel HUD, aksi, pemain, aset, info, kuis.
+// Saldo & kas yang DITAMPILKAN: selama dadu dilempar dan bidak berjalan, tampilkan angka sebelum lemparan
+// supaya hasilnya baru terlihat setelah bidak sampai.
+const preRoll=()=>S.busy&&S.roll&&S.roll.pre?S.roll.pre:null;
+const dMoney=i=>{const r=preRoll();return r&&r.m[i]!=null?r.m[i]:S.players[i].money};
+const dPot=()=>{const r=preRoll();return r?r.pot:S.pot};
+const POTSVG=`<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M9 15h22l-2 19q-9 4-18 0Z" fill="#ffe9a8" stroke="#1b1b1b" stroke-width="2.4" stroke-linejoin="round"/><rect x="7" y="10" width="26" height="6" rx="2" fill="#f5c518" stroke="#1b1b1b" stroke-width="2.4"/><rect x="16" y="11.6" width="8" height="2.6" rx="1.3" fill="#1b1b1b"/><circle cx="20" cy="25" r="5.4" fill="#f5c518" stroke="#1b1b1b" stroke-width="2"/><text x="20" y="27.4" font-size="6.4" font-weight="700" text-anchor="middle" fill="#1b1b1b" font-family="Rubik,sans-serif">Rp</text></svg>`;
 function hudHTML(){
   const p=S.players[S.turn],live=p&&(S.phase==='roll'||S.phase==='act');
   let h=`<div class="h-tl"><div class="hlogo">Juragan<br>Nusantara</div></div>`;
-  h+=`<div class="h-tr">${live?`<span class="chip">${dot(p)}Giliran ${esc(p.name)}</span>`:''}${S.players.length?`<span class="chip k">Kas Warkop ${fmt(S.pot)}</span>`:''}${quizHTML()?'<span class="chip k qn" data-a="goquiz" role="button" tabindex="0">Ada soal tes, ketuk</span>':''}</div>`;
+  const pot=dPot();
+  h+=`<div class="h-tr">${live?`<span class="chip">${dot(p)}Giliran ${esc(p.name)}</span>`:''}${S.players.length?`<button class="ico pot${U.potTip?' on':''}" data-a="pottip" aria-label="Kas Pajak ${fmt(pot)}" title="Kas Pajak">${POTSVG}<b>${sh(pot)}</b></button>`:''}${U.potTip&&S.players.length?`<div class="tip">Kas Pajak <b>${fmt(pot)}</b><small>Dari pajak, denda, dan tol. Dibagi rata ke semua pemain saat ada yang mendarat di BANSOS.</small></div>`:''}</div>`;
   const rollable=live&&S.phase==='roll'&&!S.busy&&canAct();
-  h+=`<div class="h-bl${rollable?' ready':''}"><div class="dice">${cube(S.dice[0])}${cube(S.dice[1])}</div>${rollable?`<div class="pw">${btn('rollp','Pelan','big')}${btn('rollk','Kencang!','gold big')}</div>`:''}</div>`;
+  const pr=preRoll(),empty=S.busy&&S.anim&&S.anim.hide;
+  h+=`<div class="h-bl${rollable?' ready':''}"><div class="ember${empty?' empty':''}" id="ember" title="Ember dadu">${emberSVG(pr&&pr.d||S.dice)}</div></div>`;
   if(S.card&&!S.busy&&U.cardHide!==S.card.id)h+=`<div class="h-br" data-a="hidecard" role="button" tabindex="0" aria-label="Tutup kartu" title="Ketuk untuk menutup"><div class="cardx ${S.card.k}"><b>${S.card.k==='ks'?'Kesempatan':'Dana Umum'}</b>${esc(S.card.t)}</div></div>`;
   return h;
+}
+// Kartu keputusan beli di tengah layar.
+function choiceHTML(){
+  if(S.busy||!canAct()||S.phase!=='act'||!S.canBuy||U.pop!=null||U.info)return '';
+  const p=cur();if(!p||p.money<0)return '';
+  const t=T[p.pos],bp=buyPrice(p,t),col=t.t==='p'?G[t.g].c:'#5b6b7c';
+  const grp=t.t==='p'?G[t.g].n:t.t==='tr'?'Transportasi':'Utilitas';
+  const sewa=t.t==='p'?fmt(base(t)):t.t==='tr'?fmt(RENT_TR):'dadu × '+fmt(RENT_UT);
+  const short=p.money<bp;
+  return `<div class="ccard" role="dialog" aria-label="Beli ${esc(t.n)}?">
+<div class="cband" style="background:${col}">${grp}</div>
+<div class="cart"><svg viewBox="0 0 40 30">${ART[t.a]||''}</svg></div>
+<h3>${t.n}</h3><p class="cdesc">${t.d}</p>
+<div class="cstats"><div><small>Harga</small><b>${fmt(bp)}</b>${bp<t.p?'<em>harga nawar</em>':''}</div><div><small>Sewa</small><b>${sewa}</b></div></div>
+<p class="cmoney${short?' neg':''}">Saldo ${esc(p.name)}: ${fmt(p.money)}${short?' · belum cukup':''}</p>
+<div class="cbtn">${btn('end','Lewati','')}${btn('buy','Beli','gold',short)}</div></div>`;
 }
 function turnsLeft(pi){
   const N=S.players.length,act=S.players.filter(p=>!p.out).length;
@@ -15,7 +39,7 @@ function turnsLeft(pi){
   for(let k=0;k<N;k++){t=(t+1)%N;if(S.players[t].out)continue;n++;if(t===pi)return n}
   return n;
 }
-function quizHTML(){return cpnsHTML()+jobQuizHTML()}
+function quizHTML(){return S.busy?'':cpnsHTML()+jobQuizHTML()}
 function jobQuizHTML(){
   if(S.phase!=='roll'&&S.phase!=='act')return '';
   const list=S.players.map((p,pi)=>({p,pi})).filter(x=>!x.p.out&&x.p.quiz&&(S.mode!=='online'||x.p.uid===ON.me));
@@ -73,7 +97,7 @@ function cpnsHTML(){
 function gbarHTML(){
   const mi=myIdx(),me=S.players[mi>=0?mi:S.turn];
   return `${btn('tomenu','← Menu','s')}<span class="gtitle">Juragan Nusantara</span>${S.mode==='online'?`<span class="chip k">Room ${esc(S.code||'')}</span>`:''}<span class="chip k" id="gtime">Main ${mmss(playMs())}</span>`+
-    (me?`<span class="chip wal">${dot(me)}${S.mode==='online'?'Dompetku':'Saldo '+esc(me.name)} <span class="${me.money<0?'neg':''}">${fmt(me.money)}</span></span>`:'');
+    (me?`<span class="chip wal">${dot(me)}${S.mode==='online'?'Dompetku':'Saldo '+esc(me.name)} <span class="${dMoney(S.players.indexOf(me))<0?'neg':''}">${fmt(dMoney(S.players.indexOf(me)))}</span></span>`:'');
 }
 function actHTML(){
   if(S.phase==='over'){
@@ -82,7 +106,7 @@ function actHTML(){
   }
   const p=cur();if(!p)return '';
   const mine=canAct(),on=S.mode==='online';
-  let h=`<p class="who">${dot(p)}Giliran <b>${esc(p.name)}</b>${on&&mine?' (kamu)':''}<span class="${p.money<0?'neg':''}">${fmt(p.money)}</span></p>`+(S.log.length&&!S.busy?`<p class="lastlog">${esc(S.log[0])}</p>`:'');
+  let h=`<p class="who">${dot(p)}Giliran <b>${esc(p.name)}</b>${on&&mine?' (kamu)':''}<span class="${dMoney(S.turn)<0?'neg':''}">${fmt(dMoney(S.turn))}</span></p>`+(S.log.length&&!S.busy?`<p class="lastlog">${esc(S.log[0])}</p>`:'');
   if(S.busy)return h+'<p class="muted">Dadu dilempar, bidak berjalan...</p>';
   if(!mine){
     const idle=Date.now()-(S.turnAt||0)>60000;
@@ -120,7 +144,7 @@ function plHTML(){
     const n=Object.values(S.own).filter(o=>o.o===i).length;
     const info=p.out?'Keluar / bangkrut':`${jtitle(p)}${p.job?' '+'★'.repeat(p.lvl||1):''} · ${T[posOf(i)].n}${p.inJail?' · ditahan':''} · ${n} aset${p.free?' · Bebas Tilang ×'+p.free:''}`;
     const you=S.mode==='online'&&p.uid===ON.me?' (kamu)':'';
-    return `<div class="pl${i===S.turn&&S.phase!=='over'?' now':''}${p.out?' out':''}">${dot(p)}<div><b>${esc(p.name)}${you}</b><small>${info}</small></div><span class="money${p.money<0?' neg':''}">${fmt(p.money)}</span></div>`;
+    return `<div class="pl${i===S.turn&&S.phase!=='over'?' now':''}${p.out?' out':''}">${dot(p)}<div><b>${esc(p.name)}${you}</b><small>${info}</small></div><span class="money${dMoney(i)<0?' neg':''}">${fmt(dMoney(i))}</span></div>`;
   }).join('');
 }
 function asHTML(){

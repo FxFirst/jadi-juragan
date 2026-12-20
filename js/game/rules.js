@@ -47,7 +47,7 @@ function draw(p,kind){
   }
   else if(c.offer){
     if(!p.job&&!p.quiz){p.quiz={id:rid(),type:'pick',cpns:false};log(`${p.name} dapat tawaran tes kerja!`)}
-    else{p.money+=50;fx(S.turn,'happy','+'+sh(50),1);log(`${p.name} sudah kerja, dapat bonus ${fmt(50)}.`)}
+    else{p.money+=OFFER_BONUS;fx(S.turn,'happy','+'+sh(OFFER_BONUS),1);log(`${p.name} sudah kerja, dapat bonus ${fmt(OFFER_BONUS)}.`)}
   }
   else if(c.free){p.free=(p.free||0)+1}
   else if(c.jail){toJail(p)}
@@ -75,13 +75,19 @@ function land(p){
     else if(o.m)log(`${t.n} sedang digadai. ${p.name} lewat gratis.`);
     else{const r=rent(i);pay(p,o.o,r);fx(o.o,'happy','+'+sh(r),1);fx(S.turn,'sad','-'+sh(r),0);log(`${p.name} bayar sewa ${fmt(r)} ke ${S.players[o.o].name} di ${t.n}.`)}
   }
-  else if(t.t==='tax'){pay(p,null,t.v);fx(S.turn,'sad','-'+sh(t.v),0);log(`${p.name} kena Pajak Gengsi ${fmt(t.v)}. Masuk Kas Warkop.`)}
-  else if(t.t==='tol'){pay(p,null,TOL);log(`${p.name} masuk JALAN TOL, bayar ${fmt(TOL)} lalu melaju bebas hambatan ke WARKOP.`);p.pos=18;land(p)}
+  else if(t.t==='tax'){pay(p,null,t.v);fx(S.turn,'sad','-'+sh(t.v),0);log(`${p.name} kena Pajak Gengsi ${fmt(t.v)}. Masuk Kas Pajak.`)}
+  else if(t.t==='tol'){pay(p,null,TOL);log(`${p.name} masuk JALAN TOL, bayar ${fmt(TOL)} lalu melaju bebas hambatan ke BANSOS.`);p.pos=18;land(p)}
   else if(t.t==='bank'){S.bank=true;log(`${p.name} mampir ke BANK JURAGAN. Bisa investasi atau pinjam KUR.`)}
   else if(t.t==='leb'){const amt=p.job?JOBS[p.job].g[(p.lvl||1)-1]:ANGPAU;p.money+=amt;fx(S.turn,'happy','THR +'+sh(amt),1);log(`${p.name} libur Lebaran, dapat ${p.job?'THR':'angpau keluarga'} ${fmt(amt)}.`)}
   else if(t.t==='park'){
-    if(S.pot>0){fx(S.turn,'happy','+'+sh(S.pot),1);p.money+=S.pot;log(`${p.name} ngopi di Warkop dan ambil kas ${fmt(S.pot)}!`);S.pot=0}
-    else log(`${p.name} ngopi di Warkop. Kasnya kosong melompong.`);
+    // Kas Pajak dibagi rata ke semua pemain yang masih main (sisa pembagian tetap di kas).
+    const alive=S.players.map((q,qi)=>qi).filter(qi=>!S.players[qi].out),share=Math.floor(S.pot/alive.length/10)*10;
+    if(share>0){
+      alive.forEach(qi=>{S.players[qi].money+=share;fx(qi,'happy','Bansos +'+sh(share),1)});
+      S.pot-=share*alive.length;
+      log(`${p.name} membuka BANSOS! Kas Pajak dibagi rata, tiap pemain dapat ${fmt(share)}.`);
+    }
+    else log(`${p.name} mampir ke posko BANSOS. Kas Pajak masih kosong.`);
   }
   else if(t.t==='gojail'){log(`${p.name} kena RAZIA! Langsung ke pos TILANG.`);toJail(p)}
   else if(t.t==='du'||t.t==='ks')draw(p,t.t);
