@@ -37,6 +37,7 @@ ${btn('start','Mulai main','gold big')}${back}</div>`;
 <li>Pajak, denda, tol, dan kartu yang menyuruh bayar masuk <b>Kas Pajak</b>. Siapa pun yang mendarat di <b>BANSOS</b> membuka kasnya, lalu isinya dibagi rata ke semua pemain.</li>
 <li>Dadu dobel: lempar lagi. Dobel 3 kali berturut-turut: kena razia.</li>
 <li>Angka dadu = sisi yang menghadap ke ATAS. Ketuk ember di kiri bawah untuk ganti skin dadumu (10 pilihan). Tombol speaker di atas menyalakan/mematikan suara.</li>
+<li>Aset dibagi dua tab: Properti (tanah dan bangunan) dan Perbankan (investasi dan pinjaman). Saat saldo minus, investasi bisa dicairkan lebih awal seharga 90% modal supaya tidak bangkrut.</li>
 <li>Investasi atau cicilan yang jatuh tempo muncul sebagai kartu di tengah layar di awal gilirannya.</li>
 <li>Di TILANG: bayar denda Rp 500.000, pakai kartu Bebas Tilang, atau coba dobel (maks 3 kali).</li>
 <li>Saldo minus: gadai tanah atau jual rumah dulu. Kalau tetap tidak cukup, bangkrut.</li>

@@ -18,7 +18,7 @@ function render(){
    if(!qa&&U.pop===3)U.pop=null;$('quiz').hidden=!qh||U.pop!==3;setH($('quiz'),qh);
    $('act').hidden=U.pop!==0;$('pbox').hidden=U.pop!==1&&U.pop!==2;$('pop').hidden=U.pop==null;
    $('ptitle').textContent=POPS[U.pop]?POPS[U.pop][2]:'';setH($('dock'),dockHTML(!!qa))}
-  setH($('tabs'),TABS.map((n,i)=>`<button class="tab${i===(U.tab===1?1:0)?' on':''}" data-a="tab" data-i="${i}">${n}</button>`).join(''));
+  setH($('tabs'),TABS.map((n,i)=>U.pop===2&&i>0?`<button class="tab${i===(U.tab|0)?' on':''}" data-a="tab" data-i="${i}">${n}</button>`:'').join(''));
   setH($('pane'),paneHTML());
   {const ip=$('ipop');ip.hidden=!(U.info&&S.sel!=null);if(!ip.hidden)setH(ip,`<div class="icard" role="dialog" aria-label="Info petak"><button class="btn s ix" data-a="closeinfo" aria-label="Tutup">Tutup</button>${infoHTML()}</div>`)}
   spawnPops();watchSound();

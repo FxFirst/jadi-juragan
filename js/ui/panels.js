@@ -26,7 +26,7 @@ function bkHTML(){
 function debtHTML(){
   if(S.busy||!canAct()||(S.phase!=='roll'&&S.phase!=='act')||U.pop!=null||U.info)return '';
   const p=cur();if(!p||p.out||p.money>=0)return '';
-  return `<div class="ccard bkc" role="alertdialog" aria-label="Saldo minus"><div class="cband" style="background:#d7263d">Saldo minus</div><div class="bkic">⚠️</div><h3>${fmt(p.money)}</h3><p class="cdesc">Jual bangunan atau gadai tanah sampai saldo tidak minus lagi. Kalau tidak sanggup, nyatakan bangkrut.</p><div class="cbtn">${btn('bankrupt','Bangkrut','danger')}${btn('goaset','Atur aset','gold')}</div></div>`;
+  return `<div class="ccard bkc" role="alertdialog" aria-label="Saldo minus"><div class="cband" style="background:#d7263d">Saldo minus</div><div class="bkic">⚠️</div><h3>${fmt(p.money)}</h3><p class="cdesc">Jual bangunan, gadai tanah, atau cairkan investasi sampai saldo tidak minus lagi. Kalau tidak sanggup, nyatakan bangkrut.</p><div class="cbtn">${btn('bankrupt','Bangkrut','danger')}${btn('goaset','Atur aset','gold')}</div></div>`;
 }
 // Kartu hasil investasi/cicilan yang jatuh tempo di awal giliran: tampil di tengah layar beberapa detik.
 const INVIC=['🏦','📊','📈','₿'];
@@ -161,7 +161,7 @@ function actHTML(){
     if(S.bank)b=bankHTML(p)+b;
   }
   if(p.money<0){
-    h+=`<p class="warn">Saldo minus ${fmt(-p.money)}. Gadai tanah atau jual rumah di tab Aset dulu, atau nyatakan bangkrut.</p>`;
+    h+=`<p class="warn">Saldo minus ${fmt(-p.money)}. Gadai tanah, jual rumah, atau cairkan investasi di tab Properti dan Perbankan dulu, atau nyatakan bangkrut.</p>`;
     b+=btn('bankrupt','Nyatakan bangkrut','danger');
   }
   return h+`<div class="acts">${b}</div>`;
@@ -180,8 +180,8 @@ function asHTML(){
   if(!p)return '<p class="muted" style="margin:0">Kamu menonton permainan ini.</p>';
   const mine=T.map((t,j)=>j).filter(j=>S.own[j]&&S.own[j].o===pi);
   const who=S.mode==='online'?'Kamu':esc(p.name);
-  const iv=(p.inv||[]).map(x=>{const left=Math.max(0,x.due-(p.tc||0));return x.loan?`<div class="asset"><i class="sw" style="background:#d7263d"></i><div><b>Pinjaman KUR ${fmt(x.amt)}</b><small>Wajib kembali ${fmt(x.back)} · ${left?left+' giliran lagi':'giliran ini'}</small></div></div>`:`<div class="asset"><i class="sw" style="background:#2a9d8f"></i><div><b>${INV[x.k].n} ${fmt(x.amt)}</b><small>Cair ${left?left+' giliran lagi':'di awal giliran'} · ${INV[x.k].d.split('.')[1]||''}</small></div></div>`}).join('');
-  const ivh=iv?`<p class="qt" style="margin:0 0 4px">Investasi & pinjaman</p>${iv}<p class="qt" style="margin:10px 0 4px">Tanah</p>`:'';
+  const pv=mine.reduce((s,j)=>{const t=T[j],o=S.own[j];return s+(o.m?Math.floor(t.p/2):t.p)+(t.t==='p'?o.h*hc(t):0)},0);
+  const ivh=mine.length?`<div class="sumrow"><span>Nilai properti</span><b>${fmt(pv)}</b><small>${mine.length} petak · tanah + bangunan (digadai dihitung setengah)</small></div>`:'';
   if(!mine.length)return ivh+`<p class="muted" style="margin:0">${who} belum punya tanah.</p>`;
   const live=(S.phase==='roll'||S.phase==='act')&&!S.busy&&canAct()&&pi===S.turn;
   return ivh+(live?'':'<p class="muted" style="margin:0 0 8px;font-size:14px">Bangun, jual, dan gadai bisa dilakukan saat giliranmu.</p>')+mine.map(j=>{
@@ -200,6 +200,24 @@ function asHTML(){
     }
     return `<div class="asset"><i class="sw" style="background:${t.t==='p'?G[t.g].c:'#8a7a7c'}"></i><div><b>${t.n}</b><small>${st}${sewa}</small></div><div class="ab">${b}</div></div>`;
   }).join('');
+}
+// Tab Perbankan: investasi (bisa dicairkan dini dengan potongan 10%) dan pinjaman KUR (kewajiban).
+function bankAssetHTML(){
+  if(S.phase==='over')return '<p class="muted" style="margin:0">Permainan sudah selesai.</p>';
+  const pi=myIdx(),p=S.players[pi];
+  if(!p)return '<p class="muted" style="margin:0">Kamu menonton permainan ini.</p>';
+  const inv=(p.inv||[]).map((x,idx)=>({x,idx})),acts=inv.filter(r=>!r.x.loan),loans=inv.filter(r=>r.x.loan);
+  const live=(S.phase==='roll'||S.phase==='act')&&!S.busy&&canAct()&&pi===S.turn;
+  const sale=acts.reduce((s,r)=>s+invSale(r.x),0),owe=loans.reduce((s,r)=>s+r.x.back,0),modal=acts.reduce((s,r)=>s+r.x.amt,0);
+  if(!inv.length)return '<p class="muted" style="margin:0">Belum ada investasi atau pinjaman. Mampir ke petak BANK untuk investasi (deposito, reksa dana, saham, kripto) atau pinjam KUR.</p>';
+  let h=`<div class="sumrow"><span>Nilai perbankan bersih</span><b class="${sale-owe<0?'neg':''}">${fmt(sale-owe)}</b><small>Nilai jual investasi ${sh(sale)} dikurangi pinjaman ${sh(owe)} · modal tertanam ${sh(modal)}</small></div>`;
+  if(!live&&acts.length)h+='<p class="muted" style="margin:0 0 8px;font-size:14px">Cairkan investasi saat giliranmu.</p>';
+  h+=acts.map(({x,idx})=>{
+    const v=INV[x.k],left=Math.max(0,x.due-(p.tc||0)),lo=Math.round(x.amt*(1+v.lo)),hi=Math.round(x.amt*(1+v.hi));
+    return `<div class="asset"><i class="sw" style="background:#2a9d8f"></i><div><b>${INVIC[x.k]} ${v.n} · modal ${sh(x.amt)}</b><small>Nilai jual sekarang <b>${fmt(invSale(x))}</b> (potongan ${Math.round((1-INV_EARLY)*100)}%)</small><small>Cair normal ${left?left+' giliran lagi':'di awal giliranmu'}, estimasi ${sh(lo)} sampai ${sh(hi)}</small></div><div class="ab">${live?btnI('sellinv',idx,'Cairkan +'+sh(invSale(x))):''}</div></div>`;
+  }).join('');
+  h+=loans.map(({x})=>{const left=Math.max(0,x.due-(p.tc||0));return `<div class="asset"><i class="sw" style="background:#d7263d"></i><div><b>Pinjaman KUR ${sh(x.amt)}</b><small>Wajib kembali ${fmt(x.back)} · ${left?left+' giliran lagi':'giliran ini'}. Tidak bisa dijual.</small></div></div>`}).join('');
+  return h;
 }
 function infoHTML(){
   if(S.sel==null)return '<p class="muted" style="margin:0">Ketuk petak mana saja di papan untuk melihat harga, sewa, dan pemiliknya.</p>';
@@ -227,13 +245,13 @@ function footHTML(){
   }
   return h+(on?btn('leave','Keluar dari permainan','s'):btn('new',S.confirmNew?'Yakin? Progres hilang':'Mulai ulang','s'));
 }
-const TABS=['Pemain','Aset'];
+const TABS=['Pemain','Properti','Perbankan'];
 const POPS=[['act','🎲','Giliran'],['pl','👥','Pemain'],['as','🏠','Aset'],['quiz','📝','Soal tes']];
 function dockHTML(hasQ){
   return POPS.map((p,i)=>i===3&&!hasQ?'':`<button class="dk${U.pop===i?' on':''}${i===3&&U.pop!==3?' alert':''}" data-a="pop" data-i="${i}" aria-label="${p[2]}" title="${p[2]}">${p[1]}${i===3?'<b class="bdg"></b>':''}</button>`).join('');
 }
 function paneHTML(){
-  const t=U.tab===1?1:0;
+  const t=U.tab|0;
   if(t===0)return plHTML()+`<div class="foot" style="margin-top:12px">${footHTML()}</div>`;
-  return asHTML();
+  return t===2?bankAssetHTML():asHTML();
 }

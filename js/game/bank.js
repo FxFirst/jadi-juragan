@@ -31,4 +31,12 @@ function matureInv(pi){
   p.inv=keep;
   if(res.length)S.ires={id:rid(),pi,items:res};
 }
+// Nilai jual investasi sekarang (pencairan dini) dan penjualannya. Dipakai juga saat saldo minus supaya bangkrut bisa dihindari.
+const invSale=x=>Math.floor(x.amt*INV_EARLY/10)*10;
+function sellInv(pi,idx){
+  const p=S.players[pi],x=p&&(p.inv||[])[idx];if(!x||x.loan)return;
+  const v=invSale(x);p.inv.splice(idx,1);p.money+=v;
+  log(`${p.name} mencairkan ${INV[x.k].n} (modal ${fmt(x.amt)}) lebih awal, dapat ${fmt(v)} setelah potongan ${Math.round((1-INV_EARLY)*100)}%.`);
+  fx(pi,'happy','+'+sh(v),1);
+}
 const invWorth=p=>(p.inv||[]).reduce((s,x)=>s+(x.loan?-x.back:x.amt),0);

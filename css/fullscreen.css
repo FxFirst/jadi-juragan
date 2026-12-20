@@ -48,7 +48,7 @@ html,body{height:100%}
 .phead .btn{border:2px solid #1b1b1b;background:#fff;color:#1b1b1b;min-height:38px;width:42px;padding:0}
 .pbody{overflow:auto;padding:14px 16px;display:grid;gap:12px;align-content:start;overscroll-behavior:contain}
 #pop .box{background:none;border:0;box-shadow:none;padding:0;border-radius:0}
-#pop .tabs{display:none}
+#pop .tabs:empty{display:none}
 
 /* HP landscape / layar pendek */
 @media(max-height:540px){
@@ -144,6 +144,8 @@ html,body{height:100%}
 .cbtn.one{grid-template-columns:1fr}
 .ccard.bkc .btn.danger{background:#d7263d;color:#fff}
 
+.sumrow{display:grid;gap:2px;background:#fff7d6;border:2px solid #1b1b1b;border-radius:12px;padding:8px 12px;margin:0 0 10px}.sumrow span{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.4px;color:#6d5d60}.sumrow b{font:400 22px/1.1 'Lilita One',sans-serif;color:#1b1b1b}.sumrow b.neg{color:#d7263d}.sumrow small{font-size:12px;color:#6d5d60}
+.asset small b{font-weight:700}
 /* Kartu hasil investasi */
 .ivc .irows{padding:10px 12px 2px;display:grid;gap:7px}
 .irow{display:grid;grid-template-columns:34px 1fr auto;gap:8px;align-items:center;text-align:left;background:#fff;border:2px solid #1b1b1b;border-radius:12px;padding:6px 9px}

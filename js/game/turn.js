@@ -73,8 +73,8 @@ function bankrupt(pi=S.turn,why='bangkrut'){
   if(alive.length<=1){S.phase='over';log(`${alive[0].name} jadi Juragan Nusantara!`)}
   else if(pi===S.turn)next();
 }
-// Aset yang masih bisa diuangkan: tanah yang belum digadai (bangunannya dijual dulu, lalu tanahnya digadai).
-const sellable=pi=>Object.values(S.own).some(o=>o.o===pi&&!o.m);
+// Aset yang masih bisa diuangkan: tanah yang belum digadai (bangunannya dijual dulu, lalu tanahnya digadai) atau investasi yang belum cair.
+const sellable=pi=>Object.values(S.own).some(o=>o.o===pi&&!o.m)||invActive(S.players[pi]).length>0;
 // Saldo minus dan tidak ada lagi yang bisa dijual: langsung bangkrut. Hanya dijalankan oleh pemain yang sedang giliran.
 function autoBroke(){
   const p=S.players[S.turn];

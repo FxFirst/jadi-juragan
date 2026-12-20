@@ -11,7 +11,7 @@ function go(scr){
 function act(a,i){
   if(a!=='endgame')S.confirmEnd=false;
   if(a!=='new')S.confirmNew=false;
-  const GAME=['rollp','rollk','payjail','usefree','buy','end','bankrupt','build','sell','mort','unmort','inv','loan'];
+  const GAME=['rollp','rollk','payjail','usefree','buy','end','bankrupt','build','sell','mort','unmort','inv','loan','sellinv'];
   if(GAME.includes(a)&&(!canAct()||S.busy))return;
   const p=cur();
   if(GAME.includes(a))S.turnAt=Date.now();
@@ -30,11 +30,12 @@ function act(a,i){
     case 'ostart':startOnline();return;
     case 'start':startLocal();return;
     case 'tomenu':U.info=false;U.pop=null;go('menu');return;
-    case 'tab':U.tab=i;U.pop=i+1;render();return;
-    case 'pop':U.pop=U.pop===i?null:i;if(i===1)U.tab=0;if(i===2)U.tab=1;render();return;
+    case 'tab':U.tab=i;U.pop=i===0?1:2;render();return;
+    case 'pop':U.pop=U.pop===i?null:i;if(i===1)U.tab=0;if(i===2&&U.tab!==2)U.tab=1;render();return;
     case 'closepop':U.pop=null;render();return;
     case 'closeinfo':U.info=false;render();return;
     case 'bkp':U.bk=i;render();return;
+    case 'sellinv':sellInv(S.turn,i);break;
     case 'inv':if(!S.bank)return;invest(S.turn,Math.floor(i/10),i%10);break;
     case 'loan':if(!S.bank)return;takeLoan(S.turn,i);break;
     case 'cpj':U.cj=U.cj||{};if(S.cpns)U.cj[S.cpns.id+':'+i]=true;render();return;
@@ -66,7 +67,7 @@ function act(a,i){
     case 'hidecard':U.cardHide=S.card&&S.card.id;render();return;
     case 'goquiz':U.pop=3;render();return;
     case 'gobank':U.pop=0;render();return;
-    case 'goaset':U.tab=1;U.pop=2;render();return;
+    case 'goaset':{const me=S.players[S.turn];U.tab=Object.values(S.own).some(o=>o.o===S.turn&&!o.m)||!me||!invActive(me).length?1:2;U.pop=2;render();return}
     case 'skin':{
       if(S.busy)return;
       const mi=S.mode==='online'?myIdx():S.turn;if(mi==null||mi<0||!S.players[mi])return;
