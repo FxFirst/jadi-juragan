@@ -16,7 +16,9 @@ function render(){
   setH($('gbar'),gbarHTML());
   if(S.phase==='over'){if(!U.overSeen){U.overSeen=true;U.pop=0}}else U.overSeen=false;
   {const qa=quizAny(),qh=S.busy?'':qa,cp=cur(),pq=cp&&cp.quiz&&cp.quiz.type==='pick'&&canAct()&&!S.busy&&(S.phase==='roll'||S.phase==='act')?cp.quiz.id:null;
-   if(pq&&U.quizOpened!==pq&&!U.info&&!bkHTML()){U.quizOpened=pq;U.pop=3}
+   // Buka panel soal otomatis sekali per tes yang baru tersedia: tawaran kerja, tes kenaikan jabatan, atau tes CPNS.
+   const aq=cp&&cp.quiz&&cp.quiz.type==='ask'&&canAct()?cp.quiz.id:null,cq=S.cpns&&qh&&cpnsHTML()?'cpns:'+S.cpns.id:null,qk=pq||aq||cq;
+   if(qk&&U.quizOpened!==qk&&!U.info&&!bkHTML()&&!invHTML()&&!S.busy&&(S.phase==='roll'||S.phase==='act')){U.quizOpened=qk;U.pop=3}
    if(!qa&&U.pop===3)U.pop=null;$('quiz').hidden=!qh||U.pop!==3;setH($('quiz'),qh);
    $('act').hidden=U.pop!==0;$('pbox').hidden=U.pop!==1&&U.pop!==2;$('pop').hidden=U.pop==null;
    $('ptitle').textContent=POPS[U.pop]?POPS[U.pop][2]:'';setH($('dock'),dockHTML(!!qa))}

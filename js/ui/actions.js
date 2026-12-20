@@ -98,8 +98,12 @@ function act(a,i){
       if(S.mode==='online'){
         if(qp.uid!==ON.me)return;
         if(canAct()){resolveQuiz(qpi,ch);push();render();return}
-        U.ans=U.ans||{};U.ans[qp.quiz.id]=ch;
-        ON.db.doc(`rooms/${S.code}/answers/${ON.me}`).set({uid:ON.me,qid:qp.quiz.id,choice:ch,at:Date.now()}).catch(()=>toast('Jawaban gagal terkirim.'));
+        // Bukan giliranmu: kumpulkan jawaban per soal, kirim sebagai daftar. Berhenti kalau sudah salah atau semua soal terjawab.
+        U.ans=U.ans||{};
+        {const q=qp.quiz,idx=qIdx(q),pool=poolOf(q),arr=(U.ans[q.id]||[]).slice();
+         if(arr.length>=idx.length||(arr.length&&pool[idx[arr.length-1]].a!==arr[arr.length-1]))return;
+         arr.push(ch);U.ans[q.id]=arr;
+         ON.db.doc(`rooms/${S.code}/answers/${ON.me}`).set({uid:ON.me,qid:q.id,choice:arr[0],choices:arr,at:Date.now()}).catch(()=>toast('Jawaban gagal terkirim.'))}
         render();return;
       }
       resolveQuiz(qpi,ch);render();return;

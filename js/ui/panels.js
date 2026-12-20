@@ -75,10 +75,12 @@ function jobQuizHTML(){
       const opts=JOBLIST.filter(j=>j==='pns'?q.cpns:!q.only);
       return `<div class="qz"><b class="qh">${q.only?'Pendaftaran CPNS dibuka':'Tawaran kerja'} untuk ${who}</b><p class="qt">${q.only?'Mau banting setir jadi PNS? Pilih lalu kerjakan soal CPNS.':'Pilih pekerjaan, lalu kerjakan soal tesnya.'}${myTurn?'':' Pilihan hanya bisa diambil di giliran ini.'}</p><div class="qo">${opts.map(j=>`<button class="btn s" data-a="pickjob" data-i="${JOBLIST.indexOf(j)}"${myTurn?'':' disabled'}><b>${JOBS[j].n}</b><small>gaji ${sh(JOBS[j].g[0])}${j==='pns'?' + tunjangan':''}</small></button>`).join('')}<button class="btn s" data-a="skipjob"${myTurn?'':' disabled'}>${q.only?'Tetap di pekerjaan sekarang':'Nanti saja'}</button></div></div>`;
     }
-    const it=poolOf(q)[q.qi],sent=U.ans&&U.ans[q.id]!=null?U.ans[q.id]:null,left=turnsLeft(pi);
+    const pool=poolOf(q),idx=qIdx(q),ans=(U.ans&&U.ans[q.id])||[],left=turnsLeft(pi),tot=idx.length;
     const ttl=q.kind==='promo'?'Tes naik jabatan':q.kind==='cpns'?'Tes CPNS':'Tes kerja '+JOBS[q.job].n;
-    if(sent!=null)return `<div class="qz"><b class="qh">${ttl}</b><p class="qq">${esc(it.q)}</p><p class="${sent===it.a?'ok':'warn'}">Jawabanmu: ${esc(it.o[sent])}. ${sent===it.a?'Benar!':'Salah.'} Hasilnya berlaku saat giliranmu tiba.</p></div>`;
-    return `<div class="qz"><b class="qh">${ttl} · ${who}</b><p class="qq">${esc(it.q)}</p><div class="qo">${it.o.map((o,k)=>`<button class="btn s" data-a="ans" data-i="${pi*10+k}"${S.busy?' disabled':''}>${esc(o)}</button>`).join('')}</div><p class="qt">Jawab sebelum giliran ${who} berikutnya · ${left} giliran lagi. Kalau belum dijawab, dianggap gagal.</p></div>`;
+    const wrong=ans.length&&pool[idx[ans.length-1]].a!==ans[ans.length-1],fin=ans.length&&(wrong||ans.length>=tot);
+    if(fin){const it=pool[idx[ans.length-1]],sent=ans[ans.length-1],good=sent===it.a;return `<div class="qz"><b class="qh">${ttl}</b><p class="qq">${esc(it.q)}</p><p class="${good?'ok':'warn'}">Jawabanmu: ${esc(it.o[sent])}. ${good?(ans.length>=tot?'Semua benar!':'Benar!'):'Salah.'} Hasilnya berlaku saat giliranmu tiba.</p></div>`}
+    const n=Math.max(q.n|0,ans.length),it=pool[idx[n]];
+    return `<div class="qz"><b class="qh">${ttl} · soal ${n+1} dari ${tot} · ${who}</b><p class="qq">${esc(it.q)}</p><div class="qo">${it.o.map((o,k)=>`<button class="btn s" data-a="ans" data-i="${pi*10+k}"${S.busy?' disabled':''}>${esc(o)}</button>`).join('')}</div><p class="qt">Jawab ${tot} soal dengan benar sebelum giliran ${who} berikutnya · ${left} giliran lagi. Salah satu atau belum dijawab, dianggap gagal.</p></div>`;
   }).join('');
 }
 async function showCard(c){

@@ -9,7 +9,7 @@ const MULT=[1,4,12,28,45];
 // Warisan awal tiap pemain: Rp 3.000.000. Belum cukup beli tanah termurah, jadi harus cari kerja dulu.
 // Putaran pertama semua pengangguran; tawaran kerja baru dibuka di giliran kedua tiap pemain (JOB_FROM_TURN).
 // Versi aturan game. Naikkan tiap ada perubahan logika yang memengaruhi state online supaya pemain dengan versi lama diberi tahu.
-const GAME_VER=6;
+const GAME_VER=7;
 const START_MONEY=15000;
 const JOB_FROM_TURN=2;
 // Denda tilang = 10% dari tabungan (minimal Rp 50.000, tidak pernah lebih dari saldo yang ada). Lihat fineOf() di rules.js.

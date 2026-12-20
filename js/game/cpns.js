@@ -1,8 +1,8 @@
 // Event tes CPNS.
 /* ---------- Event tes CPNS ---------- */
-// Tes CPNS dijadwalkan acak 3-6 putaran lagi (hitung mundur tampil di HUD). Saat hitungan habis, tes dibuka
+// Tes CPNS dibuka tiap 5 putaran (hitung mundur 5, 4, 3, 2, 1 tampil di HUD). Saat hitungan habis, tes dibuka
 // untuk calon PNS baru dan PNS yang mau naik pangkat. Setelah ditutup, dijadwalkan lagi.
-const CPN={n:5,pass:4,gapMin:3,gapMax:6};
+const CPN={n:5,pass:4,gapMin:5,gapMax:5};
 const cpnsGap=()=>CPN.gapMin+Math.floor(Math.random()*(CPN.gapMax-CPN.gapMin+1));
 const planCpns=()=>{S.cpnsDue=(S.round||1)+cpnsGap()};
 const cpnsLeft=()=>S.cpns?0:Math.max(0,(S.cpnsDue||0)-(S.round||1));
@@ -18,7 +18,9 @@ function seedPick(seed,n,k){
   for(let i=a.length-1;i>0;i--){h=(Math.imul(h,1103515245)+12345)>>>0;const j=h%(i+1);[a[i],a[j]]=[a[j],a[i]]}
   return a.slice(0,k);
 }
-const cpnsQs=pi=>seedPick(S.cpns.id+':'+pi,Q.cpns.length,CPN.n);
+// Tiap peserta mendapat 5 soal yang BERBEDA dari peserta lain: satu urutan acak untuk seluruh tes, dipotong per peserta
+// (bank soal minimal 4 x 5 = 20 soal).
+const cpnsQs=pi=>{const el=S.cpns.elig,k=Math.max(0,el.indexOf(pi));return seedPick(S.cpns.id,Q.cpns.length,Q.cpns.length).slice(k*CPN.n,k*CPN.n+CPN.n)};
 const activeN=()=>S.players.filter(p=>!p.out).length;
 function openCpns(){
   const elig=S.players.map((p,i)=>i).filter(i=>{const p=S.players[i];return !p.out&&!p.rec&&!p.cpnsOk&&(p.job!=='pns'||(p.lvl||1)<3)});

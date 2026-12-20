@@ -1,23 +1,48 @@
 // DATA: bank soal tes kerja & CPNS.
 const Q={
  staff:[
-  {q:'Rumus Excel untuk menjumlahkan sel A1 sampai A10?',o:['=SUM(A1:A10)','=COUNT(A1:A10)','=TOTAL(A1-A10)','=ADD(A1:A10)'],a:0},
-  {q:'Rapat mulai 13.30 dan berlangsung 1 jam 45 menit. Selesai jam berapa?',o:['14.75','15.00','15.15','15.45'],a:2},
-  {q:'Menyalin email ke orang lain tanpa terlihat penerima lain memakai kolom?',o:['CC','BCC','To','Reply'],a:1},
-  {q:'Pintasan Ctrl + Z biasanya dipakai untuk?',o:['Menyimpan','Mencetak','Membatalkan langkah terakhir','Menyalin'],a:2},
-  {q:'Gaji Rp 4.000.000 naik 15%. Gaji barunya?',o:['Rp 4.150.000','Rp 4.600.000','Rp 4.500.000','Rp 5.500.000'],a:1},
-  {q:'Satu rim kertas berisi berapa lembar?',o:['100','250','1.000','500'],a:3},
-  {q:'Laporan yang memuat aset, utang, dan modal perusahaan disebut?',o:['Neraca','Notulen','Memo','Disposisi'],a:0},
-  {q:'Format file lembar kerja Excel modern adalah?',o:['.docx','.pptx','.xlsx','.pdf'],a:2}],
+  // Excel
+  {t:'excel',q:'Rumus Excel untuk menjumlahkan sel A1 sampai A10?',o:['=SUM(A1:A10)','=COUNT(A1:A10)','=TOTAL(A1-A10)','=ADD(A1:A10)'],a:0},
+  {t:'excel',q:'Rumus Excel untuk mencari rata-rata sel B1 sampai B5?',o:['=MEAN(B1-B5)','=AVERAGE(B1:B5)','=AVG(B1,B5)','=MID(B1:B5)'],a:1},
+  {t:'excel',q:'Rumus Excel untuk mencari nilai tertinggi di C1 sampai C20?',o:['=HIGH(C1:C20)','=TOP(C1:C20)','=MAX(C1:C20)','=BIG(C1-C20)'],a:2},
+  {t:'excel',q:'Sel A1 berisi 65. Hasil rumus =IF(A1>=70,"Lulus","Gagal") adalah?',o:['Lulus','Gagal','65','Error'],a:1},
+  {t:'excel',q:'Pada rumus =B2*$C$1, tanda $ berarti sel C1?',o:['Dikunci (referensi absolut)','Berformat rupiah','Disembunyikan','Dijumlahkan dua kali'],a:0},
+  {t:'excel',q:'Rumus Excel untuk menghitung banyaknya sel yang berisi angka di A1 sampai A30?',o:['=SUM(A1:A30)','=COUNT(A1:A30)','=NUMBER(A1:A30)','=LEN(A1:A30)'],a:1},
+  // Word
+  {t:'word',q:'Di Microsoft Word, pintasan untuk menebalkan (bold) teks yang diblok?',o:['Ctrl + I','Ctrl + U','Ctrl + B','Ctrl + T'],a:2},
+  {t:'word',q:'Cara menambahkan nomor halaman di Word lewat menu?',o:['Home > Font','Insert > Page Number','Review > Comment','View > Zoom'],a:1},
+  {t:'word',q:'Cara menyimpan dokumen Word menjadi file PDF?',o:['File > Save As > pilih PDF','Insert > Table','Layout > Margins','Home > Paste'],a:0},
+  {t:'word',q:'Tombol untuk memeriksa ejaan dan tata bahasa di Word?',o:['F1','F5','F7','F12'],a:2},
+  {t:'word',q:'Untuk membuat daftar berpoin (bullet) di Word, kita memakai?',o:['Bullets di tab Home','Header di tab Insert','Break di tab Layout','Track Changes'],a:0},
+  {t:'word',q:'Pintasan Ctrl + Z biasanya dipakai untuk?',o:['Menyimpan','Mencetak','Membatalkan langkah terakhir','Menyalin'],a:2},
+  // Penjualan dan administrasi
+  {t:'jual',q:'Target penjualan Rp 20 juta, tercapai Rp 15 juta. Pencapaian targetnya?',o:['65%','70%','75%','80%'],a:2},
+  {t:'jual',q:'Barang Rp 200.000 diskon 20%. Harga yang dibayar pembeli?',o:['Rp 140.000','Rp 150.000','Rp 160.000','Rp 180.000'],a:2},
+  {t:'jual',q:'Komisi sales 5% dari penjualan Rp 12 juta. Komisinya?',o:['Rp 300.000','Rp 500.000','Rp 600.000','Rp 1.200.000'],a:2},
+  {t:'jual',q:'Stok awal 120 pcs, terjual 45, barang masuk 30. Stok sekarang?',o:['75','105','135','150'],a:1},
+  {t:'jual',q:'Menyalin email ke orang lain tanpa terlihat penerima lain memakai kolom?',o:['CC','BCC','To','Reply'],a:1},
+  {t:'jual',q:'Laporan yang memuat aset, utang, dan modal perusahaan disebut?',o:['Neraca','Notulen','Memo','Disposisi'],a:0}],
  guru:[
-  {q:'Ibu kota Provinsi Sulawesi Selatan adalah?',o:['Manado','Makassar','Palu','Kendari'],a:1},
-  {q:'Berapa hasil 12 × 12?',o:['124','132','144','154'],a:2},
-  {q:'Planet terbesar di tata surya kita?',o:['Jupiter','Saturnus','Bumi','Neptunus'],a:0},
-  {q:'Proses tumbuhan membuat makanan dengan bantuan cahaya matahari disebut?',o:['Respirasi','Fotosintesis','Evaporasi','Fermentasi'],a:1},
-  {q:'Siapa yang mengetik naskah proklamasi kemerdekaan?',o:['Soekarno','Mohammad Hatta','Ahmad Soebardjo','Sayuti Melik'],a:3},
-  {q:'Lagu Indonesia Raya diciptakan oleh?',o:['W.R. Supratman','Ismail Marzuki','C. Simanjuntak','Ibu Sud'],a:0},
-  {q:'Akar kuadrat dari 225 adalah?',o:['13','15','25','45'],a:1},
-  {q:'Danau terbesar di Indonesia adalah?',o:['Danau Singkarak','Danau Poso','Danau Toba','Danau Sentani'],a:2}],
+  // Matematika
+  {t:'mtk',q:'Berapa hasil 12 × 12?',o:['124','132','144','154'],a:2},
+  {t:'mtk',q:'Akar kuadrat dari 225 adalah?',o:['13','15','25','45'],a:1},
+  {t:'mtk',q:'Keliling persegi panjang dengan panjang 12 cm dan lebar 8 cm?',o:['20 cm','40 cm','48 cm','96 cm'],a:1},
+  {t:'mtk',q:'Pecahan 3/4 sama dengan berapa persen?',o:['34%','60%','75%','80%'],a:2},
+  // IPA
+  {t:'ipa',q:'Planet terbesar di tata surya kita?',o:['Jupiter','Saturnus','Bumi','Neptunus'],a:0},
+  {t:'ipa',q:'Proses tumbuhan membuat makanan dengan bantuan cahaya matahari disebut?',o:['Respirasi','Fotosintesis','Evaporasi','Fermentasi'],a:1},
+  {t:'ipa',q:'Air murni membeku pada suhu berapa derajat Celsius?',o:['-10','0','10','100'],a:1},
+  {t:'ipa',q:'Gas yang kita hirup untuk bernapas adalah?',o:['Karbon dioksida','Nitrogen','Oksigen','Hidrogen'],a:2},
+  // IPS dan sejarah
+  {t:'ips',q:'Ibu kota Provinsi Sulawesi Selatan adalah?',o:['Manado','Makassar','Palu','Kendari'],a:1},
+  {t:'ips',q:'Siapa yang mengetik naskah proklamasi kemerdekaan?',o:['Soekarno','Mohammad Hatta','Ahmad Soebardjo','Sayuti Melik'],a:3},
+  {t:'ips',q:'Danau terbesar di Indonesia adalah?',o:['Danau Singkarak','Danau Poso','Danau Toba','Danau Sentani'],a:2},
+  {t:'ips',q:'Lagu Indonesia Raya diciptakan oleh?',o:['W.R. Supratman','Ismail Marzuki','C. Simanjuntak','Ibu Sud'],a:0},
+  // Bahasa Indonesia
+  {t:'indo',q:'Lawan kata (antonim) dari "rajin" adalah?',o:['Tekun','Malas','Giat','Ulet'],a:1},
+  {t:'indo',q:'Penulisan kata baku yang benar adalah?',o:['Apotik','Apotek','Apoteck','Aphotek'],a:1},
+  {t:'indo',q:'"Suaranya menggelegar membelah langit." Kalimat itu memakai majas?',o:['Metafora','Litotes','Hiperbola','Ironi'],a:2},
+  {t:'indo',q:'Kalimat yang berisi perintah atau permintaan disebut kalimat?',o:['Berita','Tanya','Imperatif','Majemuk'],a:2}],
  dagang:[
   {q:'Beli 10 porsi bakso @Rp 12.000, bayar Rp 150.000. Kembaliannya?',o:['Rp 20.000','Rp 30.000','Rp 38.000','Rp 120.000'],a:1},
   {q:'Modal Rp 50.000, dijual Rp 65.000. Untungnya berapa persen?',o:['15%','23%','30%','35%'],a:2},
@@ -51,5 +76,19 @@ const Q={
   {q:'3 pekerja menyelesaikan pekerjaan dalam 12 hari. Kalau 4 pekerja, berapa hari?',o:['8 hari','9 hari','10 hari','16 hari'],a:1},
   {q:'Organisasi Budi Utomo didirikan pada tahun?',o:['1908','1912','1928','1945'],a:0},
   {q:'Deret 3, 6, 11, 18, 27, ... angka berikutnya?',o:['36','38','39','40'],a:1},
-  {q:'Ki Hajar Dewantara dikenal sebagai Bapak?',o:['Proklamator','Pendidikan Nasional','Koperasi Indonesia','Pers Nasional'],a:1}]
+  {q:'Ki Hajar Dewantara dikenal sebagai Bapak?',o:['Proklamator','Pendidikan Nasional','Koperasi Indonesia','Pers Nasional'],a:1},
+  {q:'Pancasila sebagai dasar negara disahkan pada tanggal?',o:['1 Juni 1945','17 Agustus 1945','18 Agustus 1945','5 Juli 1959'],a:2},
+  {q:'Ibu kota negara baru Indonesia yang sedang dibangun di Kalimantan Timur bernama?',o:['IKN Nusantara','Palangkaraya Baru','Borneo City','Kutai Raya'],a:0},
+  {q:'Lambang sila kelima Pancasila adalah?',o:['Bintang','Rantai','Padi dan kapas','Kepala banteng'],a:2},
+  {q:'Presiden dan Wakil Presiden dipilih langsung oleh rakyat sejak pemilu tahun?',o:['1999','2004','2009','2014'],a:1},
+  {q:'Mahkamah Konstitusi berwenang antara lain?',o:['Membuat undang-undang','Menguji undang-undang terhadap UUD 1945','Memilih presiden','Mengadili kasus pencurian'],a:1},
+  {q:'Deret 5, 10, 20, 40, ... angka berikutnya?',o:['50','60','80','100'],a:2},
+  {q:'Persamaan kata (sinonim) dari "mutakhir" adalah?',o:['Terbaru','Terlama','Terjauh','Terbesar'],a:0},
+  {q:'Harga Rp 150.000 naik 20%. Harga barunya?',o:['Rp 165.000','Rp 170.000','Rp 175.000','Rp 180.000'],a:3},
+  {q:'Jarak 120 km ditempuh dalam 2 jam. Kecepatan rata-ratanya?',o:['40 km/jam','50 km/jam','60 km/jam','80 km/jam'],a:2},
+  {q:'Semua PNS wajib disiplin. Budi adalah PNS. Kesimpulannya?',o:['Budi boleh santai','Budi wajib disiplin','Budi bukan pegawai','Budi pasti naik pangkat'],a:1},
+  {q:'Rata-rata dari nilai 70, 80, dan 90 adalah?',o:['70','75','80','85'],a:2},
+  {q:'Rekan kerjamu meminta bantuan saat kamu sedang sibuk. Sikap terbaik?',o:['Menolak tanpa alasan','Membantu setelah tugasmu selesai dan memberi tahu waktunya','Pura-pura tidak dengar','Menyuruh orang lain tanpa bicara'],a:1},
+  {q:'Atasan meminta laporan layanan publik diselesaikan mendadak. Sikap terbaik?',o:['Mengeluh ke semua orang','Menunda sampai besok','Mengerjakan dengan prioritas dan melapor kalau ada kendala','Menyerahkan ke rekan tanpa pamit'],a:2},
+  {q:'Warga datang dengan berkas kurang lengkap. Sikap pelayan publik yang baik?',o:['Mengusir agar cepat','Menjelaskan kekurangannya dengan sopan dan jelas','Menerima saja supaya cepat selesai','Meminta uang tambahan'],a:1}]
 };
