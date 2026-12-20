@@ -28,6 +28,8 @@
 .tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
 .tab{min-height:44px;padding:0 14px;border-radius:999px;border:2px solid #1b1b1b;background:#fff;color:#1b1b1b;font:600 14px Rubik,sans-serif;cursor:pointer}.tab.on{background:#ffd23f;box-shadow:2px 2px 0 #1b1b1b}
 .toss{position:absolute;inset:0;pointer-events:none;perspective:700px;z-index:2}
+.cube.rest .fc{filter:brightness(.74) saturate(.9);transition:filter .25s}
+.cube.rest .fc.win{filter:none}
 .tw{perspective:380px;position:absolute;left:50%;top:50%;--d:clamp(24px,3.4vw,38px);margin:calc(var(--d)/-2) 0 0 calc(var(--d)/-2);transform-style:preserve-3d}
 .pw{display:flex;gap:8px}
 .bank{display:grid;gap:8px;margin:10px 0;padding:12px;border:2.5px solid #1b1b1b;border-radius:12px;background:#fff7d6;color:#1b1b1b}

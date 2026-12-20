@@ -48,12 +48,15 @@ async function throwDice(d,pw){
       {transform:`translate(${ex+bx}px,${ey-bh}px) scale(1)`,offset:.84},
       {transform:`translate(${ex+bx*1.5}px,${ey}px) scale(1)`}],{duration:dur,easing:'ease-out',fill:'forwards'}).finished);
     const s=k?3:1,[ax,ay]=ROTF[d[j]];
-    // Berhenti LURUS menghadap layar (tanpa kemiringan): hanya sisi hasil yang terlihat, jadi angkanya tidak ambigu.
-    const end=`rotateX(${360*s}deg) rotateY(${360*(s+1)}deg) rotateX(${ax}deg) rotateY(${ay}deg)`;
+    // Berhenti dengan kemiringan kecil (tetap 3D). Sisi hasil ~94% menghadap layar, ditandai .win dan paling terang;
+    // sisi samping yang mengintip cuma sliver tipis dan diredupkan (.rest), jadi angka hasil tidak ambigu.
+    const end=`rotateX(${-12+360*s}deg) rotateY(${16+360*(s+1)}deg) rotateX(${ax}deg) rotateY(${ay}deg)`;
+    w.firstChild.children[d[j]-1].classList.add('win');
     jobs.push(w.firstChild.animate([{transform:'rotateX(0deg) rotateY(0deg) rotateX(0deg) rotateY(0deg)'},{transform:end,offset:.82},{transform:end}],{duration:dur,easing:'ease-out',fill:'forwards'}).finished);
   });
   setTimeout(()=>em&&em.classList.remove('pour'),dur*.45);
   await Promise.all(jobs).catch(()=>{});
+  box.querySelectorAll('.cube').forEach(c=>c.classList.add('rest'));
 }
 // Dadu dibiarkan diam di tengah layar bersama lencana hasil ("4 + 3 = 7") sampai bidak selesai jalan,
 // lalu lencana menghitung mundur sisa langkah supaya jalannya bidak terlihat tepat sama dengan dadu.
