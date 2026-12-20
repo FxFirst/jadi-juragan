@@ -71,7 +71,11 @@ function act(a,i){
     case 'skin':{
       if(S.busy)return;
       const mi=S.mode==='online'?myIdx():S.turn;if(mi==null||mi<0||!S.players[mi])return;
-      const q=S.players[mi];q.ds=(skinIdx(mi)+1)%DSKINS.length;push();render();flash('Dadu '+q.name+': '+DSKINS[q.ds].n);SFX.click();return;
+      const q=S.players[mi];q.ds=(skinIdx(mi)+1)%DSKINS.length;
+      // Online: pemain yang bukan gilirannya tidak boleh menulis state (bisa menimpa perubahan pemain yang sedang main).
+      // Pilihan disimpan di perangkat dan ikut terkirim saat dia melempar dadu.
+      if(S.mode==='online'){U.skinPref=q.ds;try{localStorage.setItem('jn-ds',String(q.ds))}catch(e){}if(canAct())push()}
+      render();flash('Dadu '+q.name+': '+DSKINS[q.ds].n);SFX.click();return;
     }
     case 'snd':{const on=SFX.toggle();render();flash(on?'Suara menyala':'Suara dimatikan');return}
     case 'tip':U.tip=U.tip===i?null:i;render();return;

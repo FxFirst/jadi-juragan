@@ -1,6 +1,8 @@
 // Titik masuk: simpan/muat, render utama, event, boot.
 function save(){if(S.mode==='local')try{localStorage.setItem('juragan-nusantara-v2',JSON.stringify(S))}catch(e){}}
-function load(){try{const d=JSON.parse(localStorage.getItem('juragan-nusantara-v2'));if(d&&d.phase&&d.players&&d.players.length)return d}catch(e){}return null}
+// Simpanan bisa terambil saat animasi lempar dadu berjalan (render() menyimpan tiap kali). Bersihkan penanda animasi
+// supaya permainan yang dilanjutkan tidak macet di "dadu dilempar, bidak berjalan...". Hasil lemparan sudah final di state.
+function load(){try{const d=JSON.parse(localStorage.getItem('juragan-nusantara-v2'));if(d&&d.phase&&d.players&&d.players.length){d.busy=false;d.anim=null;d.mover=null;d.rolling=false;return d}}catch(e){}return null}
 
 function render(){
   if(U.screen!=='game'||!S.players.length)return;
@@ -59,6 +61,15 @@ setInterval(()=>{
   const cv=canVote();if(cv!==U.cvShown&&!S.busy){U.cvShown=cv;render()}
 },1000);
 setInterval(()=>{if(U.screen==='game'&&S.mode==='online'&&!S.busy&&!canAct()){setH($('act'),actHTML());setH($('mbar'),barHTML())}},10000);
+
+// Penjaga macet: kalau animasi lempar dadu tidak kunjung selesai (tab di-background lama, animasi dibatalkan browser,
+// error di tengah jalan), lepaskan kunci setelah ~28 detik supaya permainan tidak membeku.
+setInterval(()=>{
+  if(U.screen==='game'&&S.busy){
+    U.busyTicks=(U.busyTicks|0)+1;
+    if(U.busyTicks>=14){U.busyTicks=0;S.busy=false;S.anim=null;S.mover=null;const t=$('toss'),w=$('wl');if(t)t.innerHTML='';if(w)w.innerHTML='';render()}
+  }else U.busyTicks=0;
+},2000);
 
 function boot(d){
   {const m=/^#([A-Z]{5})$/.exec(location.hash||'');if(m){U.jcode=m[1];history.replaceState(null,'',location.pathname);S=blank();go('online');initOnline();return}}

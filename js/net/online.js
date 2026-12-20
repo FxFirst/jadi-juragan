@@ -49,6 +49,7 @@ async function applyRemote(r){
   let ns;try{ns=JSON.parse(r.state)}catch(e){return}
   const same=S.mode==='online'&&S.code===ON.code&&S.players.length;
   if(same&&(ns.v||0)<=(S.v||0))return;
+  if(ns.ver!==GAME_VER&&!U.verWarn){U.verWarn=true;setTimeout(()=>flash('Versi game kamu berbeda dengan temanmu. Muat ulang halaman (Ctrl+Shift+R) supaya sama.',9000),300)}
   if(same&&U.screen==='game'&&ns.roll&&(!S.roll||ns.roll.id!==S.roll.id)){
     S=Object.assign(ns,{mode:'online',code:ON.code,sel:S.sel,busy:true});
     try{await animRoll(ns.roll)}finally{S.busy=false;render()}

@@ -1,7 +1,7 @@
 // Efek suara sintetis (Web Audio, tanpa file audio). Semua bunyi dibuat dari osilator dan noise,
 // jadi tidak menambah ukuran unduhan. Mute disimpan di localStorage.
 // Pesan singkat melayang di bawah layar.
-function flash(m){document.querySelectorAll('.flash').forEach(e=>e.remove());const e=document.createElement('div');e.className='flash';e.textContent=m;document.body.appendChild(e);setTimeout(()=>e.remove(),2000)}
+function flash(m,ms=2000){document.querySelectorAll('.flash').forEach(e=>e.remove());const e=document.createElement('div');e.className='flash';e.textContent=m;document.body.appendChild(e);e.style.animationDuration=(ms/1000)+'s';e.style.whiteSpace='normal';e.style.maxWidth='90vw';e.style.textAlign='center';setTimeout(()=>e.remove(),ms)}
 const SFX=(()=>{
   let ctx=null,out=null,nb=null,on=true;
   try{on=localStorage.getItem('jn-snd')!=='0'}catch(e){}

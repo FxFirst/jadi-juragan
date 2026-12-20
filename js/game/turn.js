@@ -13,6 +13,7 @@ async function doRoll(pw){
   const p=cur();
   if(S.phase!=='roll'||S.busy||!canAct())return;
   const pi=S.turn,from=p.pos;
+  if(S.mode==='online'){let sp=U.skinPref;if(sp==null){try{const v=localStorage.getItem('jn-ds');if(v!=null)sp=+v}catch(e){}}if(Number.isInteger(sp)&&sp>=0)p.ds=sp}
   const [d1,d2]=roll2(pw),tot=d1+d2,dbl=d1===d2;let steps=0;
   const pre={m:S.players.map(q=>q.money),pot:S.pot,d:[...S.dice]};
   S.busy=true;S.card=null;
@@ -88,7 +89,7 @@ const mkP=(name,i,char,uid)=>({name,color:COLORS[i],char,uid:uid||null,money:STA
 function newState(players){
   // Putaran pertama semua pengangguran. Pemain pertama sudah menjalani giliran ke-1 (tc=1).
   if(players[0])players[0].tc=1;
-  return{cpnsDue:1+cpnsGap(),phase:'roll',players,own:{},turn:0,dice:[3,4],doubles:0,again:false,canBuy:false,pot:0,log:[],card:null,ks:shuffle([...KS.keys()]),du:shuffle([...DU.keys()]),sel:null,rolled:7,turnAt:Date.now(),startAt:Date.now(),round:1,tn:0,v:0}}
+  return{ver:GAME_VER,cpnsDue:1+cpnsGap(),phase:'roll',players,own:{},turn:0,dice:[3,4],doubles:0,again:false,canBuy:false,pot:0,log:[],card:null,ks:shuffle([...KS.keys()]),du:shuffle([...DU.keys()]),sel:null,rolled:7,turnAt:Date.now(),startAt:Date.now(),round:1,tn:0,v:0}}
 function startLocal(){
   const n=+$('cnt').value,players=[];
   for(let i=0;i<n;i++)players.push(mkP(($('n'+i).value.trim()||DEF[i]).slice(0,14),i,i));
