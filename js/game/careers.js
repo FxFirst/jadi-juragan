@@ -1,11 +1,14 @@
 // Karier: tes kerja, gaji lewat GAJIAN, kuis.
-const jtitle=p=>p.job?JOBS[p.job].t[(p.lvl||1)-1]:'Pengangguran';
+// p.cpnsOk = sudah lulus tes CPNS tapi belum dilantik. Pelantikan terjadi saat melewati GAJIAN berikutnya.
+const jtitle=p=>p.cpnsOk?'CPNS (tunggu dilantik)':p.job?JOBS[p.job].t[(p.lvl||1)-1]:'Pengangguran';
 const poolOf=q=>Q[q.kind==='cpns'||q.job==='pns'?'cpns':q.job];
 const rid=()=>Math.random().toString(36).slice(2,9);
 const mkAsk=(kind,job)=>{const pool=Q[kind==='cpns'||job==='pns'?'cpns':job];return{id:rid(),type:'ask',kind,job,qi:Math.floor(Math.random()*pool.length)}};
 function lap(p){
   const pi=S.players.indexOf(p);
   p.laps=(p.laps||0)+1;
+  // Pelantikan: pemain yang lulus CPNS dilantik di GAJIAN, baru setelah itu jadi PNS (gaji PNS dan tunjangan daerah berlaku).
+  if(p.cpnsOk){p.cpnsOk=false;p.job='pns';p.lvl=1;p.jl=0;p.quiz=null;log(`${p.name} dilantik jadi ${jtitle(p)}! Mulai sekarang dapat gaji PNS dan tunjangan daerah.`);fx(pi,'happy','Dilantik!',1)}
   let amt=0;
   if(p.job){
     amt=JOBS[p.job].g[(p.lvl||1)-1];

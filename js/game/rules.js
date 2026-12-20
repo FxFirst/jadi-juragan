@@ -24,6 +24,7 @@ function pay(p,to,amt){
   if(p.money<0)p.debtTo=to;
 }
 function toJail(p){p.pos=6;p.inJail=true;p.jail=0;S.again=false;S.doubles=0;p.rec=true;fx(S.players.indexOf(p),'sad','Tilang!',0);
+  if(p.cpnsOk){p.cpnsOk=false;log(`${p.name} punya catatan TILANG, pelantikan PNS-nya dibatalkan.`)}
   if(p.job==='pns'){if((p.lvl||1)>1){p.lvl--;log(`${p.name} kena kasus, turun pangkat jadi ${jtitle(p)}.`)}else{p.job=null;p.lvl=0;log(`${p.name} kena kasus dan diberhentikan dari PNS.`)}}}
 function jumpTo(p,dest){
   const old=p.pos;
@@ -46,7 +47,8 @@ function draw(p,kind){
     else log(`${p.name} memang belum kerja, jadi aman.`);
   }
   else if(c.offer){
-    if(!p.job&&!p.quiz){p.quiz={id:rid(),type:'pick',cpns:false};log(`${p.name} dapat tawaran tes kerja!`)}
+    if(p.cpnsOk){p.money+=OFFER_BONUS;fx(S.turn,'happy','+'+sh(OFFER_BONUS),1);log(`${p.name} sudah lulus CPNS dan tinggal menunggu pelantikan, tidak butuh tawaran kerja. Dapat bonus ${fmt(OFFER_BONUS)}.`)}
+    else if(!p.job&&!p.quiz){p.quiz={id:rid(),type:'pick',cpns:false};log(`${p.name} dapat tawaran tes kerja!`)}
     else{p.money+=OFFER_BONUS;fx(S.turn,'happy','+'+sh(OFFER_BONUS),1);log(`${p.name} sudah kerja, dapat bonus ${fmt(OFFER_BONUS)}.`)}
   }
   else if(c.free){p.free=(p.free||0)+1}
