@@ -1,7 +1,19 @@
 const ROTF={1:[0,0],2:[90,0],3:[0,-90],4:[0,90],5:[-90,0],6:[0,180]};
 const W8={pelan:[4,4,3,2,2,1],kencang:[1,2,2,3,4,4]};
-// Sumber acak SEMUA kocokan dadu. Ganti isi `rand` (harus mengembalikan angka 0 sampai <1) untuk memakai PRNG lain.
-let rand=Math.random;
+// PRNG kocokan dadu: mulberry32 (state 32-bit, cepat, hasil seragam). Seed diambil sekali per sesi dari
+// crypto.getRandomValues, jadi urutannya tidak bisa ditebak. Pemain yang melempar yang mengocok; hasilnya
+// disinkronkan ke pemain lain lewat state, jadi online tidak perlu seed bersama.
+function mulberry32(a){
+  return function(){
+    a=(a+0x6D2B79F5)|0;
+    let t=Math.imul(a^(a>>>15),1|a);
+    t=(t+Math.imul(t^(t>>>7),61|t))^t;
+    return((t^(t>>>14))>>>0)/4294967296;
+  };
+}
+const seed32=()=>{try{return crypto.getRandomValues(new Uint32Array(1))[0]}catch(e){return(Date.now()^(Math.random()*4294967296))>>>0}};
+// Sumber acak SEMUA kocokan dadu (harus mengembalikan angka 0 sampai <1).
+let rand=mulberry32(seed32());
 function wdie(pw){const w=W8[pw]||[1,1,1,1,1,1],t=w.reduce((a,b)=>a+b);let r=rand()*t;for(let i=0;i<6;i++){r-=w[i];if(r<0)return i+1}return 6}
 // Lempar 2 dadu. Bobot pelan/kencang menggeser jumlah angka, tapi peluang dobel tetap 1/6
 // (bobot saja membuat 5-5 dan 6-6 terlalu sering keluar saat lempar kencang).
