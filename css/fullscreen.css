@@ -1,0 +1,75 @@
+/* Layar penuh: papan memenuhi layar, menu jadi ikon (dock), isi panel muncul sebagai popup di tengah. */
+html,body{height:100%}
+#game:not([hidden]){position:fixed;inset:0;display:flex;flex-direction:column;overflow:hidden;padding:0;background:var(--bg);z-index:1}
+#game footer{display:none}
+#game .gbar{max-width:none;width:100%;margin:0;flex:none;flex-wrap:nowrap;gap:8px;padding:6px 10px;overflow:hidden}
+#game .gbar .btn{min-height:38px;font-size:14px;padding:0 12px;flex:none}
+#game .gbar .chip{flex:none;font-size:14px}
+#game .gbar .wal{margin-left:auto}
+#game .wrap{flex:1;min-height:0;max-width:none;margin:0;padding:0;display:block;position:relative}
+#game .stage{position:absolute;inset:0;width:auto;max-width:none;margin:0;border:0;border-radius:0;box-shadow:none;container-type:size;--rx:45deg}
+#game .vwrap{position:absolute;inset:0}
+#game .scroller{height:100%;aspect-ratio:auto;display:flex}
+#game .view{flex:none;margin:auto;aspect-ratio:16/11.4;width:calc(min(100cqw,100cqh*1.4035)*var(--z))}
+#game .board{width:93%}
+#game .zoom{right:max(10px,env(safe-area-inset-right));bottom:max(10px,env(safe-area-inset-bottom))}
+
+/* HUD melayang di atas papan, di semua orientasi */
+#game .hud{position:absolute;inset:0;display:block;padding:0}
+#game .hud>*{position:absolute}
+#game .h-tl{display:none}
+#game .h-tr{display:grid;right:12px;top:10px;order:0}
+#game .h-bl{left:max(12px,env(safe-area-inset-left));bottom:12px;order:0}
+#game .h-br{right:12px;bottom:72px;max-width:34%;flex-basis:auto;order:0}
+
+/* Dock ikon */
+.dock{position:absolute;left:max(10px,env(safe-area-inset-left));top:10px;z-index:5;display:flex;flex-direction:column;gap:8px}
+.dk{position:relative;width:46px;height:46px;border-radius:12px;border:2.5px solid #1b1b1b;background:#fff;color:#1b1b1b;font-size:23px;line-height:1;box-shadow:3px 3px 0 #1b1b1b;cursor:pointer;display:grid;place-items:center;padding:0}
+.dk:active{transform:translate(2px,2px);box-shadow:1px 1px 0 #1b1b1b}
+.dk.on{background:#ffd23f}
+.dk:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.dk .bdg{position:absolute;right:-6px;top:-6px;width:14px;height:14px;border-radius:50%;background:#d7263d;border:2px solid #fff;animation:pop 1s ease-in-out infinite}
+.chip.qn{cursor:pointer}
+
+/* Bar aksi giliran (lempar dadu, beli, selesai) melayang di bawah tengah */
+#game #mbar{position:absolute;left:50%;right:auto;bottom:max(10px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:6;display:flex;gap:8px;align-items:center;justify-content:center;max-width:calc(100% - 230px);padding:0;background:none;border:0;color:#1b1b1b}
+#game #mbar:empty{display:none}
+#game #mbar .btn{flex:none;min-height:46px;padding:0 18px;border:2.5px solid #1b1b1b;box-shadow:3px 3px 0 #1b1b1b;font-size:17px;white-space:nowrap}
+#game #mbar .btn:not(.gold):not(.pri):not(.danger){background:#fff;color:#1b1b1b}
+#game #mbar .btn.pri{background:#1b1b1b;color:#fff}
+#game #mbar .qb{background:#fff7d6!important}
+#game #mbar .mbt{background:#fff;border:2.5px solid #1b1b1b;border-radius:999px;padding:8px 16px;box-shadow:3px 3px 0 #1b1b1b;font-weight:700;font-size:15px;white-space:nowrap}
+
+/* Popup tengah */
+#game .side{position:fixed;inset:0;top:0;z-index:60;display:grid;place-items:center;align-content:center;padding:12px;gap:0;max-height:none;overflow:visible;background:#1b1b1b99}
+.pcard{width:min(100%,600px);max-height:calc(100dvh - 24px);display:flex;flex-direction:column;background:var(--panel);color:var(--ink);border:3px solid #1b1b1b;border-radius:16px;box-shadow:6px 6px 0 #1b1b1b;overflow:hidden}
+.phead{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px 10px 16px;border-bottom:2px solid var(--chip);flex:none}
+.phead h2{margin:0;font:400 22px/1.1 'Lilita One',sans-serif}
+.phead .btn{border:2px solid #1b1b1b;background:#fff;color:#1b1b1b;min-height:38px;width:42px;padding:0}
+.pbody{overflow:auto;padding:14px 16px;display:grid;gap:12px;align-content:start;overscroll-behavior:contain}
+#pop .box{background:none;border:0;box-shadow:none;padding:0;border-radius:0}
+#pop .tabs{display:none}
+
+/* HP landscape / layar pendek */
+@media(max-height:540px){
+  #game .gbar{padding:4px 10px}
+  #game .gbar .btn{min-height:34px;font-size:13px}
+  #game .gtitle{display:none}
+  #game .gbar .chip{font-size:13px;padding-top:2px;padding-bottom:2px}
+  #game .h-tr{top:8px;right:8px}
+  #game .chip{font-size:13px}
+  #game .h-br{max-width:34%;bottom:64px}
+  .dock{top:8px;gap:6px}
+  .dk{width:40px;height:40px;font-size:20px;border-radius:10px;box-shadow:2px 2px 0 #1b1b1b}
+  #game #mbar .btn{min-height:40px;padding:0 14px;font-size:15px}
+  .pcard{max-height:calc(100dvh - 16px)}
+  #game .side{padding:8px}
+  .pbody{padding:10px 14px}
+}
+/* HP portrait */
+@media(max-width:700px) and (orientation:portrait){
+  #game .gtitle{display:none}
+  #game #mbar{max-width:calc(100% - 20px)}
+  #game .h-br{max-width:60%;bottom:70px}
+  #game .h-bl{bottom:68px}
+}

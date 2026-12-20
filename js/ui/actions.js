@@ -29,8 +29,10 @@ function act(a,i){
     case 'leave':leaveRoom();return;
     case 'ostart':startOnline();return;
     case 'start':startLocal();return;
-    case 'tomenu':U.info=false;go('menu');return;
-    case 'tab':U.tab=i;render();return;
+    case 'tomenu':U.info=false;U.pop=null;go('menu');return;
+    case 'tab':U.tab=i;U.pop=i+1;render();return;
+    case 'pop':U.pop=U.pop===i?null:i;if(i===1)U.tab=0;if(i===2)U.tab=1;render();return;
+    case 'closepop':U.pop=null;render();return;
     case 'closeinfo':U.info=false;render();return;
     case 'bkp':U.bk=i;render();return;
     case 'inv':if(!S.bank)return;invest(S.turn,Math.floor(i/10),i%10);break;
@@ -60,9 +62,9 @@ function act(a,i){
       checkVotes();render();return;
     }
     case 'hidecard':U.cardHide=S.card&&S.card.id;render();return;
-    case 'goquiz':{const e=$('quiz');if(e&&!e.hidden)e.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});return}
-    case 'gobank':$('act').scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});return;
-    case 'goaset':U.tab=1;render();$('tabs').scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});return;
+    case 'goquiz':U.pop=3;render();return;
+    case 'gobank':U.pop=0;render();return;
+    case 'goaset':U.tab=1;U.pop=2;render();return;
     case 'zin':setZoom((U.zoom||1)+.4);return;
     case 'zout':setZoom((U.zoom||1)-.4);return;
     case 'pickjob':{

@@ -2,7 +2,7 @@
 function hudHTML(){
   const p=S.players[S.turn],live=p&&(S.phase==='roll'||S.phase==='act');
   let h=`<div class="h-tl"><div class="hlogo">Juragan<br>Nusantara</div></div>`;
-  h+=`<div class="h-tr">${live?`<span class="chip">${dot(p)}Giliran ${esc(p.name)}</span>`:''}${S.players.length?`<span class="chip k">Kas Warkop ${fmt(S.pot)}</span>`:''}${quizHTML()?'<span class="chip k qn">Ada soal tes, cek panel</span>':''}</div>`;
+  h+=`<div class="h-tr">${live?`<span class="chip">${dot(p)}Giliran ${esc(p.name)}</span>`:''}${S.players.length?`<span class="chip k">Kas Warkop ${fmt(S.pot)}</span>`:''}${quizHTML()?'<span class="chip k qn" data-a="goquiz" role="button" tabindex="0">Ada soal tes, ketuk</span>':''}</div>`;
   const rollable=live&&S.phase==='roll'&&!S.busy&&canAct();
   h+=`<div class="h-bl${rollable?' ready':''}"><div class="dice">${cube(S.dice[0])}${cube(S.dice[1])}</div>${rollable?`<div class="pw">${btn('rollp','Pelan','big')}${btn('rollk','Kencang!','gold big')}</div>`:''}</div>`;
   if(S.card&&!S.busy&&U.cardHide!==S.card.id)h+=`<div class="h-br" data-a="hidecard" role="button" tabindex="0" aria-label="Tutup kartu" title="Ketuk untuk menutup"><div class="cardx ${S.card.k}"><b>${S.card.k==='ks'?'Kesempatan':'Dana Umum'}</b>${esc(S.card.t)}</div></div>`;
@@ -177,6 +177,10 @@ function footHTML(){
   return h+(on?btn('leave','Keluar dari permainan','s'):btn('new',S.confirmNew?'Yakin? Progres hilang':'Mulai ulang','s'));
 }
 const TABS=['Pemain','Aset'];
+const POPS=[['act','🎲','Giliran'],['pl','👥','Pemain'],['as','🏠','Aset'],['quiz','📝','Soal tes']];
+function dockHTML(hasQ){
+  return POPS.map((p,i)=>i===3&&!hasQ?'':`<button class="dk${U.pop===i?' on':''}" data-a="pop" data-i="${i}" aria-label="${p[2]}" title="${p[2]}">${p[1]}${i===3?'<b class="bdg"></b>':''}</button>`).join('');
+}
 function paneHTML(){
   const t=U.tab===1?1:0;
   if(t===0)return plHTML()+`<div class="foot" style="margin-top:12px">${footHTML()}</div>`;

@@ -10,7 +10,10 @@ function render(){
   $('mbar').innerHTML=barHTML();
   $('act').innerHTML=actHTML();
   $('gbar').innerHTML=gbarHTML();
-  {const qh=quizHTML();$('quiz').hidden=!qh;$('quiz').innerHTML=qh}
+  if(S.phase==='over'){if(!U.overSeen){U.overSeen=true;U.pop=0}}else U.overSeen=false;
+  {const qh=quizHTML();if(!qh&&U.pop===3)U.pop=null;$('quiz').hidden=!qh||U.pop!==3;$('quiz').innerHTML=qh;
+   $('act').hidden=U.pop!==0;$('pbox').hidden=U.pop!==1&&U.pop!==2;$('pop').hidden=U.pop==null;
+   $('ptitle').textContent=POPS[U.pop]?POPS[U.pop][2]:'';$('dock').innerHTML=dockHTML(!!qh)}
   $('tabs').innerHTML=TABS.map((n,i)=>`<button class="tab${i===(U.tab===1?1:0)?' on':''}" data-a="tab" data-i="${i}">${n}</button>`).join('');
   $('pane').innerHTML=paneHTML();
   {const ip=$('ipop');ip.hidden=!(U.info&&S.sel!=null);if(!ip.hidden)ip.innerHTML=`<div class="icard" role="dialog" aria-label="Info petak"><button class="btn s ix" data-a="closeinfo" aria-label="Tutup">Tutup</button>${infoHTML()}</div>`}
@@ -23,6 +26,7 @@ document.addEventListener('click',e=>{
   const t=e.target.closest('.tile');
   if(t){S.sel=+t.dataset.i;U.info=true;render();return}
   if(e.target.id==='ipop'){U.info=false;render()}
+  else if(e.target.id==='pop'){U.pop=null;render()}
 });
 document.addEventListener('keydown',e=>{
   const t=e.target.closest&&e.target.closest('.tile');
@@ -32,6 +36,7 @@ document.addEventListener('keydown',e=>{
   }
   if(e.key==='Enter'&&e.target.id==='jcode')joinRoom(U.jcode);
   if(e.key==='Escape'&&U.info){U.info=false;render()}
+  else if(e.key==='Escape'&&U.pop!=null){U.pop=null;render()}
   if((e.key==='Enter'||e.key===' ')&&e.target.closest&&e.target.closest('.h-br')){e.preventDefault();act('hidecard')}
 });
 document.addEventListener('input',e=>{

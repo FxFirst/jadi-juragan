@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Juragan Nusantara</title>
 <script src="js/core/backend-shim.js"></script>
 <script src="firebase/firebase-config.js"></script>
@@ -14,6 +14,7 @@
 <link rel="stylesheet" href="css/board.css">
 <link rel="stylesheet" href="css/panels.css">
 <link rel="stylesheet" href="css/responsive.css">
+<link rel="stylesheet" href="css/fullscreen.css">
 <meta name="claude:search" content="Game papan dagang tanah parodi ala Indonesia untuk 2 sampai 4 pemain, online di HP masing-masing lewat kode room atau bergantian di satu HP. Papan segi enam 36 petak dengan peta Indonesia di tengah dan pulau-pulau berisi ornamen Nusantara, menu utama, pilih karakter, sistem pekerjaan, event CPNS, investasi bank, dan lempar dadu pelan atau kencang. Pemain mengocok dadu, keliling papan berisi kota-kota Indonesia, membeli tanah, membayar sewa, membangun rumah dan ruko, serta menarik kartu Kesempatan dan Dana Umum. Papan 3D isometrik berupa pulau di tengah laut dengan bangunan, karakter chibi beranimasi (berpeci, berhijab, ber-iket, bersanggul), peta Indonesia di tengah, gambar landmark khas tiap kota, gaya ilustrasi garis hitam tebal, kapal dan awan bergerak, serta dadu kubus, mirip LINE Let's Get Rich dan monopoli klasik.">
 
 </head>
@@ -26,10 +27,17 @@
 <main class="wrap">
 <div class="stage"><div class="sky"><i class="cloud c1"></i><i class="cloud c2"></i><i class="cloud c3"></i><svg class="boat" viewBox="0 0 70 50"><path d="M33 4V36" stroke="#5a3a26" stroke-width="2"/><path d="M33 6L52 32H33Z" fill="#fff" stroke="#1b1b1b"/><path d="M31 10L16 32H31Z" fill="#f6f1e4" stroke="#1b1b1b"/><path d="M33 4h9v3h-9z" fill="#d7263d"/><path d="M33 7h9v3h-9z" fill="#fff"/><path d="M4 34H66L58 46H12Z" fill="#8b5a2b" stroke="#1b1b1b" stroke-width="1.5"/><path d="M8 38H62" stroke="#f2d690" stroke-width="1.5"/></svg></div><div class="vwrap"><div class="scroller" id="scr"><div class="view"><div class="board" id="board" aria-label="Papan permainan"></div></div></div><div class="toss" id="toss"></div><div class="zoom" id="zoom"><button data-a="zin" aria-label="Perbesar papan">+</button><button data-a="zout" aria-label="Perkecil papan">−</button></div></div><div class="hud" id="hud"></div></div>
 
-<aside class="side">
+<nav class="dock" id="dock" aria-label="Menu permainan"></nav>
+
+<aside class="side" id="pop" hidden>
+<div class="pcard" role="dialog" aria-modal="true" aria-labelledby="ptitle">
+<header class="phead"><h2 id="ptitle"></h2><button class="btn s" data-a="closepop" aria-label="Tutup">✕</button></header>
+<div class="pbody">
 <section class="box" id="act"></section>
 <section class="box" id="quiz" hidden></section>
-<section class="box"><div class="tabs" id="tabs"></div><div id="pane"></div></section>
+<section class="box" id="pbox"><div class="tabs" id="tabs"></div><div id="pane"></div></section>
+</div>
+</div>
 </aside>
 </main>
 <div id="ipop" class="ipop" hidden></div>
