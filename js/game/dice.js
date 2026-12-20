@@ -28,14 +28,16 @@ async function throwDice(d,pw){
   if(!box||reduce||!box.clientWidth||!box.animate)return;
   const W=box.clientWidth,H=box.clientHeight,k=pw==='kencang',dur=k?1300:1050,vr=box.getBoundingClientRect();
   // Ember dikocok dulu, lalu dimiringkan ke arah papan dan dadu keluar dari mulutnya.
-  const em=document.getElementById('ember');
+  const em=document.getElementById('ember'),sk=skinOf(S.anim&&S.anim.pi!=null?S.anim.pi:S.turn);
+  SFX.rattle(SHAKE);
   let ox=-W*.42,oy=H*.38;
   if(em){
     const r=em.getBoundingClientRect();ox=r.left+r.width*.5-(vr.left+W/2);oy=r.top+r.height*.3-(vr.top+H/2);
     await em.animate([{transform:'rotate(0)'},{transform:'rotate(-9deg) translateY(-3px)'},{transform:'rotate(8deg)'},{transform:'rotate(-7deg) translateY(-3px)'},{transform:'rotate(6deg)'},{transform:'rotate(0)'}],{duration:SHAKE,easing:'ease-in-out'}).finished.catch(()=>{});
     em.classList.add('pour','empty');
   }
-  box.innerHTML=d.map(()=>`<div class="tw"><div class="cube">${[1,2,3,4,5,6].map(f=>`<div class="fc f${f}">${pips(f)}</div>`).join('')}</div></div>`).join('');
+  box.innerHTML=d.map(()=>`<div class="tw sp-${sk.s}" style="${skinStyle(sk)}">${cubeHTML()}</div>`).join('');
+  setTimeout(()=>SFX.hit(k?1:.8),dur*.66);setTimeout(()=>SFX.bounce(),dur*.83);setTimeout(()=>SFX.bounce(),dur*.97);
   const jobs=[];
   [...box.children].forEach((w,j)=>{
     const sx=ox+(j?10:-10),sy=oy,ex=(j?1:-1)*W*.06+(Math.random()-.5)*W*.04,ey=(Math.random()-.5)*H*.06;
@@ -48,15 +50,32 @@ async function throwDice(d,pw){
       {transform:`translate(${ex+bx}px,${ey-bh}px) scale(1)`,offset:.84},
       {transform:`translate(${ex+bx*1.5}px,${ey}px) scale(1)`}],{duration:dur,easing:'ease-out',fill:'forwards'}).finished);
     const s=k?3:1,[ax,ay]=ROTF[d[j]];
-    // Berhenti dengan kemiringan kecil (tetap 3D). Sisi hasil ~94% menghadap layar, ditandai .win dan paling terang;
-    // sisi samping yang mengintip cuma sliver tipis dan diredupkan (.rest), jadi angka hasil tidak ambigu.
-    const end=`rotateX(${-12+360*s}deg) rotateY(${16+360*(s+1)}deg) rotateX(${ax}deg) rotateY(${ay}deg)`;
+    // Dadu berhenti seperti dadu sungguhan yang dilihat dari atas: sisi hasil ada di ATAS (rotateX(90) memindahkan
+    // sisi depan ke atas), kamera miring 40 derajat dan dadu diputar sedikit (yaw) supaya dua sisi samping juga tampak.
+    // Yang menentukan angka adalah sisi atas; sisi samping diredupkan dan hanya hiasan.
+    const yaw=(j?-1:1)*(24+Math.random()*16);
+    const end=`rotateX(${-40+360*s}deg) rotateY(${yaw+360*(s+1)}deg) rotateX(${90+ax}deg) rotateY(${ay}deg)`;
     w.firstChild.children[d[j]-1].classList.add('win');
     jobs.push(w.firstChild.animate([{transform:'rotateX(0deg) rotateY(0deg) rotateX(0deg) rotateY(0deg)'},{transform:end,offset:.82},{transform:end}],{duration:dur,easing:'ease-out',fill:'forwards'}).finished);
   });
   setTimeout(()=>em&&em.classList.remove('pour'),dur*.45);
   await Promise.all(jobs).catch(()=>{});
-  box.querySelectorAll('.cube').forEach(c=>c.classList.add('rest'));
+  box.querySelectorAll('.tw').forEach(w=>{w.classList.add('rest');shadeCube(w.firstChild)});
+}
+// Beri cahaya ke tiap sisi sesuai arah hadapnya (sisi atas paling terang, sisi samping lebih gelap).
+// Sekaligus mencari sisi yang menghadap ke atas: itulah angka dadu yang sah.
+function shadeCube(c){
+  let top=null,best=-9;
+  try{
+    const cm=new DOMMatrix(getComputedStyle(c).transform);
+    [...c.children].slice(0,6).forEach(f=>{
+      const m=cm.multiply(new DOMMatrix(getComputedStyle(f).transform)),nx=m.m31,ny=m.m32,nz=m.m33;
+      const dot=(-.4*nx-.75*ny+.5*nz)/Math.hypot(.4,.75,.5);
+      f.style.filter=`brightness(${Math.min(1,.7+.42*Math.max(0,dot)).toFixed(2)})`;
+      if(-ny>best){best=-ny;top=f}
+    });
+  }catch(e){}
+  if(top)c.dataset.top=top.className.match(/f(\d)/)[1];
 }
 // Dadu dibiarkan diam di tengah layar bersama lencana hasil ("4 + 3 = 7") sampai bidak selesai jalan,
 // lalu lencana menghitung mundur sisa langkah supaya jalannya bidak terlihat tepat sama dengan dadu.

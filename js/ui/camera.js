@@ -43,7 +43,7 @@ async function walkAnim(pi,from,steps){
         wk.animate([{left:x+'%',top:y+'%'},{left:x1+'%',top:y1+'%'}],{duration:dur,easing:'cubic-bezier(.4,0,.3,1)',fill:'forwards'}).finished,
         jump.animate([{transform:'translateZ(0)'},{transform:`translateZ(${tpx*(last?.5:.34)}px)`,offset:.45,easing:'ease-in'},{transform:'translateZ(0)'}],{duration:dur,easing:'ease-out'}).finished
       ]);
-      x=x1;y=y1;pos=nx;S.anim.pos=pos;rollLeft(steps-k-1);render();follow(pos);
+      SFX.step();x=x1;y=y1;pos=nx;S.anim.pos=pos;rollLeft(steps-k-1);render();follow(pos);
       body&&body.animate([{transform:'scale(1,1)'},{transform:`scale(${last?1.18:1.08},${last?.8:.9})`},{transform:'scale(1,1)'}],{duration:last?260:150,easing:'ease-out'});
     }
     await sleep(200);

@@ -61,11 +61,18 @@ function act(a,i){
       log(`${S.players[i].name} ${S.votes[i]?'ingin menyudahi permainan':'batal menyudahi permainan'} (${voteCount()}/${voteNeed()}).`);
       checkVotes();render();return;
     }
+    case 'ireshide':U.iresHide=S.ires&&S.ires.id;render();return;
     case 'bkhide':U.bkHide=S.bk&&S.bk.id;render();return;
     case 'hidecard':U.cardHide=S.card&&S.card.id;render();return;
     case 'goquiz':U.pop=3;render();return;
     case 'gobank':U.pop=0;render();return;
     case 'goaset':U.tab=1;U.pop=2;render();return;
+    case 'skin':{
+      if(S.busy)return;
+      const mi=S.mode==='online'?myIdx():S.turn;if(mi==null||mi<0||!S.players[mi])return;
+      const q=S.players[mi];q.ds=(skinIdx(mi)+1)%DSKINS.length;push();render();flash('Dadu '+q.name+': '+DSKINS[q.ds].n);SFX.click();return;
+    }
+    case 'snd':{const on=SFX.toggle();render();flash(on?'Suara menyala':'Suara dimatikan');return}
     case 'tip':U.tip=U.tip===i?null:i;render();return;
     case 'zin':setZoom((U.zoom||1)+.4);return;
     case 'zout':setZoom((U.zoom||1)-.4);return;

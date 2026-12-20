@@ -144,6 +144,20 @@ html,body{height:100%}
 .cbtn.one{grid-template-columns:1fr}
 .ccard.bkc .btn.danger{background:#d7263d;color:#fff}
 
+/* Kartu hasil investasi */
+.ivc .irows{padding:10px 12px 2px;display:grid;gap:7px}
+.irow{display:grid;grid-template-columns:34px 1fr auto;gap:8px;align-items:center;text-align:left;background:#fff;border:2px solid #1b1b1b;border-radius:12px;padding:6px 9px}
+.iic{font-size:24px;line-height:1;text-align:center}
+.itx b{display:block;font:400 16px/1.1 'Lilita One',sans-serif}.itx small{font-size:11px;color:#6d5d60;font-weight:600}
+.ign{font:400 20px/1 'Lilita One',sans-serif;text-align:right;white-space:nowrap}.ign small{display:block;font:700 11px/1.2 Rubik,sans-serif}
+.ign.up,.itot.up{color:#139a4f}.ign.dn,.itot.dn{color:#d7263d}
+.itot{font:400 18px/1 'Lilita One',sans-serif;padding:10px 12px 0}
+/* Teks uang melayang (lapisan datar, tidak ikut miring papan) */
+.pops{position:absolute;inset:0;pointer-events:none;z-index:5;overflow:hidden}
+.pops .mp{position:absolute;transform:translate(-50%,-50%);font:400 clamp(16px,2.3vw,26px)/1 'Lilita One',sans-serif;background:#fff;border:2.5px solid #1b1b1b;border-radius:999px;padding:5px 13px;box-shadow:3px 3px 0 #1b1b1b;white-space:nowrap;opacity:0}
+.pops .mp.up{color:#139a4f}.pops .mp.dn{color:#e0283c}
+.gsn{min-width:40px;padding:4px 8px;font-size:18px;line-height:1}
+.ember{cursor:pointer}
 /* Ikon petunjuk berdenyut: ada tes yang bisa diikuti (soal kerja, tawaran kerja, CPNS) */
 .dk.alert{background:#fff7d6;animation:ring 1.3s ease-out infinite}
 .dk.alert .bdg{animation:pop 1s ease-in-out infinite}

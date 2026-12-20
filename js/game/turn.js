@@ -84,7 +84,7 @@ function autoBroke(){
   push();
   return true;
 }
-const mkP=(name,i,char,uid)=>({name,color:COLORS[i],char,uid:uid||null,money:START_MONEY,pos:0,inJail:false,jail:0,free:0,out:false,debtTo:null,job:null,lvl:0,laps:0,jl:0,rec:false,quiz:null});
+const mkP=(name,i,char,uid)=>({name,color:COLORS[i],char,uid:uid||null,money:START_MONEY,pos:0,inJail:false,jail:0,free:0,out:false,debtTo:null,job:null,lvl:0,laps:0,jl:0,rec:false,quiz:null,ds:SKIN_START[i%4]});
 function newState(players){
   // Giliran pertama: pemain pertama langsung ditawari memilih pekerjaan.
   if(players[0]){players[0].tc=1;players[0].quiz={id:rid(),type:'pick',cpns:false}}

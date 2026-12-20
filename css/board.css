@@ -61,8 +61,18 @@
 .h-bl .btn{border:2.5px solid #1b1b1b;box-shadow:3px 3px 0 #1b1b1b;font:400 22px/1 'Lilita One',sans-serif}
 .dice{display:flex;gap:10px;--d:clamp(24px,3.2vw,34px);perspective:400px;padding:4px}
 .cube{width:var(--d);height:var(--d);position:relative;transform-style:preserve-3d}
-.cube .fc{position:absolute;inset:0;background:#fff;border-radius:16%;display:grid;grid-template:repeat(3,1fr)/repeat(3,1fr);padding:12%;border:2px solid #1b1b1b}
-.fc i{border-radius:50%;margin:14%}.fc i.on{background:#1b1b1b}.fc.f1 i.on{background:#d7263d}
+.cube .fc{position:absolute;inset:0;background:radial-gradient(circle at 28% 22%,rgba(255,255,255,.6),rgba(255,255,255,0) 56%),var(--dg,linear-gradient(#0000,#0000)),var(--df,#fff);border-radius:18%;display:grid;grid-template:repeat(3,1fr)/repeat(3,1fr);padding:12%;border:2px solid #1b1b1b;box-shadow:inset 0 0 0 2px rgba(255,255,255,.35),inset 0 -5px 7px rgba(0,0,0,.14)}
+.fc i{border-radius:50%;margin:14%}.fc i.on{background:var(--dp,#1b1b1b);box-shadow:inset 0 2px 2px rgba(0,0,0,.28)}.fc.f1 i.on{background:var(--d1,#d7263d)}
+.sp-oval .fc i.on{transform:scaleY(.8)}
+.sp-star .fc i.on{border-radius:0;margin:6%;clip-path:polygon(50% 0,62% 36%,98% 36%,69% 58%,80% 94%,50% 72%,20% 94%,31% 58%,2% 36%,38% 36%);box-shadow:none}
+.sp-leaf .fc i.on{border-radius:0 100% 0 100%;transform:rotate(-18deg);margin:10%}
+.sp-dia .fc i.on{border-radius:14%;transform:rotate(45deg) scale(.78)}
+.cube .cr{position:absolute;inset:5%;background:var(--df,#fff);box-shadow:inset 0 0 0 99px rgba(0,0,0,.45)}
+.cube .cr.f1{transform:translateZ(calc(var(--d)/2 - 3px))}.cube .cr.f6{transform:rotateY(180deg) translateZ(calc(var(--d)/2 - 3px))}.cube .cr.f3{transform:rotateY(90deg) translateZ(calc(var(--d)/2 - 3px))}.cube .cr.f4{transform:rotateY(-90deg) translateZ(calc(var(--d)/2 - 3px))}.cube .cr.f5{transform:rotateX(90deg) translateZ(calc(var(--d)/2 - 3px))}.cube .cr.f2{transform:rotateX(-90deg) translateZ(calc(var(--d)/2 - 3px))}
+.tw::after{content:'';position:absolute;left:8%;right:8%;bottom:-14%;height:26%;background:rgba(0,0,0,.28);border-radius:50%;filter:blur(3px);opacity:0;transition:opacity .3s;transform:translateZ(-1px)}
+.tw.rest::after{opacity:1}
+.flash{position:fixed;left:50%;bottom:92px;transform:translateX(-50%);z-index:60;background:#1b1b1b;color:#fff;border-radius:999px;padding:8px 16px;font:700 14px/1 Rubik,sans-serif;box-shadow:0 4px 14px #0005;animation:flash 1.9s ease-out forwards;pointer-events:none;white-space:nowrap}
+@keyframes flash{0%{opacity:0;transform:translate(-50%,10px)}12%{opacity:1;transform:translate(-50%,0)}80%{opacity:1}100%{opacity:0}}
 .f1{transform:translateZ(calc(var(--d)/2))}.f6{transform:rotateY(180deg) translateZ(calc(var(--d)/2))}.f3{transform:rotateY(90deg) translateZ(calc(var(--d)/2))}.f4{transform:rotateY(-90deg) translateZ(calc(var(--d)/2))}.f5{transform:rotateX(90deg) translateZ(calc(var(--d)/2))}.f2{transform:rotateX(-90deg) translateZ(calc(var(--d)/2))}
 .cube.spin{animation:spin .45s linear infinite}
 @keyframes spin{from{transform:rotateX(0) rotateY(0)}to{transform:rotateX(360deg) rotateY(720deg)}}

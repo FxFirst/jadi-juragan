@@ -14,19 +14,21 @@ function takeLoan(pi,li){
   log(`${p.name} ambil pinjaman KUR ${fmt(l.a)}. Wajib kembali ${fmt(back)} dalam ${l.turns} giliran.`);fx(pi,'happy','+'+sh(l.a),1);
 }
 function matureInv(pi){
+  S.ires=null;
   const p=S.players[pi];if(!p||!p.inv||!p.inv.length)return;
-  const keep=[];
+  const keep=[],res=[];
   for(const x of p.inv){
     if(x.due>(p.tc||0)){keep.push(x);continue}
-    if(x.loan){p.money-=x.back;log(`Cicilan KUR ${p.name} jatuh tempo, bayar ${fmt(x.back)}.`);fx(pi,'sad','-'+sh(x.back),0);continue}
+    if(x.loan){res.push({loan:1,n:'Cicilan KUR',amt:x.amt,out:-x.back,g:-x.back});p.money-=x.back;log(`Cicilan KUR ${p.name} jatuh tempo, bayar ${fmt(x.back)}.`);fx(pi,'sad','-'+sh(x.back),0);continue}
     const v=INV[x.k];let r=v.lo+Math.random()*(v.hi-v.lo);
     if(p.job==='pns'&&x.k===0)r+=.05;
     if(p.job==='usaha'&&x.k===2)r+=.1;
     const out=Math.max(0,Math.round(x.amt*(1+r))),g=out-x.amt;
-    p.money+=out;
+    p.money+=out;res.push({k:x.k,n:v.n,amt:x.amt,out,g,pct:Math.round(g/x.amt*100)});
     log(`${v.n} ${p.name} cair ${fmt(out)}, ${g>=0?'untung':'rugi'} ${fmt(Math.abs(g))}.`);
     fx(pi,g>=0?'happy':'sad',(g>=0?'+':'-')+sh(Math.abs(g)),g>=0?1:0);
   }
   p.inv=keep;
+  if(res.length)S.ires={id:rid(),pi,items:res};
 }
 const invWorth=p=>(p.inv||[]).reduce((s,x)=>s+(x.loan?-x.back:x.amt),0);

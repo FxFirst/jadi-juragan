@@ -63,8 +63,7 @@ function tileHTML(t,i){
   if(o&&o.h){if(o.h===4)bld=box(.29,.3,.42,1.15,oc,'tall');else for(let k=0;k<o.h;k++)bld+=box(.08+k*.3,.36,.24,.3,oc,'house')}
   const here=S.players.map((p,k)=>({p,k})).filter(q=>!q.p.out&&posOf(q.k)===i&&!(S.anim&&S.anim.hide&&S.anim.pi===q.k));
   const now=Date.now();
-  const toks=here.map((q,n)=>{const [x,y]=here.length===1?[50,82]:SL[n],md=moodOf(q.k);return `<i class="shd" style="left:${x}%;top:${y}%"></i>${bb(x,y,.8,1.07,charSVG(q.p,q.k,md),'pawn m-'+md.m+(S.mover===q.k?' hop':''),'--dl:-'+md.dl+'ms')}`}).join('')+
-    (S.pops||[]).filter(x=>x.i===i&&x.u>now&&(x.s||x.u-1700)<=now).map(x=>bb(50,75,1.8,1.55,`<span class="${x.g?'up':'dn'}">${esc(x.t)}</span>`,'pop','--dl:-'+(now-(x.s||x.u-1700))+'ms')).join('');
+  const toks=here.map((q,n)=>{const [x,y]=here.length===1?[50,82]:SL[n],md=moodOf(q.k);return `<i class="shd" style="left:${x}%;top:${y}%"></i>${bb(x,y,.8,1.07,charSVG(q.p,q.k,md),'pawn m-'+md.m+(S.mover===q.k?' hop':''),'--dl:-'+md.dl+'ms')}`}).join('');
   const sub=t.p?sh(t.p):t.t==='tax'?'bayar '+sh(t.v):t.x||'';
   const art=`<span class="art"><svg viewBox="0 0 40 30">${ART[t.a]||''}</svg></span>`;
   const body=corner?`${art}<span class="cn">${t.n}</span>${sub?`<small>${sub}</small>`:''}`:

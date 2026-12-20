@@ -14,7 +14,7 @@ function hudHTML(){
   h+=`<div class="h-tr">${live?`<span class="chip turn">${dot(p)}<span class="tn"><small>Giliran </small>${esc(p.name)}</span><span class="jt">${esc(jtitle(p))}</span></span>`:''}${S.players.length?`<div class="icos"><button class="ico cpn${open?' hot':''}${U.tip===1?' on':''}" data-a="tip" data-i="1" aria-label="${open?'Tes CPNS dibuka':'Tes CPNS '+left+' putaran lagi'}" title="Tes CPNS">${CPNSVG}<b>${open?'Buka!':left+' put.'}</b></button><button class="ico pot${U.tip===0?' on':''}" data-a="tip" data-i="0" aria-label="Kas Pajak ${fmt(pot)}" title="Kas Pajak">${POTSVG}<b>${sh(pot)}</b></button></div>`:''}${U.tip===0&&S.players.length?`<div class="tip">Kas Pajak <b>${fmt(pot)}</b><small>Dari pajak, denda, dan tol. Dibagi rata ke semua pemain saat ada yang mendarat di BANSOS.</small></div>`:''}${U.tip===1&&S.players.length?`<div class="tip">${open?'Tes CPNS sedang dibuka!':'Tes CPNS <b>'+left+' putaran lagi</b>'}<small>${open?'Calon PNS dan PNS yang mau naik pangkat bisa ikut. Buka ikon soal di kiri.':'Dibuka untuk calon PNS baru dan PNS yang mau naik pangkat. 5 soal, lulus minimal 4 benar.'}</small></div>`:''}</div>`;
   const rollable=live&&S.phase==='roll'&&!S.busy&&canAct();
   const pr=preRoll(),empty=S.busy&&S.anim&&S.anim.hide;
-  h+=`<div class="h-bl${rollable?' ready':''}"><div class="ember${empty?' empty':''}" id="ember" title="Ember dadu">${emberSVG(pr&&pr.d||S.dice)}</div></div>`;
+  h+=`<div class="h-bl${rollable?' ready':''}"><div class="ember${empty?' empty':''}" id="ember" data-a="skin" role="button" tabindex="0" aria-label="Ganti skin dadu" title="Ketuk untuk ganti skin dadu">${emberSVG(pr&&pr.d||S.dice)}</div></div>`;
   if(S.card&&!S.busy&&U.cardHide!==S.card.id)h+=`<div class="h-br" data-a="hidecard" role="button" tabindex="0" aria-label="Tutup kartu" title="Ketuk untuk menutup"><div class="cardx ${S.card.k}"><b>${S.card.k==='ks'?'Kesempatan':'Dana Umum'}</b>${esc(S.card.t)}</div></div>`;
   return h;
 }
@@ -28,7 +28,20 @@ function debtHTML(){
   const p=cur();if(!p||p.out||p.money>=0)return '';
   return `<div class="ccard bkc" role="alertdialog" aria-label="Saldo minus"><div class="cband" style="background:#d7263d">Saldo minus</div><div class="bkic">⚠️</div><h3>${fmt(p.money)}</h3><p class="cdesc">Jual bangunan atau gadai tanah sampai saldo tidak minus lagi. Kalau tidak sanggup, nyatakan bangkrut.</p><div class="cbtn">${btn('bankrupt','Bangkrut','danger')}${btn('goaset','Atur aset','gold')}</div></div>`;
 }
-function choiceHTML(){return bkHTML()||debtHTML()||buyHTML()}
+// Kartu hasil investasi/cicilan yang jatuh tempo di awal giliran: tampil di tengah layar beberapa detik.
+const INVIC=['🏦','📊','📈','₿'];
+function invHTML(){
+  const r=S.ires;if(!r||U.iresHide===r.id||S.busy||r.pi!==S.turn||S.phase==='over')return '';
+  const p=S.players[r.pi];if(!p)return '';
+  const net=r.items.reduce((s,x)=>s+x.g,0),up=net>=0;
+  const rows=r.items.map(x=>{
+    const gg=x.g>=0;
+    return `<div class="irow"><span class="iic">${x.loan?'💳':INVIC[x.k]||'💰'}</span><div class="itx"><b>${esc(x.n)}</b><small>${x.loan?'Dibayar dari saldo':'Modal '+sh(x.amt)+' → cair '+sh(x.out)}</small></div><div class="ign ${gg?'up':'dn'}">${gg?'+':'−'}${sh(Math.abs(x.g))}${x.loan?'':`<small>${gg?'+':'−'}${Math.abs(x.pct)}%</small>`}</div></div>`;
+  }).join('');
+  const loanOnly=r.items.every(x=>x.loan);
+  return `<div class="ccard ivc" role="dialog" aria-label="Investasi cair"><div class="cband" style="background:${loanOnly?'#8a5a2b':up?'#139a4f':'#d7263d'}">${loanOnly?'Cicilan jatuh tempo':'Investasi cair'} · ${esc(p.name)}</div><div class="irows">${rows}</div>${r.items.length>1?`<div class="itot ${up?'up':'dn'}">Total ${up?'untung':'rugi'} ${fmt(Math.abs(net))}</div>`:`<div class="itot ${up?'up':'dn'}">${loanOnly?'Saldo berkurang':up?'Untung':'Rugi'} ${fmt(Math.abs(net))}</div>`}<div class="cbtn one">${btn('ireshide','Oke','gold')}</div></div>`;
+}
+function choiceHTML(){return bkHTML()||debtHTML()||invHTML()||buyHTML()}
 function buyHTML(){
   if(S.busy||!canAct()||S.phase!=='act'||!S.canBuy||U.pop!=null||U.info)return '';
   const p=cur();if(!p||p.money<0)return '';
@@ -69,7 +82,7 @@ function jobQuizHTML(){
   }).join('');
 }
 async function showCard(c){
-  U.cardSeen=c.id;
+  U.cardSeen=c.id;SFX.card();
   const box=$('toss');if(!box||reduce||!box.clientWidth)return;
   const deckEl=document.querySelector(`.deck.${c.k} .tp`),vr=box.getBoundingClientRect();
   let sx=0,sy=0;
@@ -110,7 +123,7 @@ function cpnsHTML(){
 function gbarHTML(){
   const mi=myIdx(),me=S.players[mi>=0?mi:S.turn];
   const mv=me?dMoney(S.players.indexOf(me)):0;
-  return `<button class="btn s gm" data-a="tomenu" aria-label="Menu"><b>←</b><span>Menu</span></button><span class="gtitle">Juragan Nusantara</span>${S.mode==='online'?`<span class="chip k rm"><small>Room </small>${esc(S.code||'')}</span>`:''}<span class="chip k" id="gtime"><i>⏱</i><small>Main </small><span id="gtv">${mmss(playMs())}</span></span>`+
+  return `<button class="btn s gm" data-a="tomenu" aria-label="Menu"><b>←</b><span>Menu</span></button><span class="gtitle">Juragan Nusantara</span>${S.mode==='online'?`<span class="chip k rm"><small>Room </small>${esc(S.code||'')}</span>`:''}<button class="btn s gsn" data-a="snd" aria-label="${SFX.on?'Matikan suara':'Nyalakan suara'}" title="Suara">${SFX.on?'🔊':'🔇'}</button><span class="chip k" id="gtime"><i>⏱</i><small>Main </small><span id="gtv">${mmss(playMs())}</span></span>`+
     (me?`<span class="chip wal" title="${S.mode==='online'?'Dompetku':'Saldo '+esc(me.name)}: ${fmt(mv)}">${dot(me)}<span class="wl">${S.mode==='online'?'Dompetku':'Saldo '+esc(me.name)}</span><b class="wv ${mv<0?'neg':''}"><span class="full">${fmt(mv)}</span><span class="sho">${sh(mv)}</span></b></span>`:'');
 }
 function actHTML(){

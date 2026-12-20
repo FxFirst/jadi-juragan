@@ -21,13 +21,15 @@ function render(){
   setH($('tabs'),TABS.map((n,i)=>`<button class="tab${i===(U.tab===1?1:0)?' on':''}" data-a="tab" data-i="${i}">${n}</button>`).join(''));
   setH($('pane'),paneHTML());
   {const ip=$('ipop');ip.hidden=!(U.info&&S.sel!=null);if(!ip.hidden)setH(ip,`<div class="icard" role="dialog" aria-label="Info petak"><button class="btn s ix" data-a="closeinfo" aria-label="Tutup">Tutup</button>${infoHTML()}</div>`)}
+  spawnPops();watchSound();
+  if(S.ires&&U.iresTimer!==S.ires.id){const id=S.ires.id;U.iresTimer=id;setTimeout(()=>{if(S.ires&&S.ires.id===id&&U.iresHide!==id){U.iresHide=id;render()}},6500)}
   if(S.bk&&U.bkTimer!==S.bk.id){const id=S.bk.id;U.bkTimer=id;setTimeout(()=>{if(S.bk&&S.bk.id===id&&U.bkHide!==id){U.bkHide=id;render()}},5000)}
   save();
 }
 
 document.addEventListener('click',e=>{
   const b=e.target.closest('[data-a]');
-  if(b){if(b.disabled)return;act(b.dataset.a,+b.dataset.i);return}
+  if(b){if(b.disabled)return;if(!/^(snd|rollp|rollk)$/.test(b.dataset.a))SFX.click();act(b.dataset.a,+b.dataset.i);return}
   const t=e.target.closest('.tile');
   if(t){S.sel=+t.dataset.i;U.info=true;render();return}
   if(e.target.id==='ipop'){U.info=false;render()}
