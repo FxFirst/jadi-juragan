@@ -7,3 +7,6 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const r6=()=>1+Math.floor(Math.random()*6);
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const $=id=>document.getElementById(id);
+// Tulis innerHTML hanya kalau isinya berubah. Tanpa ini setiap render() membangun ulang elemen,
+// animasi CSS mulai dari awal, dan tombol yang sedang ditekan hilang (terlihat sebagai kedap-kedip).
+function setH(el,h){if(el.__h===h)return false;el.__h=h;el.innerHTML=h;return true}

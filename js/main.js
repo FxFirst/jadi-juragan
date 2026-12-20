@@ -5,19 +5,19 @@ function load(){try{const d=JSON.parse(localStorage.getItem('juragan-nusantara-v
 function render(){
   if(U.screen!=='game'||!S.players.length)return;
   if(!S.startAt)S.startAt=Date.now();
-  $('board').innerHTML=T.map(tileHTML).join('')+MID;
-  $('hud').innerHTML=hudHTML();
-  $('mbar').innerHTML=barHTML();
-  {const ch=choiceHTML(),ce=$('choice');ce.hidden=!ch;if(ce.innerHTML!==ch)ce.innerHTML=ch}
-  $('act').innerHTML=actHTML();
-  $('gbar').innerHTML=gbarHTML();
+  setH($('board'),T.map(tileHTML).join('')+MID);
+  setH($('hud'),hudHTML());
+  setH($('mbar'),barHTML());
+  {const ch=choiceHTML(),ce=$('choice');ce.hidden=!ch;setH(ce,ch)}
+  setH($('act'),actHTML());
+  setH($('gbar'),gbarHTML());
   if(S.phase==='over'){if(!U.overSeen){U.overSeen=true;U.pop=0}}else U.overSeen=false;
-  {const qh=quizHTML();if(!qh&&U.pop===3)U.pop=null;$('quiz').hidden=!qh||U.pop!==3;$('quiz').innerHTML=qh;
+  {const qh=quizHTML();if(!qh&&U.pop===3)U.pop=null;$('quiz').hidden=!qh||U.pop!==3;setH($('quiz'),qh);
    $('act').hidden=U.pop!==0;$('pbox').hidden=U.pop!==1&&U.pop!==2;$('pop').hidden=U.pop==null;
-   $('ptitle').textContent=POPS[U.pop]?POPS[U.pop][2]:'';$('dock').innerHTML=dockHTML(!!qh)}
-  $('tabs').innerHTML=TABS.map((n,i)=>`<button class="tab${i===(U.tab===1?1:0)?' on':''}" data-a="tab" data-i="${i}">${n}</button>`).join('');
-  $('pane').innerHTML=paneHTML();
-  {const ip=$('ipop');ip.hidden=!(U.info&&S.sel!=null);if(!ip.hidden)ip.innerHTML=`<div class="icard" role="dialog" aria-label="Info petak"><button class="btn s ix" data-a="closeinfo" aria-label="Tutup">Tutup</button>${infoHTML()}</div>`}
+   $('ptitle').textContent=POPS[U.pop]?POPS[U.pop][2]:'';setH($('dock'),dockHTML(!!qh))}
+  setH($('tabs'),TABS.map((n,i)=>`<button class="tab${i===(U.tab===1?1:0)?' on':''}" data-a="tab" data-i="${i}">${n}</button>`).join(''));
+  setH($('pane'),paneHTML());
+  {const ip=$('ipop');ip.hidden=!(U.info&&S.sel!=null);if(!ip.hidden)setH(ip,`<div class="icard" role="dialog" aria-label="Info petak"><button class="btn s ix" data-a="closeinfo" aria-label="Tutup">Tutup</button>${infoHTML()}</div>`)}
   save();
 }
 
@@ -52,7 +52,7 @@ setInterval(()=>{
   const g=$('gtime');if(g)g.textContent='Main '+mmss(playMs());
   const cv=canVote();if(cv!==U.cvShown&&!S.busy){U.cvShown=cv;render()}
 },1000);
-setInterval(()=>{if(U.screen==='game'&&S.mode==='online'&&!S.busy&&!canAct()){$('act').innerHTML=actHTML();$('mbar').innerHTML=barHTML()}},10000);
+setInterval(()=>{if(U.screen==='game'&&S.mode==='online'&&!S.busy&&!canAct()){setH($('act'),actHTML());setH($('mbar'),barHTML())}},10000);
 
 function boot(d){
   {const m=/^#([A-Z]{5})$/.exec(location.hash||'');if(m){U.jcode=m[1];history.replaceState(null,'',location.pathname);S=blank();go('online');initOnline();return}}
